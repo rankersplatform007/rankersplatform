@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GraduationCap, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 
 export function Footer() {
   return (
@@ -8,12 +8,14 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center">
-                <GraduationCap className="w-5 h-5 text-white" />
-              </div>
+              <img
+                src="/rp-logo.png"
+                alt="Ranker's Platform Logo"
+                className="w-10 h-10 rounded-full object-contain ring-1 ring-white/15 shrink-0"
+              />
               <div>
                 <p className="text-lg font-extrabold text-white tracking-tight">
-                  Rankers<span className="text-indigo-400">Platform</span>
+                  Ranker&apos;s <span className="text-indigo-400">Platform</span>
                 </p>
                 <p className="text-xs text-slate-400">rankersplatform.in</p>
               </div>
@@ -98,7 +100,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-white mb-4">Why Rankers Platform</h4>
+            <h4 className="text-sm font-bold text-white mb-4">Why Ranker&apos;s Platform</h4>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li>IIT &amp; AIIMS Alumni Faculty</li>
               <li>Daily Practice Problems (DPPs)</li>
@@ -110,7 +112,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} Rankers Platform (rankersplatform.in). All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Ranker&apos;s Platform (rankersplatform.in). All rights reserved.</p>
           <div className="flex items-center gap-6">
             <span>Privacy Policy</span>
             <span>Terms &amp; Refund Policy</span>

@@ -6,15 +6,15 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  title: "Rankers Platform — JEE, NEET & Foundation Online Coaching | rankersplatform.in",
+  title: "Ranker's Platform — JEE, NEET & Foundation Online Coaching | rankersplatform.in",
   description:
     "India's focused learning platform combining Kota-grade test series, top IIT/AIIMS faculty, live & recorded lectures, DPPs, and affordable batches for JEE, NEET, Foundation & Boards.",
   openGraph: {
-    title: "Rankers Platform — JEE, NEET & Foundation Online Coaching",
+    title: "Ranker's Platform — JEE, NEET & Foundation Online Coaching",
     description:
       "Kota-level rigor meets affordable online learning for IIT JEE, NEET UG, Foundation & Boards.",
     url: "https://www.rankersplatform.in",
-    siteName: "Rankers Platform",
+    siteName: "Ranker's Platform",
     type: "website",
   },
 };

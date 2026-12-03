@@ -406,7 +406,7 @@ export function StudentLoginModal({ open, onClose }: LoginModalProps) {
             Student Learning Portal
           </span>
         </div>
-        <h3 className="text-xl font-extrabold text-slate-900">Sign in to Rankers Platform</h3>
+        <h3 className="text-xl font-extrabold text-slate-900">Sign in to Ranker&apos;s Platform</h3>
         <p className="text-sm text-slate-500 mt-1">
           Access your live classes, recorded lectures, DPPs, and AITS scorecards.
         </p>

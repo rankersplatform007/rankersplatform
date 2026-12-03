@@ -6,7 +6,6 @@ import {
   Award,
   BookOpen,
   ChevronRight,
-  GraduationCap,
   Menu,
   PlayCircle,
   Sparkles,
@@ -58,13 +57,15 @@ export function Navbar({ onOpenLogin, onOpenScholarship, onOpenDemo }: NavbarPro
       {/* Main Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0F296B] via-indigo-700 to-violet-700 flex items-center justify-center shadow-sm shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-            <GraduationCap className="w-5 h-5 text-white" />
-          </div>
+          <img
+            src="/rp-logo.png"
+            alt="Ranker's Platform Logo"
+            className="w-10 h-10 rounded-full object-contain shrink-0 shadow-sm group-hover:scale-105 transition-transform"
+          />
           <div>
             <div className="flex items-center gap-1.5">
               <span className="text-lg font-extrabold tracking-tight text-slate-900">
-                Rankers<span className="text-indigo-700">Platform</span>
+                Ranker&apos;s <span className="text-indigo-700">Platform</span>
               </span>
               <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
                 .in
