@@ -2,9 +2,21 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.rankersplatform.in"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Rankers Platform — JEE, NEET & Foundation Online Coaching | rankersplatform.in",
   description:
     "India's focused learning platform combining Kota-grade test series, top IIT/AIIMS faculty, live & recorded lectures, DPPs, and affordable batches for JEE, NEET, Foundation & Boards.",
+  openGraph: {
+    title: "Rankers Platform — JEE, NEET & Foundation Online Coaching",
+    description:
+      "Kota-level rigor meets affordable online learning for IIT JEE, NEET UG, Foundation & Boards.",
+    url: "https://www.rankersplatform.in",
+    siteName: "Rankers Platform",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
