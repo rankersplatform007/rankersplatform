@@ -251,22 +251,12 @@ export function Navbar({ onOpenLogin, onOpenScholarship, onOpenDemo }: NavbarPro
       </header>
 
       {/* Slide-out Study Sidebar Drawer from Homepage */}
-      {sidebarDrawerOpen && (
-        <div className="fixed inset-0 z-50 flex">
-          <div className="w-72 max-w-[85vw] h-full shadow-2xl">
-            <AppSidebar
-              active="home"
-              mobileOpen={false}
-              onCloseMobile={() => setSidebarDrawerOpen(false)}
-            />
-          </div>
-          <div
-            onClick={() => setSidebarDrawerOpen(false)}
-            className="flex-1 bg-[#0A1630]/60 backdrop-blur-xs"
-            aria-hidden="true"
-          />
-        </div>
-      )}
+      <AppSidebar
+        active="home"
+        hideDesktop
+        mobileOpen={sidebarDrawerOpen}
+        onCloseMobile={() => setSidebarDrawerOpen(false)}
+      />
     </>
   );
 }

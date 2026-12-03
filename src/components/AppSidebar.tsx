@@ -16,6 +16,7 @@ import {
 interface AppSidebarProps {
   active: "home" | "portal" | "neet-paper" | "batches" | "tests" | "free-zone";
   mobileOpen?: boolean;
+  hideDesktop?: boolean;
   onCloseMobile?: () => void;
 }
 
@@ -34,7 +35,12 @@ const NAV_ITEMS = [
   { id: "free-zone", label: "Free Zone", href: "/#resources", icon: BookOpen },
 ] as const;
 
-export function AppSidebar({ active, mobileOpen = false, onCloseMobile }: AppSidebarProps) {
+export function AppSidebar({
+  active,
+  mobileOpen = false,
+  hideDesktop = false,
+  onCloseMobile,
+}: AppSidebarProps) {
   const sidebarContent = (
     <div className="flex flex-col h-full bg-[#0A1630] text-[#AEB9D4] px-3.5 py-5 border-r border-white/10">
       <div className="flex items-center justify-between px-2 pb-6">
@@ -56,7 +62,9 @@ export function AppSidebar({ active, mobileOpen = false, onCloseMobile }: AppSid
             type="button"
             onClick={onCloseMobile}
             aria-label="Close sidebar"
-            className="lg:hidden p-1.5 rounded-lg text-[#AEB9D4] hover:text-white hover:bg-white/10 cursor-pointer"
+            className={`${
+              hideDesktop ? "" : "lg:hidden "
+            }p-1.5 rounded-lg text-[#AEB9D4] hover:text-white hover:bg-white/10 cursor-pointer`}
           >
             <X className="w-5 h-5" />
           </button>
@@ -113,13 +121,15 @@ export function AppSidebar({ active, mobileOpen = false, onCloseMobile }: AppSid
   return (
     <>
       {/* Desktop Sticky Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">
-        {sidebarContent}
-      </aside>
+      {!hideDesktop && (
+        <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">
+          {sidebarContent}
+        </aside>
+      )}
 
-      {/* Mobile Drawer Sidebar */}
+      {/* Slide-out Drawer Sidebar */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className={`fixed inset-0 z-50 flex ${hideDesktop ? "" : "lg:hidden"}`}>
           <div className="w-72 max-w-[85vw] h-full shadow-2xl">{sidebarContent}</div>
           <div
             onClick={onCloseMobile}
