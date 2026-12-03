@@ -89,7 +89,7 @@ export const BATCH_COURSES: BatchCourse[] = [
     price: 4499,
     originalPrice: 8999,
     badge: "Most Popular",
-    accentGradient: "from-indigo-700 via-blue-700 to-indigo-900",
+    accentGradient: "from-[#4F46E5] via-[#0B84D8] to-[#0A1630]",
     highlights: [
       "Daily Live Classes by Kota & IIT Alumni Faculty",
       "Topic-wise DPPs with Video Solutions",
@@ -118,7 +118,7 @@ export const BATCH_COURSES: BatchCourse[] = [
     price: 4299,
     originalPrice: 8499,
     badge: "680+ Track",
-    accentGradient: "from-violet-700 via-purple-700 to-indigo-900",
+    accentGradient: "from-[#E11D48] via-[#BE123C] to-[#4C0519]",
     highlights: [
       "100% NCERT Line-by-Line Biology & Chemistry Coverage",
       "High-Yield Physics Numericals & Errorless PYQ Drills",
@@ -147,7 +147,7 @@ export const BATCH_COURSES: BatchCourse[] = [
     price: 3999,
     originalPrice: 7999,
     badge: "Early Bird",
-    accentGradient: "from-blue-700 via-sky-700 to-indigo-800",
+    accentGradient: "from-[#0B84D8] via-[#16295A] to-[#0A1630]",
     highlights: [
       "Zero-to-Advanced Transition from Class 10 to 11",
       "3 Days/Week Scheduled Classes + School Balance",
@@ -176,7 +176,7 @@ export const BATCH_COURSES: BatchCourse[] = [
     price: 2499,
     originalPrice: 4999,
     badge: "Best Value",
-    accentGradient: "from-emerald-700 via-teal-700 to-slate-900",
+    accentGradient: "from-[#D97706] via-[#F7931E] to-[#92400E]",
     highlights: [
       "Complete CBSE / ICSE Science, Maths & SST",
       "Early Bridge Modules for JEE & NEET Concepts",
@@ -205,7 +205,7 @@ export const BATCH_COURSES: BatchCourse[] = [
     price: 2799,
     originalPrice: 5499,
     badge: "95%+ Focus",
-    accentGradient: "from-amber-600 via-orange-600 to-rose-800",
+    accentGradient: "from-[#059669] via-[#047857] to-[#0A1630]",
     highlights: [
       "Complete NCERT + Case-Based & Assertion-Reason Questions",
       "Board Answer Presentation & Marking Scheme Drills",
@@ -234,7 +234,7 @@ export const BATCH_COURSES: BatchCourse[] = [
     price: 1299,
     originalPrice: 2999,
     badge: "Allen-Grade CBT",
-    accentGradient: "from-slate-800 via-blue-900 to-indigo-950",
+    accentGradient: "from-[#0A1630] via-[#16295A] to-[#0B84D8]",
     highlights: [
       "Exact NTA Exam Interface with Negative Marking",
       "All India Rank, Percentile & Topic-Wise Accuracy Graph",

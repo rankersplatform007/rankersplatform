@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
+    <footer className="bg-[#070F22] text-[#AEB9D4] border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="space-y-4">
@@ -15,31 +15,31 @@ export function Footer() {
               />
               <div>
                 <p className="text-lg font-extrabold text-white tracking-tight">
-                  Ranker&apos;s <span className="text-indigo-400">Platform</span>
+                  Ranker&apos;s <span className="rp-grad-text">Platform</span>
                 </p>
-                <p className="text-xs text-slate-400">rankersplatform.in</p>
+                <p className="text-xs text-[#8A94AB]">rankersplatform.in</p>
               </div>
             </div>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Uniting Kota-standard discipline and All India Test Series rigor with accessible,
-              high-energy online batches for every aspirant in India.
+            <p className="text-sm text-[#AEB9D4] leading-relaxed">
+              Live + recorded classes, notes, PYQs and All India test series for NEET, JEE and
+              11th–12th Foundation.
             </p>
-            <div className="space-y-2 text-xs text-slate-400">
+            <div className="space-y-2 text-xs text-[#AEB9D4]">
               <p className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-indigo-400" /> support@rankersplatform.in
+                <Mail className="w-4 h-4 text-[#1EA7E8]" /> support@rankersplatform.in
               </p>
               <p className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-indigo-400" /> +91 98XXX XXXXX (Academic Desk)
+                <Phone className="w-4 h-4 text-[#F7931E]" /> +91 98XXX XXXXX (Academic Desk)
               </p>
               <p className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-indigo-400" /> India • Online Learning Hub
+                <MapPin className="w-4 h-4 text-[#1EA7E8]" /> India • Online Learning Hub
               </p>
             </div>
           </div>
 
           <div>
             <h4 className="text-sm font-bold text-white mb-4">Popular Batches</h4>
-            <ul className="space-y-2.5 text-sm text-slate-400">
+            <ul className="space-y-2.5 text-sm text-[#AEB9D4]">
               <li>
                 <Link href="/#batches" className="hover:text-white transition-colors">
                   Lakshya JEE 2027 (Class 12)
@@ -69,8 +69,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-white mb-4">Free Student Vault</h4>
-            <ul className="space-y-2.5 text-sm text-slate-400">
+            <h4 className="text-sm font-bold text-white mb-4">Free Zone</h4>
+            <ul className="space-y-2.5 text-sm text-[#AEB9D4]">
               <li>
                 <Link href="/#resources" className="hover:text-white transition-colors">
                   JEE &amp; NEET Formula Sheets
@@ -92,7 +92,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/portal" className="hover:text-white transition-colors text-indigo-300">
+                <Link href="/portal" className="hover:text-white transition-colors text-[#22B8F0]">
                   Student Portal Preview
                 </Link>
               </li>
@@ -101,7 +101,7 @@ export function Footer() {
 
           <div>
             <h4 className="text-sm font-bold text-white mb-4">Why Ranker&apos;s Platform</h4>
-            <ul className="space-y-2.5 text-sm text-slate-400">
+            <ul className="space-y-2.5 text-sm text-[#AEB9D4]">
               <li>IIT &amp; AIIMS Alumni Faculty</li>
               <li>Daily Practice Problems (DPPs)</li>
               <li>All India Rank Predictor</li>
@@ -111,8 +111,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} Ranker&apos;s Platform (rankersplatform.in). All rights reserved.</p>
+        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8A94AB]">
+          <p>
+            © {new Date().getFullYear()} Ranker&apos;s Platform (rankersplatform.in). All rights
+            reserved.
+          </p>
           <div className="flex items-center gap-6">
             <span>Privacy Policy</span>
             <span>Terms &amp; Refund Policy</span>

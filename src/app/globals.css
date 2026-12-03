@@ -2,8 +2,19 @@
 
 @layer base {
   :root {
-    --background: #ffffff;
-    --foreground: #0f172a;
+    --rp-navy: #0a1630;
+    --rp-navy-2: #0f1f45;
+    --rp-navy-3: #16295a;
+    --rp-blue: #0b84d8;
+    --rp-cyan: #1ea7e8;
+    --rp-orange: #f7931e;
+    --rp-orange-2: #f15a29;
+    --rp-yellow: #fdc010;
+    --rp-bg: #f6f8fc;
+    --rp-ink: #0b1530;
+    --rp-ink-2: #46516b;
+    --rp-muted: #8a94ab;
+    --rp-line: #e6eaf2;
   }
 
   html {
@@ -11,14 +22,24 @@
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+    background-color: var(--rp-bg);
+    color: var(--rp-ink);
+    font-family: var(--font-plus-jakarta), "Inter", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 }
 
-.bg-grid-pattern {
-  background-image: radial-gradient(rgba(30, 64, 175, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+.rp-grad-bg {
+  background: linear-gradient(90deg, #1ea7e8 0%, #f7931e 100%);
+}
+
+.rp-grad-text {
+  background: linear-gradient(90deg, #1ea7e8 0%, #f7931e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rp-hero-bg {
+  background: radial-gradient(1200px 600px at 85% 20%, #13306b 0%, transparent 60%), #0a1630;
 }

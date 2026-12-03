@@ -84,36 +84,36 @@ export default function StudentPortalPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-[#F6F8FC] text-[#0B1530]">
       <Navbar />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Top Portal Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-[#0F296B] via-indigo-800 to-violet-800 text-white rounded-2xl p-6 shadow-md">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-[#0A1630] via-[#0F1F45] to-[#16295A] text-white rounded-2xl p-6 shadow-md border border-white/10">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider">
-              <Flame className="w-4 h-4" /> Interactive Student Portal Preview
+            <div className="flex items-center gap-2 text-xs font-bold text-[#FDC010] uppercase tracking-wider">
+              <Flame className="w-4 h-4 text-[#F7931E]" /> Interactive Student Portal Preview
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold">
               Lakshya JEE 2027 — Student Classroom
             </h1>
-            <p className="text-sm text-indigo-100">
+            <p className="text-sm text-[#B9C4DD]">
               Watch HD lectures, download class notes &amp; DPPs, ask doubts, and take AITS mock tests.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs">
-              <p className="text-indigo-200">Study Streak</p>
-              <p className="text-base font-extrabold text-white">14 Days 🔥</p>
+            <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs">
+              <p className="text-[#9FAACB]">Study Streak</p>
+              <p className="text-base font-extrabold text-[#F7931E]">14 Days 🔥</p>
             </div>
-            <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs">
-              <p className="text-indigo-200">Last AITS Rank</p>
-              <p className="text-base font-extrabold text-amber-300">AIR 142 (Top 1%)</p>
+            <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs">
+              <p className="text-[#9FAACB]">Last AITS Rank</p>
+              <p className="text-base font-extrabold text-[#22B8F0]">AIR 142 (Top 1%)</p>
             </div>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs hover:bg-slate-100 transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-[#0B1530] font-bold text-xs hover:bg-slate-100 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" /> Back to Website
             </Link>
@@ -122,28 +122,28 @@ export default function StudentPortalPage() {
 
         {/* Lecture Player + Playlist */}
         <div className="grid lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-            <div className="bg-slate-950 text-white p-6 min-h-[320px] flex flex-col justify-between">
-              <div className="flex items-center justify-between text-xs text-slate-300">
-                <span className="px-2.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 font-semibold">
+          <div className="lg:col-span-2 bg-white rounded-2xl border border-[#E6EAF2] shadow-xs overflow-hidden">
+            <div className="bg-[#05091A] text-white p-6 min-h-[320px] flex flex-col justify-between">
+              <div className="flex items-center justify-between text-xs text-[#B9C4DD]">
+                <span className="px-2.5 py-1 rounded-full bg-[#0B84D8]/20 border border-[#0B84D8]/40 text-[#22B8F0] font-semibold">
                   {selectedLecture.subject} • {selectedLecture.chapter}
                 </span>
                 <span>{selectedLecture.duration} • 1080p HD</span>
               </div>
 
               <div className="my-10 text-center space-y-3">
-                <div className="w-16 h-16 mx-auto rounded-full bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/30 cursor-pointer hover:scale-105 transition-transform">
+                <div className="w-16 h-16 mx-auto rounded-full rp-grad-bg flex items-center justify-center shadow-lg shadow-[#F7931E]/30 cursor-pointer hover:scale-105 transition-transform">
                   <Play className="w-7 h-7 text-white fill-white ml-0.5" />
                 </div>
                 <h2 className="text-lg sm:text-xl font-bold">{selectedLecture.title}</h2>
-                <p className="text-xs text-slate-400">{selectedLecture.instructor}</p>
+                <p className="text-xs text-[#8A94AB]">{selectedLecture.instructor}</p>
               </div>
 
               <div className="space-y-2">
-                <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                  <div className="w-2/5 h-full bg-gradient-to-r from-blue-500 to-amber-400" />
+                <div className="h-1.5 bg-white/15 rounded-full overflow-hidden">
+                  <div className="w-2/5 h-full rp-grad-bg" />
                 </div>
-                <div className="flex items-center justify-between text-xs text-slate-400">
+                <div className="flex items-center justify-between text-xs text-[#8A94AB]">
                   <span>19:15 / {selectedLecture.duration}</span>
                   <span>Cloudflare Stream / DRM Player Slot</span>
                 </div>
@@ -151,34 +151,34 @@ export default function StudentPortalPage() {
             </div>
 
             {/* Lecture Resources Bar */}
-            <div className="p-5 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 bg-white">
+            <div className="p-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#E6EAF2] bg-white">
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold hover:bg-indigo-100 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EEF4FF] text-[#0B84D8] text-xs font-bold hover:bg-sky-100 cursor-pointer"
                 >
                   <FileText className="w-4 h-4" /> Class Notes PDF (R2)
                 </button>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold hover:bg-emerald-100 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E8F8EF] text-[#16A34A] text-xs font-bold hover:bg-emerald-100 cursor-pointer"
                 >
                   <Download className="w-4 h-4" /> Download Today&apos;s DPP
                 </button>
               </div>
-              <span className="text-xs font-semibold text-slate-500">
+              <span className="text-xs font-semibold text-[#8A94AB]">
                 Video Solution Unlocked ✓
               </span>
             </div>
           </div>
 
           {/* Playlist & Today's Schedule */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+          <div className="bg-white rounded-2xl border border-[#E6EAF2] shadow-xs p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-extrabold text-slate-900 flex items-center gap-2">
-                <Video className="w-4 h-4 text-indigo-700" /> Today&apos;s Lectures
+              <h3 className="font-extrabold text-[#0B1530] flex items-center gap-2">
+                <Video className="w-4 h-4 text-[#0B84D8]" /> Today&apos;s Lectures
               </h3>
-              <span className="text-xs font-semibold text-slate-500 flex items-center gap-1">
+              <span className="text-xs font-semibold text-[#8A94AB] flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" /> Live &amp; Recorded
               </span>
             </div>
@@ -189,10 +189,10 @@ export default function StudentPortalPage() {
                   key={subj}
                   type="button"
                   onClick={() => setActiveSubject(subj)}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
+                  className={`px-3 py-1 rounded-full text-xs font-bold cursor-pointer ${
                     activeSubject === subj
-                      ? "bg-indigo-700 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-[#0B84D8] text-white"
+                      : "bg-[#F6F8FC] text-[#46516B] hover:bg-[#E6EAF2]"
                   }`}
                 >
                   {subj}
@@ -210,26 +210,26 @@ export default function StudentPortalPage() {
                     onClick={() => setSelectedLecture(lec)}
                     className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer ${
                       active
-                        ? "border-indigo-600 bg-indigo-50/70"
-                        : "border-slate-200 hover:border-indigo-300 bg-white"
+                        ? "border-[#0B84D8] bg-[#F0F7FE]"
+                        : "border-[#E6EAF2] hover:border-[#0B84D8] bg-white"
                     }`}
                   >
-                    <div className="flex items-center justify-between text-[11px] font-bold text-indigo-700 mb-1">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-[#0B84D8] mb-1">
                       <span>
                         {lec.subject} • {lec.chapter}
                       </span>
                       {lec.watched ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-700">
+                        <span className="inline-flex items-center gap-1 text-[#16A34A]">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Watched
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-amber-600">
+                        <span className="inline-flex items-center gap-1 text-[#F7931E]">
                           <PlayCircle className="w-3.5 h-3.5" /> Up Next
                         </span>
                       )}
                     </div>
-                    <p className="text-sm font-bold text-slate-900">{lec.title}</p>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-sm font-bold text-[#0B1530]">{lec.title}</p>
+                    <p className="text-xs text-[#8A94AB] mt-0.5">
                       {lec.instructor} • {lec.duration}
                     </p>
                   </button>
@@ -241,9 +241,9 @@ export default function StudentPortalPage() {
 
         {/* Doubt Engine + Quick Mock Test */}
         <div className="grid lg:grid-cols-3 gap-6">
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-            <h3 className="font-extrabold text-slate-900 flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-indigo-700" /> Doubt Engine
+          <div className="bg-white rounded-2xl border border-[#E6EAF2] p-5 space-y-4">
+            <h3 className="font-extrabold text-[#0B1530] flex items-center gap-2">
+              <MessageSquare className="w-4 h-4 text-[#0B84D8]" /> Doubt Engine
             </h3>
             <form onSubmit={handleAddDoubt} className="space-y-2.5">
               <textarea
@@ -251,22 +251,25 @@ export default function StudentPortalPage() {
                 value={doubtInput}
                 onChange={(e) => setDoubtInput(e.target.value)}
                 placeholder={`Ask a doubt on ${selectedLecture.chapter}...`}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-xl border border-[#E6EAF2] px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#0B84D8]"
               />
               <button
                 type="submit"
-                className="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 cursor-pointer"
+                className="w-full py-2.5 rounded-full bg-[#0A1630] text-white text-xs font-bold hover:bg-[#16295A] cursor-pointer"
               >
                 Post Doubt to Mentor
               </button>
             </form>
 
-            <div className="space-y-2.5 pt-2 border-t border-slate-100">
+            <div className="space-y-2.5 pt-2 border-t border-[#E6EAF2]">
               {doubts.map((d) => (
-                <div key={d.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
-                  <span className="font-bold text-indigo-700">{d.topic}</span>
-                  <p className="font-semibold text-slate-900">{d.question}</p>
-                  <p className="text-emerald-800">{d.answer}</p>
+                <div
+                  key={d.id}
+                  className="p-3 rounded-xl bg-[#F6F8FC] border border-[#E6EAF2] text-xs space-y-1"
+                >
+                  <span className="font-bold text-[#0B84D8]">{d.topic}</span>
+                  <p className="font-semibold text-[#0B1530]">{d.question}</p>
+                  <p className="text-[#16A34A]">{d.answer}</p>
                 </div>
               ))}
             </div>
@@ -274,10 +277,10 @@ export default function StudentPortalPage() {
 
           <div className="lg:col-span-2 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="font-extrabold text-slate-900 flex items-center gap-2">
-                <Trophy className="w-4 h-4 text-amber-500" /> Quick Practice Test (CBT)
+              <h3 className="font-extrabold text-[#0B1530] flex items-center gap-2">
+                <Trophy className="w-4 h-4 text-[#F7931E]" /> Quick Practice Test (CBT)
               </h3>
-              <span className="text-xs font-semibold text-slate-500 flex items-center gap-1">
+              <span className="text-xs font-semibold text-[#8A94AB] flex items-center gap-1">
                 <BookOpen className="w-3.5 h-3.5" /> Interactive Sample
               </span>
             </div>
