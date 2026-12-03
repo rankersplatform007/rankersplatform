@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071226"/>
+      <stop offset="55%" stop-color="#0E2850"/>
+      <stop offset="100%" stop-color="#0B84D8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="16" fill="url(#bg3)"/>
+  <circle cx="530" cy="80" r="115" fill="#22B8F0" fill-opacity="0.18"/>
+  <rect x="36" y="34" width="182" height="30" rx="15" fill="#16A34A"/>
+  <text x="52" y="54" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="13" font-weight="800">ADMISSIONS OPEN • JEE</text>
+  <text x="36" y="130" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="900">Lakshya JEE 2027</text>
+  <text x="36" y="172" fill="#22B8F0" font-family="Arial, sans-serif" font-size="26" font-weight="800">Class 12 + Mains &amp; Adv.</text>
+  <text x="36" y="214" fill="#B9C4DD" font-family="Arial, sans-serif" font-size="17" font-weight="600">Live IIT Faculty Classes • Daily DPPs • 32 AITS Tests</text>
+  <rect x="36" y="266" width="198" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.14" stroke="#22B8F0"/>
+  <text x="56" y="294" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="15" font-weight="700">View Batch Syllabus →</text>
+  <rect x="460" y="112" width="140" height="140" rx="24" fill="#0B84D8" fill-opacity="0.25" stroke="#22B8F0" stroke-opacity="0.5"/>
+  <text x="484" y="182" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="30" font-weight="900">IIT</text>
+  <text x="484" y="212" fill="#FDC010" font-family="Arial, sans-serif" font-size="16" font-weight="800">JEE 2027</text>
+</svg>

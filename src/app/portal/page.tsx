@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -15,10 +15,12 @@ import {
   Play,
   PlayCircle,
   Trophy,
+  UploadCloud,
   Video,
 } from "lucide-react";
 import { AppSidebar } from "@/components/AppSidebar";
 import { CbtPreview } from "@/components/CbtPreview";
+import { BATCH_OPTIONS, formatBytes, type ContentItem } from "@/lib/contentTypes";
 
 const PORTAL_LECTURES = [
   {
@@ -54,7 +56,19 @@ export default function StudentPortalPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedLecture, setSelectedLecture] = useState(PORTAL_LECTURES[0]);
   const [activeSubject, setActiveSubject] = useState("All");
+  const [batchMaterials, setBatchMaterials] = useState<ContentItem[]>([]);
   const [doubtInput, setDoubtInput] = useState("");
+
+  useEffect(() => {
+    fetch("/api/content", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { batchMaterials?: ContentItem[] } | null) => {
+        if (data?.batchMaterials) {
+          setBatchMaterials(data.batchMaterials);
+        }
+      })
+      .catch(() => {});
+  }, []);
   const [doubts, setDoubts] = useState([
     {
       id: 1,
@@ -277,6 +291,60 @@ export default function StudentPortalPage() {
               </div>
             </div>
           </div>
+
+          {/* Batch Material Uploads from Admin */}
+          {batchMaterials.length > 0 && (
+            <section className="bg-white rounded-2xl border border-[#E6EAF2] p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-extrabold text-[#0B1530] flex items-center gap-2 text-sm sm:text-base">
+                  <FileText className="w-4 h-4 text-[#0B84D8]" /> Uploaded Batch Notes &amp; DPPs
+                </h3>
+                <Link
+                  href="/admin?section=batch-material"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0B84D8] hover:underline"
+                >
+                  <UploadCloud className="w-3.5 h-3.5" /> Add More via Admin
+                </Link>
+              </div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {batchMaterials.map((doc) => {
+                  const batchLabel =
+                    BATCH_OPTIONS.find((b) => b.id === doc.batchId)?.label ||
+                    doc.batchId ||
+                    "All Batches";
+                  return (
+                    <div
+                      key={doc.id}
+                      className="rounded-xl border border-[#E6EAF2] bg-[#F6F8FC] p-3.5 flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <span className="inline-block px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 text-[10px] font-extrabold">
+                          {batchLabel}
+                        </span>
+                        <p className="text-xs font-extrabold text-[#0B1530] mt-1 truncate">
+                          {doc.title}
+                        </p>
+                        <p className="text-[11px] text-[#8A94AB] truncate">
+                          {doc.subtitle || doc.fileName || "Batch PDF"}
+                          {doc.fileSizeBytes ? ` • ${formatBytes(doc.fileSizeBytes)}` : ""}
+                        </p>
+                      </div>
+                      {doc.fileUrl && (
+                        <Link
+                          href={`/neet-paper?url=${encodeURIComponent(
+                            doc.fileUrl
+                          )}&title=${encodeURIComponent(doc.title)}`}
+                          className="px-3 py-1.5 rounded-full bg-[#0A1630] hover:bg-[#0B84D8] text-white text-[11px] font-bold shrink-0 transition-colors"
+                        >
+                          Open Reader
+                        </Link>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
           {/* Doubt Engine + Quick Mock Test */}
           <div className="grid lg:grid-cols-3 gap-6">

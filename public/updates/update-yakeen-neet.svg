@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A1630"/>
+      <stop offset="50%" stop-color="#1A2B5B"/>
+      <stop offset="100%" stop-color="#F7931E"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="16" fill="url(#bg4)"/>
+  <circle cx="540" cy="270" r="110" fill="#FDC010" fill-opacity="0.2"/>
+  <rect x="36" y="34" width="192" height="30" rx="15" fill="#F7931E"/>
+  <text x="52" y="54" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="13" font-weight="800">DROPPER BATCH • NEET</text>
+  <text x="36" y="130" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="900">Yakeen NEET 2027</text>
+  <text x="36" y="172" fill="#FDC010" font-family="Arial, sans-serif" font-size="26" font-weight="800">680+ Target Rankers Track</text>
+  <text x="36" y="214" fill="#E2E8F5" font-family="Arial, sans-serif" font-size="17" font-weight="600">NCERT Line-by-Line • AIIMS Mentors • 36 Grand Tests</text>
+  <rect x="36" y="266" width="206" height="44" rx="22" fill="#FFFFFF"/>
+  <text x="56" y="294" fill="#0A1630" font-family="Arial, sans-serif" font-size="15" font-weight="800">Watch Free Demo Class →</text>
+  <rect x="466" y="106" width="134" height="148" rx="22" fill="#FFFFFF" fill-opacity="0.12" stroke="#FDC010" stroke-opacity="0.6"/>
+  <text x="488" y="178" fill="#FDC010" font-family="Arial, sans-serif" font-size="28" font-weight="900">720</text>
+  <text x="488" y="206" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="14" font-weight="700">NEET UG</text>
+</svg>

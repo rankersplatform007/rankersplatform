@@ -22,6 +22,7 @@ import {
   Trophy,
   Users,
   Video,
+  X,
 } from "lucide-react";
 import {
   BATCH_COURSES,
@@ -32,9 +33,12 @@ import {
   FREE_RESOURCES,
   TOP_RANKERS,
 } from "@/data/platformData";
+import { DEFAULT_UPDATES, formatBytes, type ContentItem } from "@/lib/contentTypes";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CbtPreview } from "@/components/CbtPreview";
+import { UpdatesCarousel } from "@/components/UpdatesCarousel";
+import { ModernPdfViewer } from "@/components/ModernPdfViewer";
 import {
   BatchEnrollModal,
   DemoLectureModal,
@@ -42,7 +46,15 @@ import {
   StudentLoginModal,
 } from "@/components/PlatformModals";
 
-export function HomeClient() {
+interface HomeClientProps {
+  initialUpdates?: ContentItem[];
+  initialFreeZone?: ContentItem[];
+}
+
+export function HomeClient({
+  initialUpdates,
+  initialFreeZone = [],
+}: HomeClientProps = {}) {
   const [selectedCategory, setSelectedCategory] = useState<ExamCategory>("all");
   const [heroTrack, setHeroTrack] = useState<"jee" | "neet" | "foundation" | "boards">("jee");
   const [ecosystemTab, setEcosystemTab] = useState<"lectures" | "notes" | "cbt" | "doubts">("cbt");
@@ -51,6 +63,9 @@ export function HomeClient() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [scholarshipOpen, setScholarshipOpen] = useState(false);
   const [downloadedId, setDownloadedId] = useState<string | null>(null);
+  const [activePdfItem, setActivePdfItem] = useState<ContentItem | null>(null);
+
+  const updates = initialUpdates && initialUpdates.length > 0 ? initialUpdates : DEFAULT_UPDATES;
 
   const filteredBatches =
     selectedCategory === "all"
@@ -68,7 +83,14 @@ export function HomeClient() {
         onOpenDemo={() => setDemoCourse(BATCH_COURSES[0])}
       />
 
-      {/* HERO SECTION — Deep Navy #0A1630 + Cyan-to-Saffron Gradient */}
+      {/* LATEST UPDATES CAROUSEL — Right after Navbar */}
+      <UpdatesCarousel
+        updates={updates}
+        onOpenPdf={(item) => setActivePdfItem(item)}
+        onOpenScholarship={() => setScholarshipOpen(true)}
+      />
+
+      {/* HERO SECTION — Moved down below Updates Carousel (Deep Navy #0A1630 + Cyan-to-Saffron Gradient) */}
       <section className="rp-hero-bg text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -637,6 +659,50 @@ export function HomeClient() {
           })}
         </div>
 
+        {/* Newly Uploaded Admin PDFs in Free Zone */}
+        {initialFreeZone.length > 0 && (
+          <div className="mt-6 space-y-3">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B84D8]">
+                Recently Added Study PDFs
+              </p>
+              <span className="text-xs font-semibold text-[#8A94AB]">
+                {initialFreeZone.length} new upload{initialFreeZone.length > 1 ? "s" : ""}
+              </span>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {initialFreeZone.map((doc) => (
+                <div
+                  key={doc.id}
+                  className="rounded-2xl bg-white border border-[#0B84D8]/30 p-4 flex items-center justify-between gap-3 shadow-xs"
+                >
+                  <div className="min-w-0">
+                    <span className="inline-block px-2 py-0.5 rounded-full bg-[#EEF4FF] text-[#0B84D8] text-[10px] font-extrabold uppercase">
+                      {doc.tag}
+                    </span>
+                    <h4 className="text-sm font-extrabold text-[#0B1530] mt-1 truncate">
+                      {doc.title}
+                    </h4>
+                    <p className="text-[11px] text-[#8A94AB] truncate">
+                      {doc.subtitle || doc.fileName || "PDF Study Sheet"}{" "}
+                      {doc.fileSizeBytes ? `• ${formatBytes(doc.fileSizeBytes)}` : ""}
+                    </p>
+                  </div>
+                  {doc.fileUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setActivePdfItem(doc)}
+                      className="px-3.5 py-2 rounded-full rp-grad-bg text-white text-xs font-bold shrink-0 cursor-pointer hover:opacity-95"
+                    >
+                      Read PDF
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="mt-8 rounded-2xl bg-[#0A1630] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-white/10">
           <div className="flex items-start gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-[#F7931E]/20 text-[#FDC010] flex items-center justify-center shrink-0">
@@ -758,6 +824,40 @@ export function HomeClient() {
       <BatchEnrollModal course={enrollCourse} onClose={() => setEnrollCourse(null)} />
       <StudentLoginModal open={loginOpen} onClose={() => setLoginOpen(false)} />
       <ScholarshipModal open={scholarshipOpen} onClose={() => setScholarshipOpen(false)} />
+
+      {/* In-Website Modern PDF Reader Modal for Updates & Free Zone PDFs */}
+      {activePdfItem && activePdfItem.fileUrl && (
+        <div
+          className="fixed inset-0 z-50 bg-[#0A1630]/80 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto flex items-start justify-center"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="w-full max-w-6xl bg-[#F6F8FC] rounded-3xl border border-[#E6EAF2] p-4 sm:p-6 shadow-2xl space-y-4 my-auto">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#EEF4FF] text-[#0B84D8] text-[11px] font-extrabold uppercase">
+                  {activePdfItem.tag}
+                </span>
+                <h3 className="text-base sm:text-lg font-extrabold text-[#0B1530] mt-1">
+                  {activePdfItem.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActivePdfItem(null)}
+                aria-label="Close PDF Reader"
+                className="w-10 h-10 rounded-full bg-white border border-[#E6EAF2] hover:border-[#0B84D8] flex items-center justify-center text-[#0B1530] cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <ModernPdfViewer
+              initialUrl={activePdfItem.fileUrl}
+              initialTitle={activePdfItem.title}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

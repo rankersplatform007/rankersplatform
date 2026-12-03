@@ -21,7 +21,34 @@ export interface PdfChapterItem {
   title: string;
 }
 
-const PDF_URL = "/pdfs/neet-chemistry-revision-sheets.pdf";
+export interface PdfDocOption {
+  id: string;
+  title: string;
+  subtitle?: string;
+  tag?: string;
+  fileUrl: string;
+  fileName?: string;
+  hasBuiltInChapters?: boolean;
+}
+
+export interface ModernPdfViewerProps {
+  docs?: PdfDocOption[];
+  initialDocId?: string;
+  initialUrl?: string;
+  initialTitle?: string;
+}
+
+const DEFAULT_PDF_URL = "/pdfs/neet-chemistry-revision-sheets.pdf";
+
+export const DEFAULT_PDF_OPTION: PdfDocOption = {
+  id: "default-neet-chemistry-21",
+  title: "NEET Chemistry NCERT One-Page Revision Sheets",
+  subtitle: "21 Pages • Class 11 & 12",
+  tag: "NEET Chemistry • NCERT",
+  fileUrl: DEFAULT_PDF_URL,
+  fileName: "Rankers-Platform-NEET-Chemistry-Revision-Sheets.pdf",
+  hasBuiltInChapters: true,
+};
 
 export const NEET_CHEMISTRY_CHAPTERS: PdfChapterItem[] = [
   { page: 1, group: "Overview", code: "Index", title: "One-Page Revision Sheets (Overview)" },
@@ -59,9 +86,38 @@ type PdfDocProxy = {
   }>;
 };
 
-export function ModernPdfViewer() {
+export function ModernPdfViewer({
+  docs,
+  initialDocId,
+  initialUrl,
+  initialTitle,
+}: ModernPdfViewerProps = {}) {
+  const customEntry: PdfDocOption[] =
+    initialUrl && !docs?.some((d) => d.fileUrl === initialUrl)
+      ? [
+          {
+            id: "direct-url-doc",
+            title: initialTitle || "Selected Study Document",
+            subtitle: "Uploaded Study PDF",
+            tag: "Ranker's Platform PDF",
+            fileUrl: initialUrl,
+          },
+        ]
+      : [];
+
+  const docList: PdfDocOption[] =
+    docs && docs.length > 0 ? [...customEntry, ...docs] : [...customEntry, DEFAULT_PDF_OPTION];
+
+  const [selectedDocId, setSelectedDocId] = useState<string>(() => {
+    if (customEntry.length > 0) return customEntry[0].id;
+    if (initialDocId && docList.some((d) => d.id === initialDocId)) return initialDocId;
+    return docList[0].id;
+  });
+
+  const activeDoc = docList.find((d) => d.id === selectedDocId) ?? docList[0];
+
   const [pdfDoc, setPdfDoc] = useState<PdfDocProxy | null>(null);
-  const [numPages, setNumPages] = useState(21);
+  const [numPages, setNumPages] = useState(activeDoc.hasBuiltInChapters ? 21 : 1);
   const [pageNum, setPageNum] = useState(1);
   const [zoomMultiplier, setZoomMultiplier] = useState(1);
   const [loadingDoc, setLoadingDoc] = useState(true);
@@ -80,9 +136,10 @@ export function ModernPdfViewer() {
       try {
         setLoadingDoc(true);
         setLoadError(null);
+        setPageNum(1);
         const pdfjs = await import("pdfjs-dist");
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
-        const loadingTask = pdfjs.getDocument({ url: PDF_URL });
+        const loadingTask = pdfjs.getDocument({ url: activeDoc.fileUrl });
         const doc = (await loadingTask.promise) as unknown as PdfDocProxy;
         if (!cancelled) {
           setPdfDoc(doc);
@@ -100,7 +157,7 @@ export function ModernPdfViewer() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [activeDoc.fileUrl]);
 
   const renderPage = useCallback(
     async (targetPage: number, zoom: number) => {
@@ -150,10 +207,19 @@ export function ModernPdfViewer() {
     return () => window.removeEventListener("resize", onResize);
   }, [pageNum, zoomMultiplier, renderPage]);
 
-  const currentChapter =
-    NEET_CHEMISTRY_CHAPTERS.find((c) => c.page === pageNum) ?? NEET_CHEMISTRY_CHAPTERS[0];
+  const activeChapters: PdfChapterItem[] = activeDoc.hasBuiltInChapters
+    ? NEET_CHEMISTRY_CHAPTERS
+    : Array.from({ length: Math.max(1, numPages) }, (_, idx) => ({
+        page: idx + 1,
+        group: "Overview" as const,
+        code: `Pg ${idx + 1}`,
+        title: `Page ${idx + 1} of ${activeDoc.title}`,
+      }));
 
-  const filteredChapters = NEET_CHEMISTRY_CHAPTERS.filter((c) => {
+  const currentChapter =
+    activeChapters.find((c) => c.page === pageNum) ?? activeChapters[0];
+
+  const filteredChapters = activeChapters.filter((c) => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return true;
     return (
@@ -171,6 +237,32 @@ export function ModernPdfViewer() {
           : "space-y-4"
       }
     >
+      {/* Multi-Paper Selector Strip when Admin has uploaded additional papers */}
+      {docList.length > 1 && (
+        <div className="bg-white rounded-2xl border border-[#E6EAF2] px-4 py-3 flex items-center gap-2 overflow-x-auto shadow-xs">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#8A94AB] shrink-0 mr-1">
+            Available Papers:
+          </span>
+          {docList.map((doc) => {
+            const isSelected = doc.id === activeDoc.id;
+            return (
+              <button
+                key={doc.id}
+                type="button"
+                onClick={() => setSelectedDocId(doc.id)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all cursor-pointer ${
+                  isSelected
+                    ? "bg-[#0A1630] text-white shadow-xs"
+                    : "bg-[#F6F8FC] text-[#46516B] hover:bg-[#EEF4FF] hover:text-[#0B84D8]"
+                }`}
+              >
+                {doc.title}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Top Document Header & Legend */}
       <div className="bg-white rounded-2xl border border-[#E6EAF2] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
         <div className="flex items-start gap-3.5">
@@ -180,29 +272,33 @@ export function ModernPdfViewer() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-0.5 rounded-full bg-[#E8F8EF] text-[#16A34A] text-[11px] font-bold">
-                NEET Chemistry • NCERT
+                {activeDoc.tag || "NEET Paper • PDF"}
               </span>
               <span className="text-xs font-semibold text-[#8A94AB]">
-                21 Pages • Class 11 &amp; 12
+                {numPages} Pages {activeDoc.subtitle ? `• ${activeDoc.subtitle}` : ""}
               </span>
             </div>
             <h1 className="text-lg sm:text-xl font-extrabold text-[#0B1530] mt-1">
-              One-Page Revision Sheets — {currentChapter.code}: {currentChapter.title}
+              {activeDoc.hasBuiltInChapters
+                ? `One-Page Revision Sheets — ${currentChapter.code}: ${currentChapter.title}`
+                : `${activeDoc.title} — Page ${pageNum}`}
             </h1>
-            <div className="flex flex-wrap items-center gap-2 mt-2 text-[11px] font-semibold">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-50 text-[#0B84D8]">
-                <span className="w-2 h-2 rounded-xs bg-[#0B84D8]" /> Key Formulas
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 text-amber-700">
-                <span className="w-2 h-2 rounded-xs bg-[#FDC010]" /> Mnemonics
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-700">
-                <span className="w-2 h-2 rounded-xs bg-rose-500" /> NEET Traps
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 text-[#46516B]">
-                <span className="w-2 h-2 rounded-xs bg-slate-400" /> Older Syllabus
-              </span>
-            </div>
+            {activeDoc.hasBuiltInChapters && (
+              <div className="flex flex-wrap items-center gap-2 mt-2 text-[11px] font-semibold">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-50 text-[#0B84D8]">
+                  <span className="w-2 h-2 rounded-xs bg-[#0B84D8]" /> Key Formulas
+                </span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 text-amber-700">
+                  <span className="w-2 h-2 rounded-xs bg-[#FDC010]" /> Mnemonics
+                </span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-700">
+                  <span className="w-2 h-2 rounded-xs bg-rose-500" /> NEET Traps
+                </span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 text-[#46516B]">
+                  <span className="w-2 h-2 rounded-xs bg-slate-400" /> Older Syllabus
+                </span>
+              </div>
+            )}
           </div>
         </div>
 
@@ -223,8 +319,8 @@ export function ModernPdfViewer() {
             )}
           </button>
           <a
-            href={PDF_URL}
-            download="Rankers-Platform-NEET-Chemistry-Revision-Sheets.pdf"
+            href={activeDoc.fileUrl}
+            download={activeDoc.fileName || "Rankers-Platform-Document.pdf"}
             className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full rp-grad-bg text-white text-xs font-bold shadow-sm hover:opacity-95 transition-opacity"
           >
             <Download className="w-4 h-4" /> Download PDF
@@ -377,8 +473,8 @@ export function ModernPdfViewer() {
                   Inline canvas preview hit an issue ({loadError}). Opening built-in PDF view:
                 </p>
                 <iframe
-                  src={`${PDF_URL}#page=${pageNum}&view=FitH`}
-                  title="NEET Chemistry Revision Sheets"
+                  src={`${activeDoc.fileUrl}#page=${pageNum}&view=FitH`}
+                  title={activeDoc.title}
                   className="w-full h-[560px] rounded-xl bg-white"
                 />
               </div>

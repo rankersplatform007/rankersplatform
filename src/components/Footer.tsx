@@ -122,6 +122,9 @@ export function Footer() {
             reserved.
           </p>
           <div className="flex items-center gap-6">
+            <Link href="/admin" className="text-[#22B8F0] hover:text-white font-semibold transition-colors">
+              Admin Studio
+            </Link>
             <span>Privacy Policy</span>
             <span>Terms &amp; Refund Policy</span>
             <span>Academic Integrity</span>

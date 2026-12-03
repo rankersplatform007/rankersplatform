@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1530"/>
+      <stop offset="55%" stop-color="#1E3A78"/>
+      <stop offset="100%" stop-color="#F15A29"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="16" fill="url(#bg2)"/>
+  <circle cx="535" cy="285" r="120" fill="#FDC010" fill-opacity="0.18"/>
+  <rect x="36" y="34" width="196" height="30" rx="15" fill="#22B8F0"/>
+  <text x="52" y="54" fill="#0A1630" font-family="Arial, sans-serif" font-size="13" font-weight="800">SCHOLARSHIP EXAM • FREE</text>
+  <text x="36" y="130" fill="#FDC010" font-family="Arial, sans-serif" font-size="36" font-weight="900">RPSAT 2027</text>
+  <text x="36" y="172" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="28" font-weight="800">Up to 90% Tuition Waiver</text>
+  <text x="36" y="214" fill="#E2E8F5" font-family="Arial, sans-serif" font-size="17" font-weight="600">National Scholarship &amp; Ranker Aptitude Test (Class 8–12)</text>
+  <rect x="36" y="266" width="212" height="44" rx="22" fill="#FDC010"/>
+  <text x="58" y="294" fill="#0A1630" font-family="Arial, sans-serif" font-size="15" font-weight="800">Claim Free Admit Card →</text>
+  <circle cx="520" cy="145" r="58" fill="#FFFFFF" fill-opacity="0.12" stroke="#FDC010" stroke-width="3"/>
+  <text x="485" y="146" fill="#FDC010" font-family="Arial, sans-serif" font-size="28" font-weight="900">90%</text>
+  <text x="484" y="172" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="13" font-weight="700">SCHOLARSHIP</text>
+</svg>

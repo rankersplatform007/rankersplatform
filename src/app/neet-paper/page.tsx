@@ -1,13 +1,57 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Menu } from "lucide-react";
+import { ArrowLeft, Menu, UploadCloud } from "lucide-react";
 import { AppSidebar } from "@/components/AppSidebar";
-import { ModernPdfViewer } from "@/components/ModernPdfViewer";
+import {
+  DEFAULT_PDF_OPTION,
+  ModernPdfViewer,
+  type PdfDocOption,
+} from "@/components/ModernPdfViewer";
+import type { ContentItem } from "@/lib/contentTypes";
 
 export default function NeetPaperPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [docs, setDocs] = useState<PdfDocOption[]>([DEFAULT_PDF_OPTION]);
+  const [queryOverride, setQueryOverride] = useState<{
+    url?: string;
+    title?: string;
+    docId?: string;
+  }>({});
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const url = params.get("url") || undefined;
+    const title = params.get("title") || undefined;
+    const docId = params.get("doc") || undefined;
+    if (url || title || docId) {
+      setQueryOverride({ url, title, docId });
+    }
+
+    fetch("/api/content", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { neetPapers?: ContentItem[] } | null) => {
+        if (!data?.neetPapers?.length) return;
+        const mapped: PdfDocOption[] = data.neetPapers
+          .filter((item) => Boolean(item.fileUrl))
+          .map((item) => ({
+            id: item.id,
+            title: item.title,
+            subtitle: item.subtitle,
+            tag: item.tag,
+            fileUrl: item.fileUrl!,
+            fileName: item.fileName,
+            hasBuiltInChapters: item.id === DEFAULT_PDF_OPTION.id,
+          }));
+        if (mapped.length > 0) {
+          setDocs(mapped);
+        }
+      })
+      .catch(() => {
+        // Keep built-in default paper if offline
+      });
+  }, []);
 
   return (
     <div className="min-h-screen flex bg-[#F6F8FC] text-[#0B1530]">
@@ -41,6 +85,12 @@ export default function NeetPaperPage() {
 
           <div className="flex items-center gap-2.5">
             <Link
+              href="/admin?section=neet-paper"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#E6EAF2] text-xs font-bold text-[#0B1530] hover:border-[#0B84D8] transition-colors"
+            >
+              <UploadCloud className="w-3.5 h-3.5 text-[#0B84D8]" /> Upload Paper
+            </Link>
+            <Link
               href="/portal"
               className="px-4 py-2 rounded-full border border-[#E6EAF2] text-xs font-bold text-[#0B1530] hover:border-[#0B84D8] transition-colors"
             >
@@ -56,7 +106,13 @@ export default function NeetPaperPage() {
         </header>
 
         <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">
-          <ModernPdfViewer />
+          <ModernPdfViewer
+            key={`${docs.length}-${queryOverride.url || ""}-${queryOverride.docId || ""}`}
+            docs={docs}
+            initialDocId={queryOverride.docId}
+            initialUrl={queryOverride.url}
+            initialTitle={queryOverride.title}
+          />
         </main>
       </div>
     </div>

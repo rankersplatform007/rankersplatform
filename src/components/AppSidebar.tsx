@@ -9,12 +9,13 @@ import {
   Home,
   LayoutGrid,
   Radio,
+  ShieldCheck,
   Sparkles,
   X,
 } from "lucide-react";
 
 interface AppSidebarProps {
-  active: "home" | "portal" | "neet-paper" | "batches" | "tests" | "free-zone";
+  active: "home" | "portal" | "neet-paper" | "batches" | "tests" | "free-zone" | "admin";
   mobileOpen?: boolean;
   hideDesktop?: boolean;
   onCloseMobile?: () => void;
@@ -33,6 +34,7 @@ const NAV_ITEMS = [
   },
   { id: "tests", label: "Test Series", href: "/#ecosystem", icon: ClipboardCheck },
   { id: "free-zone", label: "Free Zone", href: "/#resources", icon: BookOpen },
+  { id: "admin", label: "Admin Upload", href: "/admin", icon: ShieldCheck },
 ] as const;
 
 export function AppSidebar({

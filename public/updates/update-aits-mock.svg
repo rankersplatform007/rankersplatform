@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09152E"/>
+      <stop offset="60%" stop-color="#143266"/>
+      <stop offset="100%" stop-color="#22B8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="16" fill="url(#bg5)"/>
+  <circle cx="525" cy="95" r="105" fill="#F7931E" fill-opacity="0.18"/>
+  <rect x="36" y="34" width="208" height="30" rx="15" fill="#FDC010"/>
+  <text x="52" y="54" fill="#0A1630" font-family="Arial, sans-serif" font-size="13" font-weight="800">TEST SERIES • CBT MODE</text>
+  <text x="36" y="130" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="900">Prachand AITS 2027</text>
+  <text x="36" y="172" fill="#22B8F0" font-family="Arial, sans-serif" font-size="26" font-weight="800">Real NTA CBT Interface</text>
+  <text x="36" y="214" fill="#B9C4DD" font-family="Arial, sans-serif" font-size="17" font-weight="600">All India Rank Predictor + Instant Question Analytics</text>
+  <rect x="36" y="266" width="194" height="44" rx="22" fill="#F7931E"/>
+  <text x="56" y="294" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="15" font-weight="800">Try CBT Sample Test →</text>
+  <rect x="466" y="116" width="136" height="128" rx="20" fill="#0A1630" stroke="#22B8F0" stroke-width="2"/>
+  <text x="490" y="174" fill="#22B8F0" font-family="Arial, sans-serif" font-size="26" font-weight="900">AIR</text>
+  <text x="488" y="206" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="14" font-weight="700">PREDICTOR</text>
+</svg>
