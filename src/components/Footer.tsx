@@ -72,6 +72,11 @@ export function Footer() {
             <h4 className="text-sm font-bold text-white mb-4">Free Zone</h4>
             <ul className="space-y-2.5 text-sm text-[#AEB9D4]">
               <li>
+                <Link href="/neet-paper" className="hover:text-white transition-colors text-[#F7931E] font-semibold">
+                  NEET Paper — Chemistry Revision PDF
+                </Link>
+              </li>
+              <li>
                 <Link href="/#resources" className="hover:text-white transition-colors">
                   JEE &amp; NEET Formula Sheets
                 </Link>

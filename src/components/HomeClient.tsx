@@ -636,6 +636,31 @@ export function HomeClient() {
             );
           })}
         </div>
+
+        <div className="mt-8 rounded-2xl bg-[#0A1630] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-white/10">
+          <div className="flex items-start gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-[#F7931E]/20 text-[#FDC010] flex items-center justify-center shrink-0">
+              <FileText className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#22B8F0]">
+                Featured Study PDF • 21 Chapters
+              </span>
+              <h3 className="text-base sm:text-lg font-extrabold">
+                NEET Chemistry NCERT One-Page Revision Sheets
+              </h3>
+              <p className="text-xs text-[#B9C4DD]">
+                Open inside our modern built-in website reader with instant Class 11 &amp; 12 chapter jump.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/neet-paper"
+            className="px-5 py-2.5 rounded-full rp-grad-bg text-white text-xs font-bold hover:opacity-95 shrink-0 text-center"
+          >
+            Open NEET Paper Reader →
+          </Link>
+        </div>
       </section>
 
       {/* KOTA & IIT/AIIMS FACULTY */}
