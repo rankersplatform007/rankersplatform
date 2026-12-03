@@ -64,14 +64,9 @@ export function Navbar({ onOpenLogin, onOpenScholarship, onOpenDemo }: NavbarPro
             className="w-10 h-10 rounded-full object-contain shrink-0 ring-1 ring-white/15 group-hover:scale-105 transition-transform"
           />
           <div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-lg font-extrabold tracking-tight text-white">
-                Ranker&apos;s <span className="rp-grad-text">Platform</span>
-              </span>
-              <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-[#22B8F0] border border-white/15">
-                .in
-              </span>
-            </div>
+            <span className="text-lg font-extrabold tracking-tight text-white">
+              Ranker&apos;s <span className="rp-grad-text">Platform</span>
+            </span>
             <p className="text-[11px] text-[#9FAACB] font-medium -mt-0.5">
               NEET • JEE • Foundation
             </p>

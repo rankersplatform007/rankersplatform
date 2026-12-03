@@ -17,7 +17,7 @@ export function Footer() {
                 <p className="text-lg font-extrabold text-white tracking-tight">
                   Ranker&apos;s <span className="rp-grad-text">Platform</span>
                 </p>
-                <p className="text-xs text-[#8A94AB]">rankersplatform.in</p>
+                <p className="text-xs text-[#8A94AB]">NEET • JEE • Foundation</p>
               </div>
             </div>
             <p className="text-sm text-[#AEB9D4] leading-relaxed">
