@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Award,
@@ -25,6 +25,26 @@ interface NavbarProps {
 export function Navbar({ onOpenLogin, onOpenScholarship, onOpenDemo }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarDrawerOpen, setSidebarDrawerOpen] = useState(false);
+  const [signedInName, setSignedInName] = useState<string | null>(null);
+
+  useEffect(() => {
+    const syncSession = () => {
+      try {
+        const raw = window.localStorage.getItem("rp_student_session");
+        if (raw) {
+          const parsed = JSON.parse(raw) as { name?: string };
+          setSignedInName(parsed.name || "Student");
+        } else {
+          setSignedInName(null);
+        }
+      } catch {
+        setSignedInName(null);
+      }
+    };
+    syncSession();
+    window.addEventListener("rp-session-changed", syncSession);
+    return () => window.removeEventListener("rp-session-changed", syncSession);
+  }, []);
 
   return (
     <>
@@ -140,7 +160,15 @@ export function Navbar({ onOpenLogin, onOpenScholarship, onOpenDemo }: NavbarPro
                 Free Demo
               </button>
             )}
-            {onOpenLogin ? (
+            {signedInName ? (
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-bold text-white rp-grad-bg shadow-[0_6px_18px_rgba(247,147,30,0.28)] hover:opacity-95 transition-all"
+              >
+                <UserCheck className="w-4 h-4" />
+                {signedInName.split(/\s+/)[0]}&apos;s Dashboard →
+              </Link>
+            ) : onOpenLogin ? (
               <button
                 type="button"
                 onClick={onOpenLogin}
@@ -151,11 +179,11 @@ export function Navbar({ onOpenLogin, onOpenScholarship, onOpenDemo }: NavbarPro
               </button>
             ) : (
               <Link
-                href="/portal"
+                href="/dashboard"
                 className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-bold text-white rp-grad-bg shadow-[0_6px_18px_rgba(247,147,30,0.28)] hover:opacity-95 transition-all"
               >
                 <UserCheck className="w-4 h-4" />
-                Student Portal
+                Student Dashboard
               </Link>
             )}
           </div>
@@ -233,17 +261,27 @@ export function Navbar({ onOpenLogin, onOpenScholarship, onOpenDemo }: NavbarPro
                   Watch Free Demo Lecture
                 </button>
               )}
-              {onOpenLogin && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenLogin();
-                  }}
-                  className="w-full py-2.5 rounded-full text-sm font-bold text-white rp-grad-bg cursor-pointer"
+              {signedInName ? (
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full py-2.5 rounded-full text-sm font-bold text-white text-center rp-grad-bg"
                 >
-                  Login / Start Free
-                </button>
+                  Open {signedInName.split(/\s+/)[0]}&apos;s Dashboard →
+                </Link>
+              ) : (
+                onOpenLogin && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onOpenLogin();
+                    }}
+                    className="w-full py-2.5 rounded-full text-sm font-bold text-white rp-grad-bg cursor-pointer"
+                  >
+                    Login / Start Free
+                  </button>
+                )
               )}
             </div>
           </div>

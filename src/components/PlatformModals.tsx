@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   CheckCircle2,
   Download,
@@ -382,15 +383,44 @@ interface LoginModalProps {
 }
 
 export function StudentLoginModal({ open, onClose }: LoginModalProps) {
+  const router = useRouter();
   const [mode, setMode] = useState<"phone" | "email">("phone");
+  const [studentName, setStudentName] = useState("");
   const [inputVal, setInputVal] = useState("");
+  const [goal, setGoal] = useState("NEET 2027");
+  const [otpCode, setOtpCode] = useState("4827");
   const [otpSent, setOtpSent] = useState(false);
 
   if (!open) return null;
 
+  const completeLogin = () => {
+    const cleanName =
+      studentName.trim() ||
+      (mode === "email" && inputVal.includes("@")
+        ? inputVal.split("@")[0].replace(/[^a-zA-Z0-9]/g, " ")
+        : "Riya");
+    try {
+      window.localStorage.setItem(
+        "rp_student_session",
+        JSON.stringify({
+          name: cleanName || "Riya",
+          identifier: inputVal.trim(),
+          goal,
+          loggedInAt: new Date().toISOString(),
+        })
+      );
+      window.dispatchEvent(new Event("rp-session-changed"));
+    } catch {
+      // Ignore storage errors
+    }
+    setOtpSent(false);
+    onClose();
+    router.push("/dashboard");
+  };
+
   return (
-    <div className="fixed inset-0 z-50 bg-[#0A1630]/80 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#E6EAF2] relative">
+    <div className="fixed inset-0 z-50 bg-[#0A1630]/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#E6EAF2] relative my-auto">
         <button
           type="button"
           onClick={onClose}
@@ -410,10 +440,10 @@ export function StudentLoginModal({ open, onClose }: LoginModalProps) {
           Sign in to Ranker&apos;s Platform
         </h3>
         <p className="text-sm text-[#46516B] mt-1">
-          Access your live classes, recorded lectures, DPPs, and AITS scorecards.
+          Open your daily plan, live classes, performance snapshot, and weak-chapter practice.
         </p>
 
-        <div className="grid grid-cols-2 gap-1.5 bg-[#F6F8FC] p-1 rounded-xl my-5">
+        <div className="grid grid-cols-2 gap-1.5 bg-[#F6F8FC] p-1 rounded-xl my-4">
           <button
             type="button"
             onClick={() => {
@@ -443,10 +473,33 @@ export function StudentLoginModal({ open, onClose }: LoginModalProps) {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            setOtpSent(true);
+            if (mode === "phone" && !otpSent) {
+              setOtpSent(true);
+              return;
+            }
+            completeLogin();
           }}
           className="space-y-3"
         >
+          <div className="grid grid-cols-2 gap-2.5">
+            <input
+              type="text"
+              value={studentName}
+              onChange={(e) => setStudentName(e.target.value)}
+              placeholder="Your Name (e.g. Riya)"
+              className="px-3.5 py-2.5 rounded-xl border border-[#E6EAF2] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B84D8]"
+            />
+            <select
+              value={goal}
+              onChange={(e) => setGoal(e.target.value)}
+              className="px-3 py-2.5 rounded-xl border border-[#E6EAF2] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0B84D8]"
+            >
+              <option value="NEET 2027">NEET 2027</option>
+              <option value="JEE 2027">JEE 2027</option>
+              <option value="Foundation 9–10">Foundation 9–10</option>
+            </select>
+          </div>
+
           <input
             type={mode === "phone" ? "tel" : "email"}
             required
@@ -458,36 +511,45 @@ export function StudentLoginModal({ open, onClose }: LoginModalProps) {
             className="w-full px-4 py-2.5 rounded-xl border border-[#E6EAF2] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B84D8]"
           />
 
-          {otpSent ? (
+          {otpSent && mode === "phone" ? (
             <div className="space-y-3">
-              <div className="rounded-xl bg-[#EEF4FF] border border-sky-200 p-3 text-xs text-[#0B1530]">
-                OTP authentication preview ready! Click below to explore the live Student Dashboard.
+              <div className="rounded-xl bg-[#EEF4FF] border border-sky-200 p-3 space-y-2">
+                <p className="text-xs font-semibold text-[#0B1530]">
+                  Enter 4-digit OTP sent to {inputVal || "your mobile"} (Demo OTP: 4827)
+                </p>
+                <input
+                  type="text"
+                  maxLength={6}
+                  required
+                  value={otpCode}
+                  onChange={(e) => setOtpCode(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-lg border border-sky-300 bg-white text-center font-extrabold tracking-[0.4em] text-base focus:outline-none focus:ring-2 focus:ring-[#0B84D8]"
+                />
               </div>
-              <Link
-                href="/portal"
-                onClick={onClose}
-                className="block w-full py-2.5 rounded-full rp-grad-bg text-white text-center font-bold text-sm hover:opacity-95"
+              <button
+                type="submit"
+                className="w-full py-2.5 rounded-full rp-grad-bg text-white text-center font-bold text-sm hover:opacity-95 cursor-pointer"
               >
-                Enter Student Portal Preview →
-              </Link>
+                Verify &amp; Open Student Dashboard →
+              </button>
             </div>
           ) : (
             <button
               type="submit"
               className="w-full py-2.5 rounded-full rp-grad-bg text-white font-bold text-sm hover:opacity-95 cursor-pointer"
             >
-              Get OTP / Continue
+              {mode === "phone" ? "Get OTP / Continue" : "Sign In & Open Dashboard →"}
             </button>
           )}
         </form>
 
         <div className="mt-4 pt-4 border-t border-[#E6EAF2] text-center">
           <Link
-            href="/portal"
+            href="/dashboard"
             onClick={onClose}
             className="text-xs font-bold text-[#0B84D8] hover:underline"
           >
-            Skip login &amp; preview the Student Lecture Portal →
+            Preview Student Dashboard directly →
           </Link>
         </div>
       </div>

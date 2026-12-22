@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   FileText,
   Home,
+  LayoutDashboard,
   LayoutGrid,
   Radio,
   ShieldCheck,
@@ -15,7 +16,15 @@ import {
 } from "lucide-react";
 
 interface AppSidebarProps {
-  active: "home" | "portal" | "neet-paper" | "batches" | "tests" | "free-zone" | "admin";
+  active:
+    | "home"
+    | "dashboard"
+    | "portal"
+    | "neet-paper"
+    | "batches"
+    | "tests"
+    | "free-zone"
+    | "admin";
   mobileOpen?: boolean;
   hideDesktop?: boolean;
   onCloseMobile?: () => void;
@@ -23,6 +32,7 @@ interface AppSidebarProps {
 
 const NAV_ITEMS = [
   { id: "home", label: "Home", href: "/", icon: Home },
+  { id: "dashboard", label: "Student Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { id: "batches", label: "My Batches", href: "/#batches", icon: LayoutGrid },
   { id: "portal", label: "Live & Lectures", href: "/portal", icon: Radio },
   {
