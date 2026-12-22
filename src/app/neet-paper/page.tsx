@@ -86,6 +86,12 @@ export default function NeetPaperPage() {
 
             <div className="flex items-center gap-2.5">
               <Link
+                href="/free-zone"
+                className="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs font-bold text-[#22B8F0] hover:border-[#22B8F0] transition-colors"
+              >
+                Free PDFs
+              </Link>
+              <Link
                 href="/test-series"
                 className="px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs font-bold text-[#FDC010] hover:border-[#F7931E] transition-colors"
               >

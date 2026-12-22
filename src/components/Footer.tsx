@@ -38,7 +38,7 @@ export function Footer() {
             <Link href="/test-series" className="text-[#FDC010] hover:text-[#F7931E] transition-colors">
               Test Series
             </Link>
-            <Link href="/#resources" className="text-[#22B8F0] hover:text-white transition-colors">
+            <Link href="/free-zone" className="text-[#22B8F0] hover:text-white transition-colors">
               Free Zone
             </Link>
           </div>

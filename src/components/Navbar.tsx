@@ -64,7 +64,7 @@ export function Navbar(_props: NavbarProps) {
               Test Series
             </Link>
             <Link
-              href="/#resources"
+              href="/free-zone"
               className="rp-grad-bg text-white hover:opacity-95 px-4 py-1.5 rounded-xl transition-opacity flex items-center gap-1.5 font-bold shadow-xs"
             >
               <BookOpen className="w-4 h-4" />
@@ -103,7 +103,7 @@ export function Navbar(_props: NavbarProps) {
               Test Series (NEET Physics)
             </Link>
             <Link
-              href="/#resources"
+              href="/free-zone"
               onClick={() => setMobileOpen(false)}
               className="block py-2 text-sm font-semibold text-[#22B8F0]"
             >

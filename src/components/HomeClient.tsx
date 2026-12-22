@@ -7,10 +7,8 @@ import {
   Award,
   BookMarked,
   BookOpen,
-  CheckCircle2,
   ClipboardCheck,
   Clock,
-  Download,
   FileText,
   X,
 } from "lucide-react";
@@ -30,7 +28,6 @@ export function HomeClient({
   initialUpdates,
   initialFreeZone = [],
 }: HomeClientProps = {}) {
-  const [downloadedId, setDownloadedId] = useState<string | null>(null);
   const [activePdfItem, setActivePdfItem] = useState<ContentItem | null>(null);
 
   const updates = initialUpdates && initialUpdates.length > 0 ? initialUpdates : DEFAULT_UPDATES;
@@ -74,13 +71,13 @@ export function HomeClient({
                 <ClipboardCheck className="w-4 h-4" /> Attempt Test Series{" "}
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <a
-                href="#resources"
+              <Link
+                href="/free-zone"
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/5 text-white font-bold text-sm sm:text-base border border-[#22B8F0]/45 hover:bg-white/10 transition-all"
               >
                 <BookOpen className="w-5 h-5 text-[#22B8F0]" />
-                Explore Free Zone
-              </a>
+                Free PDFs &amp; Zone
+              </Link>
             </div>
           </div>
         </div>
@@ -171,7 +168,7 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* FREE ZONE SECTION */}
+      {/* FREE ZONE & FREE PDF LAUNCHER SECTION (Links to Dedicated /free-zone Page) */}
       <section
         id="resources"
         className="scroll-mt-20 py-14 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full"
@@ -179,21 +176,36 @@ export function HomeClient({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-wider text-[#0B84D8]">
-              Free Zone • No Login Required
+              Free Zone • Dedicated PDF Vault
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#091224] mt-1">
-              Free Study Material &amp; PYQ Vault
+              Free PDFs &amp; Study Material Vault
             </h2>
             <p className="text-sm sm:text-base text-[#43506B] mt-1.5">
-              Start learning today with curated formula sheets, solved previous year papers, and
-              NCERT highlights.
+              Open the dedicated Free PDF page to read NCERT highlights, formula sheets, and solved
+              PYQs — paired directly with our Test Series.
             </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              href="/free-zone"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full rp-grad-bg text-white text-sm font-extrabold shadow-[0_6px_18px_rgba(11,132,216,0.22)] hover:opacity-95"
+            >
+              Open Free PDFs <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/test-series"
+              className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white border border-[#E2E8F2] hover:border-[#0B84D8] text-[#091224] text-sm font-bold transition-colors"
+            >
+              <ClipboardCheck className="w-4 h-4 text-[#F7931E]" /> Test Series
+            </Link>
           </div>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {FREE_RESOURCES.map((res) => {
-            const isAccessed = downloadedId === res.id;
+            const targetHref = res.id === "res4" ? "/test-series?start=1" : "/free-zone";
             return (
               <div
                 key={res.id}
@@ -213,25 +225,12 @@ export function HomeClient({
                   <p className="text-xs text-[#43506B] leading-relaxed">{res.description}</p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setDownloadedId(res.id)}
-                  className={`w-full py-2.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-                    isAccessed
-                      ? "bg-[#E8F8EF] text-[#16A34A]"
-                      : "bg-[#F5F8FC] hover:bg-[#091224] hover:text-white text-[#091224]"
-                  }`}
+                <Link
+                  href={targetHref}
+                  className="w-full py-2.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 bg-[#F5F8FC] hover:bg-[#091224] hover:text-white text-[#091224] transition-all"
                 >
-                  {isAccessed ? (
-                    <>
-                      <CheckCircle2 className="w-4 h-4" /> Unlocked in Free Zone
-                    </>
-                  ) : (
-                    <>
-                      <Download className="w-4 h-4" /> Access {res.category}
-                    </>
-                  )}
-                </button>
+                  <FileText className="w-4 h-4 text-[#0B84D8]" /> Open {res.category} →
+                </Link>
               </div>
             );
           })}
@@ -244,9 +243,12 @@ export function HomeClient({
               <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B84D8]">
                 Recently Added Study PDFs
               </p>
-              <span className="text-xs font-semibold text-[#7B88A1]">
-                {initialFreeZone.length} new upload{initialFreeZone.length > 1 ? "s" : ""}
-              </span>
+              <Link
+                href="/free-zone"
+                className="text-xs font-bold text-[#0B84D8] hover:text-[#F7931E]"
+              >
+                View All ({initialFreeZone.length}) →
+              </Link>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {initialFreeZone.map((doc) => (
@@ -294,17 +296,25 @@ export function HomeClient({
                 NEET Chemistry NCERT One-Page Revision Sheets
               </h3>
               <p className="text-xs text-[#B6C2DC]">
-                Open inside our modern built-in website reader with instant Class 11 &amp; 12
-                chapter jump.
+                Open inside our Free PDF Vault or dedicated interactive reader with instant Class 11
+                &amp; 12 chapter jump.
               </p>
             </div>
           </div>
-          <Link
-            href="/neet-paper"
-            className="px-5 py-2.5 rounded-full rp-grad-bg text-white text-xs font-extrabold hover:opacity-95 shrink-0 text-center shadow-sm"
-          >
-            Open NEET Paper Reader →
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              href="/free-zone"
+              className="px-5 py-2.5 rounded-full rp-grad-bg text-white text-xs font-extrabold hover:opacity-95 text-center shadow-sm"
+            >
+              Open Free PDF Vault →
+            </Link>
+            <Link
+              href="/test-series"
+              className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold text-center transition-colors"
+            >
+              Test Series
+            </Link>
+          </div>
         </div>
       </section>
 

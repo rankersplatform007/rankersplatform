@@ -67,10 +67,10 @@ export const SECTION_DEFINITIONS: SectionDefinition[] = [
     id: "free-zone",
     stepNumber: 3,
     shortName: "Free Zone Vault",
-    title: "Free Study Resources Vault (#resources)",
-    destinationPath: "/#resources  →  Free Study Vault Cards",
+    title: "Free Study Resources Vault (/free-zone)",
+    destinationPath: "/free-zone  →  Dedicated Free PDF Vault Page",
     placementSummary:
-      "Appears as a resource card inside the Free Zone section on the homepage & opens inside the website's built-in reader.",
+      "Appears inside the dedicated Free Zone PDF Vault page & homepage Free Zone card, opening inside the website's built-in reader.",
     acceptedFiles: "PDF Document (Formula Sheet, PYQ Pack, NCERT Notes)",
     needsThumbnail: false,
     needsBatch: false,
