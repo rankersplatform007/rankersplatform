@@ -47,7 +47,7 @@ export function AppSidebar({
           />
           <div>
             <span className="text-base font-extrabold tracking-tight text-white">
-              Ranker&apos;s <span className="rp-grad-text">Platform</span>
+              Ranker&apos;s Platform
             </span>
             <p className="text-[10px] text-[#A99EC9] -mt-0.5">NEET • JEE • Foundation</p>
           </div>

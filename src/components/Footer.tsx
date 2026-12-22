@@ -16,7 +16,7 @@ export function Footer() {
               />
               <div>
                 <p className="text-lg font-extrabold text-white tracking-tight">
-                  Ranker&apos;s <span className="rp-grad-text">Platform</span>
+                  Ranker&apos;s Platform
                 </p>
                 <p className="text-xs text-[#A99EC9]">NEET • JEE • Foundation</p>
               </div>

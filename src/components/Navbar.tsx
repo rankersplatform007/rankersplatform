@@ -39,7 +39,7 @@ export function Navbar(_props: NavbarProps) {
               />
               <div>
                 <span className="text-lg font-extrabold tracking-tight text-white">
-                  Ranker&apos;s <span className="rp-grad-text">Platform</span>
+                  Ranker&apos;s Platform
                 </span>
                 <p className="text-[11px] text-[#A99EC9] font-medium -mt-0.5">
                   NEET • JEE • Foundation
