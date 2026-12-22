@@ -32,9 +32,10 @@ export function AppSidebar({
 }: AppSidebarProps) {
   const sidebarContent = (
     <div
-      className="flex flex-col h-full text-white/80 px-3.5 py-5 border-r border-white/10"
+      className="flex flex-col h-full text-[#C5D1EA] px-3.5 py-5 border-r border-white/10"
       style={{
-        background: "linear-gradient(180deg, #163042 0%, #1D2554 48%, #2E1A5E 100%)",
+        background:
+          "radial-gradient(260px 260px at 0% 0%, rgba(34, 184, 240, 0.16) 0%, transparent 70%), radial-gradient(260px 260px at 100% 100%, rgba(247, 147, 30, 0.16) 0%, transparent 70%), #091224",
       }}
     >
       <div className="flex items-center justify-between px-2 pb-6">
@@ -42,13 +43,13 @@ export function AppSidebar({
           <img
             src="/rp-logo.png"
             alt="Ranker's Platform Logo"
-            className="w-9 h-9 rounded-full object-contain ring-2 ring-white/25 bg-[#18191B] shrink-0"
+            className="w-9 h-9 rounded-full object-contain ring-2 ring-[#22B8F0]/40 bg-[#091224] shrink-0"
           />
           <div>
             <span className="text-base font-extrabold tracking-tight text-white">
-              Ranker&apos;s <span className="text-[#5CE1E6]">Platform</span>
+              Ranker&apos;s <span className="rp-grad-text">Platform</span>
             </span>
-            <p className="text-[10px] text-white/70 -mt-0.5">NEET • JEE • Foundation</p>
+            <p className="text-[10px] text-[#8E9CB8] -mt-0.5">NEET • JEE • Foundation</p>
           </div>
         </Link>
         {onCloseMobile && (
@@ -58,14 +59,14 @@ export function AppSidebar({
             aria-label="Close sidebar"
             className={`${
               hideDesktop ? "" : "lg:hidden "
-            }p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 cursor-pointer`}
+            }p-1.5 rounded-lg text-[#98A6C4] hover:text-white hover:bg-white/10 cursor-pointer`}
           >
             <X className="w-5 h-5" />
           </button>
         )}
       </div>
 
-      <nav className="space-y-1 flex-1">
+      <nav className="space-y-1.5 flex-1">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = active === item.id;
@@ -76,18 +77,23 @@ export function AppSidebar({
               onClick={onCloseMobile}
               className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                 isActive
-                  ? "bg-white/15 text-white border-l-[3px] border-[#00C4CC] shadow-xs"
-                  : "text-white/75 hover:bg-white/10 hover:text-white"
+                  ? "bg-gradient-to-r from-[#22B8F0]/20 via-[#0B84D8]/15 to-[#F7931E]/20 text-white border-l-[3px] border-[#F7931E] shadow-xs"
+                  : "text-[#B6C2DC] hover:bg-white/5 hover:text-white"
               }`}
             >
               <span className="flex items-center gap-3">
-                <Icon className={`w-4 h-4 ${isActive ? "text-[#5CE1E6]" : "text-white/65"}`} />
+                <Icon className={`w-4 h-4 ${isActive ? "text-[#22B8F0]" : "text-[#8E9CB8]"}`} />
                 {item.label}
               </span>
             </Link>
           );
         })}
       </nav>
+
+      <div className="pt-4 border-t border-white/10 px-2">
+        <div className="h-1 w-full rounded-full rp-logo-spectrum opacity-80 mb-2.5" />
+        <p className="text-[11px] font-semibold text-[#8E9CB8]">rankersplatform.in</p>
+      </div>
     </div>
   );
 

@@ -167,7 +167,7 @@ export function UpdatesCarousel({
   const renderCardInner = (item: ContentItem) => (
     <>
       {/* 16:9 Thumbnail Frame */}
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl rp-canva-bar border border-[#E5E7F0]">
+      <div className="relative aspect-video w-full overflow-hidden rounded-xl rp-hero-bg border border-[#E2E8F2]">
         {item.thumbnailUrl ? (
           <img
             src={item.thumbnailUrl}
@@ -190,19 +190,19 @@ export function UpdatesCarousel({
         )}
 
         <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-          <span className="px-2.5 py-0.5 rounded-full bg-[#1D1B38]/85 backdrop-blur-xs text-white border border-white/25 text-[10px] font-extrabold tracking-wide uppercase">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#091224]/85 backdrop-blur-xs text-white border border-white/25 text-[10px] font-extrabold tracking-wide uppercase">
             {item.tag}
           </span>
           {item.badgeText && (
-            <span className="px-2 py-0.5 rounded-full bg-[#7D2AE8] text-white text-[10px] font-extrabold tracking-wide uppercase shadow-xs">
+            <span className="px-2 py-0.5 rounded-full bg-[#F7931E] text-white text-[10px] font-extrabold tracking-wide uppercase shadow-xs">
               {item.badgeText}
             </span>
           )}
         </div>
 
         {item.fileUrl && (
-          <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-[#18191B] text-[10px] font-extrabold shadow-xs">
-            <FileText className="w-3 h-3 text-[#7D2AE8]" /> Open PDF
+          <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-[#091224] text-[10px] font-extrabold shadow-xs">
+            <FileText className="w-3 h-3 text-[#0B84D8]" /> Open PDF
           </span>
         )}
       </div>
@@ -210,13 +210,13 @@ export function UpdatesCarousel({
       {/* Title & Subtitle */}
       <div className="pt-2.5 px-1 space-y-1">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-sm font-extrabold text-[#18191B] leading-snug line-clamp-2 group-hover:text-[#7D2AE8] transition-colors">
+          <h3 className="text-sm font-extrabold text-[#091224] leading-snug line-clamp-2 group-hover:text-[#0B84D8] transition-colors">
             {item.title}
           </h3>
-          <ArrowUpRight className="w-4 h-4 text-[#7C8598] group-hover:text-[#7D2AE8] shrink-0 mt-0.5 transition-colors" />
+          <ArrowUpRight className="w-4 h-4 text-[#7B88A1] group-hover:text-[#F7931E] shrink-0 mt-0.5 transition-colors" />
         </div>
         {item.subtitle && (
-          <p className="text-xs text-[#4B5563] line-clamp-1">{item.subtitle}</p>
+          <p className="text-xs text-[#43506B] line-clamp-1">{item.subtitle}</p>
         )}
       </div>
     </>
@@ -231,17 +231,17 @@ export function UpdatesCarousel({
         setIsHovered(false);
         dragStateRef.current.active = false;
       }}
-      className="bg-white border-b border-[#E5E7F0] py-5 sm:py-6"
+      className="bg-white border-b border-[#E2E8F2] py-5 sm:py-6"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
         {/* Top Row: Heading + Play/Pause + Next/Prev Buttons */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F2ECFF] border border-[#7D2AE8]/20 text-[#7D2AE8] text-[11px] font-extrabold uppercase tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-[#00C4CC] animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF6FE] border border-[#22B8F0]/30 text-[#0B84D8] text-[11px] font-extrabold uppercase tracking-wider">
+              <span className="w-2 h-2 rounded-full bg-[#F7931E] animate-pulse" />
               Latest Updates
             </span>
-            <h2 className="text-sm sm:text-base font-extrabold text-[#18191B]">
+            <h2 className="text-sm sm:text-base font-extrabold text-[#091224]">
               Recent Batches, Exam PDFs &amp; Announcements
             </h2>
           </div>
@@ -254,12 +254,12 @@ export function UpdatesCarousel({
                   onClick={() => setAutoPlay((v) => !v)}
                   aria-label={autoPlay ? "Pause auto slide" : "Play auto slide"}
                   title={autoPlay ? "Pause auto-sliding" : "Resume auto-sliding"}
-                  className="w-9 h-9 rounded-full border border-[#E5E7F0] bg-[#F6F7FB] hover:border-[#7D2AE8] text-[#18191B] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-[#E2E8F2] bg-[#F5F8FC] hover:border-[#0B84D8] text-[#091224] flex items-center justify-center transition-colors cursor-pointer"
                 >
                   {autoPlay ? (
-                    <Pause className="w-3.5 h-3.5 text-[#7D2AE8]" />
+                    <Pause className="w-3.5 h-3.5 text-[#0B84D8]" />
                   ) : (
-                    <Play className="w-3.5 h-3.5 text-[#00C4CC]" />
+                    <Play className="w-3.5 h-3.5 text-[#F7931E]" />
                   )}
                 </button>
               )}
@@ -268,7 +268,7 @@ export function UpdatesCarousel({
                 onClick={handlePrev}
                 aria-label="Previous update"
                 disabled={total <= visibleCount}
-                className="w-9 h-9 rounded-full border border-[#E5E7F0] bg-[#F6F7FB] hover:bg-[#7D2AE8] hover:text-white hover:border-[#7D2AE8] disabled:opacity-40 flex items-center justify-center text-[#18191B] transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full border border-[#E2E8F2] bg-[#F5F8FC] hover:bg-[#091224] hover:text-white hover:border-[#091224] disabled:opacity-40 flex items-center justify-center text-[#091224] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -277,7 +277,7 @@ export function UpdatesCarousel({
                 onClick={handleNext}
                 aria-label="Next update"
                 disabled={total <= visibleCount}
-                className="inline-flex items-center gap-1 h-9 px-3.5 rounded-full rp-grad-bg hover:opacity-95 disabled:opacity-40 text-white text-xs font-bold transition-opacity cursor-pointer"
+                className="inline-flex items-center gap-1 h-9 px-3.5 rounded-full bg-[#091224] hover:bg-[#0B84D8] disabled:opacity-40 text-white text-xs font-bold transition-colors cursor-pointer"
               >
                 Next <ChevronRight className="w-4 h-4" />
               </button>
@@ -351,8 +351,8 @@ export function UpdatesCarousel({
                   onClick={() => scrollToIndex(idx)}
                   className={`h-1.5 rounded-full transition-all cursor-pointer ${
                     idx === clampedStart
-                      ? "w-6 bg-[#7D2AE8]"
-                      : "w-2 bg-[#D6D8E4] hover:bg-[#9CA3AF]"
+                      ? "w-6 bg-[#0B84D8]"
+                      : "w-2 bg-[#D6DEEC] hover:bg-[#8E9CB8]"
                   }`}
                 />
               ))}

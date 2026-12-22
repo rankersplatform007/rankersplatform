@@ -54,7 +54,7 @@ export default function NeetPaperPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex bg-[#F6F7FB] text-[#18191B]">
+    <div className="min-h-screen flex bg-[#F5F8FC] text-[#091224]">
       <AppSidebar
         active="neet-paper"
         mobileOpen={sidebarOpen}
@@ -63,40 +63,43 @@ export default function NeetPaperPage() {
 
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Clean Top App Bar */}
-        <header className="sticky top-0 z-30 h-16 rp-canva-bar text-white px-4 sm:px-6 flex items-center justify-between gap-4 shadow-sm border-b border-white/15">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Open study sidebar"
-              className="lg:hidden p-2 rounded-xl bg-white/15 border border-white/25 text-white hover:bg-white/25 cursor-pointer"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-            <div>
-              <p className="text-sm sm:text-base font-extrabold text-white">
-                NEET Paper &amp; NCERT Revision Vault
-              </p>
-              <p className="text-[11px] text-white/80 hidden sm:block">
-                Interactive In-Browser Study Reader • Class 11 &amp; 12 Chemistry
-              </p>
+        <header className="sticky top-0 z-30 rp-logo-header text-white shadow-sm">
+          <div className="h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(true)}
+                aria-label="Open study sidebar"
+                className="lg:hidden p-2 rounded-xl bg-white/5 border border-white/15 text-[#22B8F0] hover:bg-white/10 cursor-pointer"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+              <div>
+                <p className="text-sm sm:text-base font-extrabold text-white">
+                  NEET Paper &amp; NCERT Revision Vault
+                </p>
+                <p className="text-[11px] text-[#98A6C4] hidden sm:block">
+                  Interactive In-Browser Study Reader • Class 11 &amp; 12 Chemistry
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <Link
+                href="/test-series"
+                className="px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs font-bold text-[#FDC010] hover:border-[#F7931E] transition-colors"
+              >
+                Test Series
+              </Link>
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full rp-grad-bg text-white text-xs font-extrabold hover:opacity-95 transition-opacity shadow-xs"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" /> Front Page
+              </Link>
             </div>
           </div>
-
-          <div className="flex items-center gap-2.5">
-            <Link
-              href="/test-series"
-              className="px-4 py-2 rounded-full bg-white/15 border border-white/25 text-xs font-bold text-white hover:bg-white/25 transition-colors"
-            >
-              Test Series
-            </Link>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#18191B] text-xs font-extrabold hover:bg-slate-100 transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#7D2AE8]" /> Front Page
-            </Link>
-          </div>
+          <div className="h-[2px] w-full rp-logo-spectrum" />
         </header>
 
         <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">
