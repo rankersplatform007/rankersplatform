@@ -7,6 +7,8 @@ import {
   ChevronLeft,
   ChevronRight,
   FileText,
+  Pause,
+  Play,
   Sparkles,
   UploadCloud,
 } from "lucide-react";
@@ -25,6 +27,8 @@ export function UpdatesCarousel({
 }: UpdatesCarouselProps) {
   const [startIndex, setStartIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(3);
+  const [autoPlay, setAutoPlay] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
     const syncVisible = () => {
@@ -44,6 +48,14 @@ export function UpdatesCarousel({
   const total = updates.length;
   const maxStart = Math.max(0, total - visibleCount);
   const clampedStart = Math.min(startIndex, maxStart);
+
+  useEffect(() => {
+    if (!autoPlay || isHovered || maxStart <= 0) return;
+    const timer = window.setInterval(() => {
+      setStartIndex((prev) => (prev >= maxStart ? 0 : prev + 1));
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [autoPlay, isHovered, maxStart, clampedStart]);
 
   const handlePrev = () => {
     if (total <= visibleCount) return;
@@ -119,6 +131,8 @@ export function UpdatesCarousel({
     <section
       id="updates"
       aria-label="Latest Updates"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       className="bg-white border-b border-[#E6EAF2] py-5 sm:py-6"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
@@ -143,6 +157,21 @@ export function UpdatesCarousel({
             </Link>
 
             <div className="flex items-center gap-1.5">
+              {maxStart > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setAutoPlay((v) => !v)}
+                  aria-label={autoPlay ? "Pause auto slide" : "Play auto slide"}
+                  title={autoPlay ? "Pause auto-sliding" : "Resume auto-sliding"}
+                  className="w-9 h-9 rounded-full border border-[#E6EAF2] bg-[#F6F8FC] hover:border-[#0B84D8] text-[#0B1530] flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  {autoPlay ? (
+                    <Pause className="w-3.5 h-3.5 text-[#0B84D8]" />
+                  ) : (
+                    <Play className="w-3.5 h-3.5 text-[#F7931E]" />
+                  )}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handlePrev}
@@ -168,7 +197,7 @@ export function UpdatesCarousel({
         {/* Multi-Thumbnail Sliding Track */}
         <div className="overflow-hidden">
           <div
-            className="flex transition-transform duration-300 ease-out"
+            className="flex transition-transform duration-500 ease-in-out"
             style={{
               transform: `translate3d(-${translatePercent}%, 0, 0)`,
             }}
