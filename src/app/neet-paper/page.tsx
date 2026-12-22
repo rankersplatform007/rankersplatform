@@ -54,7 +54,7 @@ export default function NeetPaperPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex bg-[#F5F8FC] text-[#091224]">
+    <div className="min-h-screen flex bg-[#F8F6FC] text-[#181523]">
       <AppSidebar
         active="neet-paper"
         mobileOpen={sidebarOpen}
@@ -70,7 +70,7 @@ export default function NeetPaperPage() {
                 type="button"
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Open study sidebar"
-                className="lg:hidden p-2 rounded-xl bg-white/5 border border-white/15 text-[#22B8F0] hover:bg-white/10 cursor-pointer"
+                className="lg:hidden p-2 rounded-xl bg-white/5 border border-white/15 text-[#A87FFB] hover:bg-white/10 cursor-pointer"
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -78,7 +78,7 @@ export default function NeetPaperPage() {
                 <p className="text-sm sm:text-base font-extrabold text-white">
                   NEET Paper &amp; NCERT Revision Vault
                 </p>
-                <p className="text-[11px] text-[#98A6C4] hidden sm:block">
+                <p className="text-[11px] text-[#A99EC9] hidden sm:block">
                   Interactive In-Browser Study Reader • Class 11 &amp; 12 Chemistry
                 </p>
               </div>
@@ -87,13 +87,13 @@ export default function NeetPaperPage() {
             <div className="flex items-center gap-2.5">
               <Link
                 href="/free-zone"
-                className="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs font-bold text-[#22B8F0] hover:border-[#22B8F0] transition-colors"
+                className="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs font-bold text-[#A87FFB] hover:border-[#A87FFB] transition-colors"
               >
                 Free PDFs
               </Link>
               <Link
                 href="/test-series"
-                className="px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs font-bold text-[#FDC010] hover:border-[#F7931E] transition-colors"
+                className="px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs font-bold text-[#F472B6] hover:border-[#E130A8] transition-colors"
               >
                 Test Series
               </Link>

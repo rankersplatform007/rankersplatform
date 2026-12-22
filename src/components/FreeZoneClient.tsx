@@ -109,7 +109,7 @@ export function FreeZoneClient({
   };
 
   return (
-    <div className="min-h-screen flex bg-[#F5F8FC] text-[#091224]">
+    <div className="min-h-screen flex bg-[#F8F6FC] text-[#181523]">
       <AppSidebar
         active="free-zone"
         mobileOpen={sidebarOpen}
@@ -125,7 +125,7 @@ export function FreeZoneClient({
                 type="button"
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Open study sidebar"
-                className="lg:hidden p-2 rounded-xl bg-white/5 border border-white/15 text-[#22B8F0] hover:bg-white/10 cursor-pointer"
+                className="lg:hidden p-2 rounded-xl bg-white/5 border border-white/15 text-[#A87FFB] hover:bg-white/10 cursor-pointer"
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -133,7 +133,7 @@ export function FreeZoneClient({
                 <p className="text-sm sm:text-base font-extrabold text-white">
                   Free PDFs &amp; Study Vault
                 </p>
-                <p className="text-[11px] text-[#98A6C4] hidden sm:block">
+                <p className="text-[11px] text-[#A99EC9] hidden sm:block">
                   Formula Sheets • Solved PYQs • NCERT One-Page Revision PDFs
                 </p>
               </div>
@@ -148,7 +148,7 @@ export function FreeZoneClient({
               </Link>
               <Link
                 href="/neet-paper"
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs font-bold text-[#22B8F0] hover:border-[#22B8F0] transition-colors"
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs font-bold text-[#A87FFB] hover:border-[#A87FFB] transition-colors"
               >
                 PDF Reader
               </Link>
@@ -166,21 +166,21 @@ export function FreeZoneClient({
         <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
           {/* Hero Vault Banner with Dual RP Radiation & Test Series Attachment */}
           <section
-            className="rounded-3xl bg-white border border-[#E2E8F2] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs"
+            className="rounded-3xl bg-white border border-[#E6DFF5] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs"
             style={{
               background:
-                "radial-gradient(480px 240px at 0% 0%, rgba(34, 184, 240, 0.1) 0%, transparent 70%), radial-gradient(480px 240px at 100% 100%, rgba(247, 147, 30, 0.1) 0%, transparent 70%), #FFFFFF",
+                "radial-gradient(480px 240px at 0% 0%, rgba(109, 74, 255, 0.1) 0%, transparent 70%), radial-gradient(480px 240px at 100% 100%, rgba(225, 48, 168, 0.1) 0%, transparent 70%), #FFFFFF",
             }}
           >
             <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF6FE] border border-[#22B8F0]/30 text-xs font-bold text-[#0B84D8]">
-                <span className="w-2 h-2 rounded-full bg-[#F7931E] animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3EEFF] border border-[#A87FFB]/30 text-xs font-bold text-[#6D4AFF]">
+                <span className="w-2 h-2 rounded-full bg-[#E130A8] animate-pulse" />
                 Free Zone • No Login Required
               </div>
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-[#091224] tracking-tight">
+              <h1 className="text-2xl sm:text-4xl font-extrabold text-[#181523] tracking-tight">
                 Free Study Material &amp; <span className="rp-grad-text">PDF Vault</span>
               </h1>
-              <p className="text-sm sm:text-base text-[#43506B] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#4D4666] leading-relaxed">
                 Read NCERT one-page notes, chapter formula handbooks, and solved PYQs directly
                 inside your browser — then jump straight into the CBT Test Series to test your score.
               </p>
@@ -189,9 +189,9 @@ export function FreeZoneClient({
                 <button
                   type="button"
                   onClick={() => setActivePdfItem(DEFAULT_NEET_PAPER_DOC)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#091224] hover:bg-[#0B84D8] text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#181523] hover:bg-[#6D4AFF] text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
                 >
-                  <FileText className="w-4 h-4 text-[#22B8F0]" /> Read 21-Ch Chemistry PDF
+                  <FileText className="w-4 h-4 text-[#A87FFB]" /> Read 21-Ch Chemistry PDF
                 </button>
                 <Link
                   href="/test-series"
@@ -204,33 +204,33 @@ export function FreeZoneClient({
             </div>
 
             <div className="grid grid-cols-3 gap-3 shrink-0">
-              <div className="rounded-2xl bg-[#EAF6FE] border border-[#22B8F0]/30 px-4 py-3 text-center">
-                <p className="text-xl font-extrabold text-[#0B84D8]">21</p>
-                <p className="text-[11px] font-semibold text-[#43506B]">One-Page PDFs</p>
+              <div className="rounded-2xl bg-[#F3EEFF] border border-[#A87FFB]/30 px-4 py-3 text-center">
+                <p className="text-xl font-extrabold text-[#6D4AFF]">21</p>
+                <p className="text-[11px] font-semibold text-[#4D4666]">One-Page PDFs</p>
               </div>
-              <div className="rounded-2xl bg-[#FFF4E5] border border-[#F7931E]/35 px-4 py-3 text-center">
-                <p className="text-xl font-extrabold text-[#D97706]">
+              <div className="rounded-2xl bg-[#FCECF7] border border-[#E130A8]/35 px-4 py-3 text-center">
+                <p className="text-xl font-extrabold text-[#C026D3]">
                   {FREE_RESOURCES.length + uploadedPdfs.length}
                 </p>
-                <p className="text-[11px] font-semibold text-[#43506B]">Free Packs</p>
+                <p className="text-[11px] font-semibold text-[#4D4666]">Free Packs</p>
               </div>
               <div className="rounded-2xl bg-[#E8F8EF] border border-emerald-200 px-4 py-3 text-center">
                 <p className="text-xl font-extrabold text-[#16A34A]">Free</p>
-                <p className="text-[11px] font-semibold text-[#43506B]">In-Browser</p>
+                <p className="text-[11px] font-semibold text-[#4D4666]">In-Browser</p>
               </div>
             </div>
           </section>
 
           {/* Search & Category Filter Strip */}
-          <section className="bg-white rounded-2xl border border-[#E2E8F2] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-2xs">
-            <label className="flex items-center gap-2.5 bg-[#F5F8FC] border border-[#E2E8F2] rounded-xl px-3.5 py-2 text-xs sm:text-sm focus-within:border-[#0B84D8] flex-1 max-w-md">
-              <Search className="w-4 h-4 text-[#7B88A1] shrink-0" />
+          <section className="bg-white rounded-2xl border border-[#E6DFF5] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-2xs">
+            <label className="flex items-center gap-2.5 bg-[#F8F6FC] border border-[#E6DFF5] rounded-xl px-3.5 py-2 text-xs sm:text-sm focus-within:border-[#6D4AFF] flex-1 max-w-md">
+              <Search className="w-4 h-4 text-[#7C7499] shrink-0" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search PDFs, formula sheets, NCERT notes, or PYQs..."
-                className="w-full outline-none bg-transparent text-[#091224] placeholder:text-[#7B88A1]"
+                className="w-full outline-none bg-transparent text-[#181523] placeholder:text-[#7C7499]"
               />
             </label>
 
@@ -252,8 +252,8 @@ export function FreeZoneClient({
                   onClick={() => setActiveFilter(tab.id)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
                     activeFilter === tab.id
-                      ? "bg-[#0B84D8] text-white border-[#0B84D8]"
-                      : "bg-[#F5F8FC] text-[#43506B] border-[#E2E8F2] hover:border-[#0B84D8]"
+                      ? "bg-[#6D4AFF] text-white border-[#6D4AFF]"
+                      : "bg-[#F8F6FC] text-[#4D4666] border-[#E6DFF5] hover:border-[#6D4AFF]"
                   }`}
                 >
                   {tab.label}
@@ -265,22 +265,22 @@ export function FreeZoneClient({
           {/* Featured 21-Chapter NEET Chemistry One-Page Revision Sheets */}
           <section className="rounded-3xl rp-hero-bg text-white p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 border border-white/10 shadow-md">
             <div className="flex items-start gap-4 max-w-2xl">
-              <div className="w-12 h-12 rounded-2xl bg-[#F7931E]/20 border border-[#FDC010]/30 text-[#FDC010] flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-[#E130A8]/20 border border-[#F472B6]/30 text-[#F472B6] flex items-center justify-center shrink-0">
                 <FileText className="w-6 h-6" />
               </div>
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#22B8F0]/20 text-[#22B8F0] text-[11px] font-extrabold uppercase tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#A87FFB]/20 text-[#A87FFB] text-[11px] font-extrabold uppercase tracking-wider">
                     Featured PDF • 21 Chapters
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#FDC010]/20 text-[#FDC010] text-[11px] font-extrabold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#F472B6]/20 text-[#F472B6] text-[11px] font-extrabold">
                     Class 11 &amp; 12 NCERT
                   </span>
                 </div>
                 <h2 className="text-lg sm:text-xl font-extrabold text-white">
                   NEET Chemistry NCERT One-Page Revision Sheets
                 </h2>
-                <p className="text-xs sm:text-sm text-[#B6C2DC] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#C8BEE3] leading-relaxed">
                   Quick-jump through all 21 chapters with key formulas, mnemonics, and NEET traps
                   inside our modern built-in PDF reader.
                 </p>
@@ -308,10 +308,10 @@ export function FreeZoneClient({
           {filteredUploadedPdfs.length > 0 && (
             <section className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0B84D8] flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-[#F7931E]" /> Latest Uploaded Study PDFs
+                <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#6D4AFF] flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-[#E130A8]" /> Latest Uploaded Study PDFs
                 </h2>
-                <span className="text-xs font-semibold text-[#7B88A1]">
+                <span className="text-xs font-semibold text-[#7C7499]">
                   {filteredUploadedPdfs.length} PDF{filteredUploadedPdfs.length > 1 ? "s" : ""}
                 </span>
               </div>
@@ -320,16 +320,16 @@ export function FreeZoneClient({
                 {filteredUploadedPdfs.map((doc) => (
                   <div
                     key={doc.id}
-                    className="rounded-2xl bg-white border border-[#0B84D8]/30 hover:border-[#0B84D8] p-4 flex items-center justify-between gap-3 shadow-xs transition-all"
+                    className="rounded-2xl bg-white border border-[#6D4AFF]/30 hover:border-[#6D4AFF] p-4 flex items-center justify-between gap-3 shadow-xs transition-all"
                   >
                     <div className="min-w-0">
-                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#EAF6FE] text-[#0B84D8] text-[10px] font-extrabold uppercase">
+                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D4AFF] text-[10px] font-extrabold uppercase">
                         {doc.tag}
                       </span>
-                      <h3 className="text-sm font-extrabold text-[#091224] mt-1 truncate">
+                      <h3 className="text-sm font-extrabold text-[#181523] mt-1 truncate">
                         {doc.title}
                       </h3>
-                      <p className="text-[11px] text-[#7B88A1] truncate">
+                      <p className="text-[11px] text-[#7C7499] truncate">
                         {doc.subtitle || doc.fileName || "PDF Study Sheet"}{" "}
                         {doc.fileSizeBytes ? `• ${formatBytes(doc.fileSizeBytes)}` : ""}
                       </p>
@@ -351,11 +351,11 @@ export function FreeZoneClient({
           {filteredCuratedResources.length > 0 && (
             <section className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg sm:text-xl font-extrabold text-[#091224] flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-[#0B84D8]" /> Curated Revision Packs &amp; PYQ
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#181523] flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-[#6D4AFF]" /> Curated Revision Packs &amp; PYQ
                   Vaults
                 </h2>
-                <span className="text-xs font-semibold text-[#7B88A1]">
+                <span className="text-xs font-semibold text-[#7C7499]">
                   {filteredCuratedResources.length} pack
                   {filteredCuratedResources.length > 1 ? "s" : ""} shown
                 </span>
@@ -369,20 +369,20 @@ export function FreeZoneClient({
                   return (
                     <div
                       key={res.id}
-                      className="rounded-2xl bg-white border border-[#E2E8F2] hover:border-[#0B84D8] p-5 flex flex-col justify-between space-y-4 shadow-xs transition-all"
+                      className="rounded-2xl bg-white border border-[#E6DFF5] hover:border-[#6D4AFF] p-5 flex flex-col justify-between space-y-4 shadow-xs transition-all"
                     >
                       <div className="space-y-3">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#EAF6FE] text-[#0B84D8] text-[11px] font-bold">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D4AFF] text-[11px] font-bold">
                             {res.tag}
                           </span>
-                          <span className="text-xs font-bold text-[#7B88A1]">{res.itemsCount}</span>
+                          <span className="text-xs font-bold text-[#7C7499]">{res.itemsCount}</span>
                         </div>
-                        <div className="w-10 h-10 rounded-xl bg-[#FFF4E5] text-[#F7931E] flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-xl bg-[#FCECF7] text-[#E130A8] flex items-center justify-center">
                           <BookMarked className="w-5 h-5" />
                         </div>
-                        <h3 className="text-base font-extrabold text-[#091224]">{res.title}</h3>
-                        <p className="text-xs text-[#43506B] leading-relaxed">{res.description}</p>
+                        <h3 className="text-base font-extrabold text-[#181523]">{res.title}</h3>
+                        <p className="text-xs text-[#4D4666] leading-relaxed">{res.description}</p>
                       </div>
 
                       {isQuizCard ? (
@@ -400,7 +400,7 @@ export function FreeZoneClient({
                             className={`w-full py-2.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                               isAccessed
                                 ? "bg-[#E8F8EF] text-[#16A34A]"
-                                : "bg-[#F5F8FC] hover:bg-[#091224] hover:text-white text-[#091224]"
+                                : "bg-[#F8F6FC] hover:bg-[#181523] hover:text-white text-[#181523]"
                             }`}
                           >
                             {isAccessed ? (
@@ -415,7 +415,7 @@ export function FreeZoneClient({
                           </button>
                           <Link
                             href="/test-series"
-                            className="block text-center text-[11px] font-bold text-[#0B84D8] hover:text-[#F7931E] transition-colors"
+                            className="block text-center text-[11px] font-bold text-[#6D4AFF] hover:text-[#E130A8] transition-colors"
                           >
                             Test Practice on This →
                           </Link>
@@ -430,20 +430,20 @@ export function FreeZoneClient({
 
           {/* Cross-Link Callout Attached to Test Series Button */}
           <section
-            className="rounded-3xl bg-white border border-[#E2E8F2] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-xs"
+            className="rounded-3xl bg-white border border-[#E6DFF5] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-xs"
             style={{
               background:
-                "radial-gradient(460px 220px at 0% 100%, rgba(34, 184, 240, 0.08) 0%, transparent 70%), radial-gradient(460px 220px at 100% 0%, rgba(247, 147, 30, 0.08) 0%, transparent 70%), #FFFFFF",
+                "radial-gradient(460px 220px at 0% 100%, rgba(109, 74, 255, 0.08) 0%, transparent 70%), radial-gradient(460px 220px at 100% 0%, rgba(225, 48, 168, 0.08) 0%, transparent 70%), #FFFFFF",
             }}
           >
             <div className="space-y-1.5 max-w-2xl">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#F7931E]">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#E130A8]">
                 Next Step After Reading PDFs
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#091224]">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#181523]">
                 Ready to Test Your Preparation?
               </h2>
-              <p className="text-xs sm:text-sm text-[#43506B]">
+              <p className="text-xs sm:text-sm text-[#4D4666]">
                 Switch directly to the NTA-pattern NEET Physics 60-Question CBT Mock Test (`+4 / −1`)
                 and check your instant scorecard and unit-wise accuracy.
               </p>
@@ -458,7 +458,7 @@ export function FreeZoneClient({
               </Link>
               <Link
                 href="/test-series?start=1"
-                className="px-5 py-3 rounded-full bg-white border border-[#E2E8F2] hover:border-[#0B84D8] text-[#091224] text-xs font-bold transition-colors"
+                className="px-5 py-3 rounded-full bg-white border border-[#E6DFF5] hover:border-[#6D4AFF] text-[#181523] text-xs font-bold transition-colors"
               >
                 Start 60-Q Exam Now →
               </Link>
@@ -470,17 +470,17 @@ export function FreeZoneClient({
       {/* In-Website Modern PDF Reader Modal */}
       {activePdfItem && activePdfItem.fileUrl && (
         <div
-          className="fixed inset-0 z-50 bg-[#091224]/85 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto flex items-start justify-center"
+          className="fixed inset-0 z-50 bg-[#181523]/85 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto flex items-start justify-center"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-6xl bg-[#F5F8FC] rounded-3xl border border-[#E2E8F2] p-4 sm:p-6 shadow-2xl space-y-4 my-auto">
+          <div className="w-full max-w-6xl bg-[#F8F6FC] rounded-3xl border border-[#E6DFF5] p-4 sm:p-6 shadow-2xl space-y-4 my-auto">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#EAF6FE] text-[#0B84D8] text-[11px] font-extrabold uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D4AFF] text-[11px] font-extrabold uppercase">
                   {activePdfItem.tag}
                 </span>
-                <h3 className="text-base sm:text-lg font-extrabold text-[#091224] mt-1">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#181523] mt-1">
                   {activePdfItem.title}
                 </h3>
               </div>
@@ -488,7 +488,7 @@ export function FreeZoneClient({
                 type="button"
                 onClick={() => setActivePdfItem(null)}
                 aria-label="Close PDF Reader"
-                className="w-10 h-10 rounded-full bg-white border border-[#E2E8F2] hover:border-[#0B84D8] flex items-center justify-center text-[#091224] cursor-pointer"
+                className="w-10 h-10 rounded-full bg-white border border-[#E6DFF5] hover:border-[#6D4AFF] flex items-center justify-center text-[#181523] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

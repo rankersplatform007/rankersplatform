@@ -233,14 +233,14 @@ export function ModernPdfViewer({
     <div
       className={
         fullscreen
-          ? "fixed inset-0 z-50 bg-[#091224] p-3 sm:p-5 flex flex-col gap-3"
+          ? "fixed inset-0 z-50 bg-[#181523] p-3 sm:p-5 flex flex-col gap-3"
           : "space-y-4"
       }
     >
       {/* Multi-Paper Selector Strip when Admin has uploaded additional papers */}
       {docList.length > 1 && (
-        <div className="bg-white rounded-2xl border border-[#E2E8F2] px-4 py-3 flex items-center gap-2 overflow-x-auto shadow-xs">
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#7B88A1] shrink-0 mr-1">
+        <div className="bg-white rounded-2xl border border-[#E6DFF5] px-4 py-3 flex items-center gap-2 overflow-x-auto shadow-xs">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#7C7499] shrink-0 mr-1">
             Available Papers:
           </span>
           {docList.map((doc) => {
@@ -252,8 +252,8 @@ export function ModernPdfViewer({
                 onClick={() => setSelectedDocId(doc.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-[#0B84D8] text-white shadow-xs"
-                    : "bg-[#F5F8FC] text-[#43506B] border border-[#E2E8F2] hover:border-[#0B84D8] hover:text-[#0B84D8]"
+                    ? "bg-[#6D4AFF] text-white shadow-xs"
+                    : "bg-[#F8F6FC] text-[#4D4666] border border-[#E6DFF5] hover:border-[#6D4AFF] hover:text-[#6D4AFF]"
                 }`}
               >
                 {doc.title}
@@ -264,37 +264,37 @@ export function ModernPdfViewer({
       )}
 
       {/* Top Document Header & Legend */}
-      <div className="bg-white rounded-2xl border border-[#E2E8F2] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#E6DFF5] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
         <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-[#EAF6FE] text-[#0B84D8] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#F3EEFF] text-[#6D4AFF] flex items-center justify-center shrink-0">
             <FileText className="w-5 h-5" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#FFF4E5] text-[#F7931E] text-[11px] font-bold">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FCECF7] text-[#E130A8] text-[11px] font-bold">
                 {activeDoc.tag || "NEET Paper • PDF"}
               </span>
-              <span className="text-xs font-semibold text-[#7B88A1]">
+              <span className="text-xs font-semibold text-[#7C7499]">
                 {numPages} Pages {activeDoc.subtitle ? `• ${activeDoc.subtitle}` : ""}
               </span>
             </div>
-            <h1 className="text-lg sm:text-xl font-extrabold text-[#091224] mt-1">
+            <h1 className="text-lg sm:text-xl font-extrabold text-[#181523] mt-1">
               {activeDoc.hasBuiltInChapters
                 ? `One-Page Revision Sheets — ${currentChapter.code}: ${currentChapter.title}`
                 : `${activeDoc.title} — Page ${pageNum}`}
             </h1>
             {activeDoc.hasBuiltInChapters && (
               <div className="flex flex-wrap items-center gap-2 mt-2 text-[11px] font-semibold">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EAF6FE] text-[#0B84D8]">
-                  <span className="w-2 h-2 rounded-xs bg-[#22B8F0]" /> Key Formulas
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#F3EEFF] text-[#6D4AFF]">
+                  <span className="w-2 h-2 rounded-xs bg-[#A87FFB]" /> Key Formulas
                 </span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FFF4E5] text-[#F7931E]">
-                  <span className="w-2 h-2 rounded-xs bg-[#F7931E]" /> Mnemonics
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FCECF7] text-[#E130A8]">
+                  <span className="w-2 h-2 rounded-xs bg-[#E130A8]" /> Mnemonics
                 </span>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-700">
                   <span className="w-2 h-2 rounded-xs bg-rose-500" /> NEET Traps
                 </span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 text-[#43506B]">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 text-[#4D4666]">
                   <span className="w-2 h-2 rounded-xs bg-slate-400" /> Older Syllabus
                 </span>
               </div>
@@ -306,15 +306,15 @@ export function ModernPdfViewer({
           <button
             type="button"
             onClick={() => setFullscreen(!fullscreen)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#E2E8F2] bg-[#F5F8FC] hover:border-[#0B84D8] text-[#091224] text-xs font-bold cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#E6DFF5] bg-[#F8F6FC] hover:border-[#6D4AFF] text-[#181523] text-xs font-bold cursor-pointer transition-colors"
           >
             {fullscreen ? (
               <>
-                <Minimize2 className="w-4 h-4 text-[#0B84D8]" /> Exit Fullscreen
+                <Minimize2 className="w-4 h-4 text-[#6D4AFF]" /> Exit Fullscreen
               </>
             ) : (
               <>
-                <Maximize2 className="w-4 h-4 text-[#0B84D8]" /> Fullscreen Reader
+                <Maximize2 className="w-4 h-4 text-[#6D4AFF]" /> Fullscreen Reader
               </>
             )}
           </button>
@@ -336,27 +336,27 @@ export function ModernPdfViewer({
       >
         {/* Chapter Quick-Jump Panel */}
         <div
-          className={`lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-[#E2E8F2] flex flex-col overflow-hidden ${
+          className={`lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-[#E6DFF5] flex flex-col overflow-hidden ${
             fullscreen ? "max-h-full" : "max-h-[680px]"
           }`}
         >
-          <div className="p-3.5 border-b border-[#E2E8F2] bg-[#F5F8FC] space-y-2.5">
+          <div className="p-3.5 border-b border-[#E6DFF5] bg-[#F8F6FC] space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#091224] flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5 text-[#0B84D8]" /> Chapter Index
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#181523] flex items-center gap-1.5">
+                <BookOpen className="w-3.5 h-3.5 text-[#6D4AFF]" /> Chapter Index
               </span>
-              <span className="text-[11px] font-bold text-[#7B88A1]">
+              <span className="text-[11px] font-bold text-[#7C7499]">
                 {filteredChapters.length} sheets
               </span>
             </div>
-            <label className="flex items-center gap-2 bg-white border border-[#E2E8F2] rounded-xl px-3 py-1.5 text-xs focus-within:border-[#0B84D8]">
-              <Search className="w-3.5 h-3.5 text-[#7B88A1]" />
+            <label className="flex items-center gap-2 bg-white border border-[#E6DFF5] rounded-xl px-3 py-1.5 text-xs focus-within:border-[#6D4AFF]">
+              <Search className="w-3.5 h-3.5 text-[#7C7499]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search chapter (e.g. Equilibrium)..."
-                className="w-full outline-none bg-transparent text-[#091224]"
+                className="w-full outline-none bg-transparent text-[#181523]"
               />
             </label>
           </div>
@@ -372,12 +372,12 @@ export function ModernPdfViewer({
                   className={`w-full text-left px-3 py-2 rounded-xl text-xs transition-all flex items-start gap-2.5 cursor-pointer ${
                     active
                       ? "rp-grad-bg text-white shadow-xs"
-                      : "hover:bg-[#F5F8FC] text-[#43506B]"
+                      : "hover:bg-[#F8F6FC] text-[#4D4666]"
                   }`}
                 >
                   <span
                     className={`px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 mt-0.5 ${
-                      active ? "bg-white/20 text-white" : "bg-[#EAF6FE] text-[#0B84D8]"
+                      active ? "bg-white/20 text-white" : "bg-[#F3EEFF] text-[#6D4AFF]"
                     }`}
                   >
                     P{ch.page}
@@ -385,12 +385,12 @@ export function ModernPdfViewer({
                   <div className="min-w-0">
                     <p
                       className={`text-[10px] font-bold uppercase ${
-                        active ? "text-white/85" : "text-[#7B88A1]"
+                        active ? "text-white/85" : "text-[#7C7499]"
                       }`}
                     >
                       {ch.group} • {ch.code}
                     </p>
-                    <p className={`font-semibold truncate ${active ? "text-white" : "text-[#091224]"}`}>
+                    <p className={`font-semibold truncate ${active ? "text-white" : "text-[#181523]"}`}>
                       {ch.title}
                     </p>
                   </div>
@@ -402,7 +402,7 @@ export function ModernPdfViewer({
 
         {/* Interactive PDF Stage */}
         <div
-          className={`lg:col-span-8 xl:col-span-9 bg-[#091224] rounded-2xl border border-white/10 flex flex-col overflow-hidden shadow-lg ${
+          className={`lg:col-span-8 xl:col-span-9 bg-[#181523] rounded-2xl border border-white/10 flex flex-col overflow-hidden shadow-lg ${
             fullscreen ? "min-h-0" : "min-h-[680px]"
           }`}
         >
@@ -418,7 +418,7 @@ export function ModernPdfViewer({
                 <ChevronLeft className="w-3.5 h-3.5" /> Prev
               </button>
               <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">
-                Page <span className="text-[#FDC010]">{pageNum}</span> / {numPages}
+                Page <span className="text-[#F472B6]">{pageNum}</span> / {numPages}
               </span>
               <button
                 type="button"
@@ -460,16 +460,16 @@ export function ModernPdfViewer({
           {/* Canvas Render Area */}
           <div
             ref={stageRef}
-            className="flex-1 overflow-auto p-4 flex flex-col items-center justify-start bg-[#091224]"
+            className="flex-1 overflow-auto p-4 flex flex-col items-center justify-start bg-[#181523]"
           >
             {loadingDoc ? (
-              <div className="my-auto text-center space-y-3 py-20 text-[#B9C4DD]">
-                <div className="w-10 h-10 border-4 border-[#1EA7E8] border-t-transparent rounded-full animate-spin mx-auto" />
+              <div className="my-auto text-center space-y-3 py-20 text-[#C8BEE3]">
+                <div className="w-10 h-10 border-4 border-[#A87FFB] border-t-transparent rounded-full animate-spin mx-auto" />
                 <p className="text-sm font-semibold">Loading NEET Revision PDF...</p>
               </div>
             ) : loadError ? (
               <div className="my-auto max-w-md text-center space-y-4 py-16 text-white">
-                <p className="text-sm text-[#B9C4DD]">
+                <p className="text-sm text-[#C8BEE3]">
                   Inline canvas preview hit an issue ({loadError}). Opening built-in PDF view:
                 </p>
                 <iframe
@@ -482,7 +482,7 @@ export function ModernPdfViewer({
               <div className="relative rounded-xl overflow-hidden shadow-2xl bg-white">
                 {renderingPage && (
                   <div className="absolute inset-0 bg-white/50 backdrop-blur-[1px] flex items-center justify-center z-10">
-                    <span className="px-3 py-1.5 rounded-full bg-[#0A1630] text-white text-xs font-bold">
+                    <span className="px-3 py-1.5 rounded-full bg-[#181523] text-white text-xs font-bold">
                       Rendering Page {pageNum}...
                     </span>
                   </div>

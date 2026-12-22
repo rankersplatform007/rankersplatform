@@ -2,18 +2,18 @@
 
 @layer base {
   :root {
-    --rp-midnight: #091224;
-    --rp-navy: #0e1d3b;
-    --rp-blue: #0b84d8;
-    --rp-cyan: #22b8f0;
-    --rp-gold: #fdc010;
-    --rp-orange: #f7931e;
-    --rp-coral: #f15a29;
-    --rp-bg: #f5f8fc;
-    --rp-ink: #091224;
-    --rp-ink-2: #43506b;
-    --rp-muted: #7b88a1;
-    --rp-line: #e2e8f2;
+    --rp-midnight: #181523;
+    --rp-navy: #241e38;
+    --rp-blue: #6d4aff;
+    --rp-cyan: #a87ffb;
+    --rp-gold: #f472b6;
+    --rp-orange: #e130a8;
+    --rp-coral: #c026d3;
+    --rp-bg: #f8f6fc;
+    --rp-ink: #181523;
+    --rp-ink-2: #4d4666;
+    --rp-muted: #7c7499;
+    --rp-line: #e6dff5;
   }
 
   html {
@@ -29,37 +29,38 @@
   }
 }
 
-/* Signature Ranker's Platform Logo Gradient (RP Cyan -> Cobalt -> Saffron -> Coral) */
+/* Cosmic Charcoal + Violet + Magenta Nebula Gradient */
 .rp-grad-bg {
-  background: linear-gradient(105deg, #22b8f0 0%, #0b84d8 38%, #f7931e 76%, #f15a29 100%);
+  background: linear-gradient(105deg, #6d4aff 0%, #8b5cf6 38%, #c026d3 74%, #e130a8 100%);
 }
 
 .rp-grad-text {
-  background: linear-gradient(100deg, #22b8f0 0%, #38bdf8 34%, #fdc010 72%, #f7931e 100%);
+  background: linear-gradient(100deg, #a87ffb 0%, #c4b5fd 35%, #f472b6 72%, #e130a8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Header / Portal Bar — Midnight Obsidian with Subtle Dual Logo Radiation */
+/* Header / Portal Bar — Deep Cosmic Charcoal with Violet + Magenta Glow */
 .rp-logo-header {
   background:
-    radial-gradient(520px 140px at 10% 0%, rgba(34, 184, 240, 0.18) 0%, transparent 70%),
-    radial-gradient(520px 140px at 92% 100%, rgba(247, 147, 30, 0.18) 0%, transparent 70%),
-    #091224;
+    radial-gradient(520px 140px at 10% 0%, rgba(109, 74, 255, 0.24) 0%, transparent 70%),
+    radial-gradient(520px 140px at 92% 100%, rgba(225, 48, 168, 0.22) 0%, transparent 70%),
+    #181523;
 }
 
-/* Thin radiant accent border matching RP monogram */
+/* Thin radiant accent border matching the Violet-Lavender-Magenta palette */
 .rp-logo-spectrum {
-  background: linear-gradient(90deg, #22b8f0 0%, #0b84d8 35%, #fdc010 68%, #f15a29 100%);
+  background: linear-gradient(90deg, #6d4aff 0%, #a87ffb 36%, #e130a8 72%, #f472b6 100%);
 }
 
-/* Original RP Hero Backdrop — Dual-Source Cyan + Amber-Coral Radiation on Deep Obsidian */
+/* Cosmic Charcoal Hero Backdrop with Indigo, Lavender Mist & Magenta Aura */
 .rp-hero-bg {
   background:
-    radial-gradient(760px 460px at 88% 18%, rgba(247, 147, 30, 0.22) 0%, transparent 65%),
-    radial-gradient(820px 520px at 12% 85%, rgba(34, 184, 240, 0.22) 0%, transparent 65%),
-    linear-gradient(145deg, #091224 0%, #0d1b38 55%, #091224 100%);
+    radial-gradient(760px 460px at 88% 18%, rgba(225, 48, 168, 0.24) 0%, transparent 65%),
+    radial-gradient(640px 420px at 64% 38%, rgba(196, 181, 253, 0.14) 0%, transparent 60%),
+    radial-gradient(820px 520px at 12% 85%, rgba(109, 74, 255, 0.26) 0%, transparent 65%),
+    linear-gradient(145deg, #161320 0%, #241e38 55%, #181523 100%);
 }
 
 .rp-no-scrollbar {

@@ -167,7 +167,7 @@ export function UpdatesCarousel({
   const renderCardInner = (item: ContentItem) => (
     <>
       {/* 16:9 Thumbnail Frame */}
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl rp-hero-bg border border-[#E2E8F2]">
+      <div className="relative aspect-video w-full overflow-hidden rounded-xl rp-hero-bg border border-[#E6DFF5]">
         {item.thumbnailUrl ? (
           <img
             src={item.thumbnailUrl}
@@ -177,32 +177,32 @@ export function UpdatesCarousel({
           />
         ) : (
           <div className="w-full h-full p-4 flex flex-col justify-between text-white">
-            <span className="inline-flex w-fit items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FDC010] text-[#0A1630] text-[10px] font-extrabold">
+            <span className="inline-flex w-fit items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F472B6] text-[#181523] text-[10px] font-extrabold">
               <Sparkles className="w-3 h-3" /> {item.tag}
             </span>
             <div>
               <p className="text-sm sm:text-base font-extrabold leading-snug line-clamp-2">
                 {item.title}
               </p>
-              <p className="text-[11px] text-[#B9C4DD] mt-1">Ranker&apos;s Platform Notice</p>
+              <p className="text-[11px] text-[#C8BEE3] mt-1">Ranker&apos;s Platform Notice</p>
             </div>
           </div>
         )}
 
         <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-          <span className="px-2.5 py-0.5 rounded-full bg-[#091224]/85 backdrop-blur-xs text-white border border-white/25 text-[10px] font-extrabold tracking-wide uppercase">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#181523]/85 backdrop-blur-xs text-white border border-white/25 text-[10px] font-extrabold tracking-wide uppercase">
             {item.tag}
           </span>
           {item.badgeText && (
-            <span className="px-2 py-0.5 rounded-full bg-[#F7931E] text-white text-[10px] font-extrabold tracking-wide uppercase shadow-xs">
+            <span className="px-2 py-0.5 rounded-full bg-[#E130A8] text-white text-[10px] font-extrabold tracking-wide uppercase shadow-xs">
               {item.badgeText}
             </span>
           )}
         </div>
 
         {item.fileUrl && (
-          <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-[#091224] text-[10px] font-extrabold shadow-xs">
-            <FileText className="w-3 h-3 text-[#0B84D8]" /> Open PDF
+          <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-[#181523] text-[10px] font-extrabold shadow-xs">
+            <FileText className="w-3 h-3 text-[#6D4AFF]" /> Open PDF
           </span>
         )}
       </div>
@@ -210,13 +210,13 @@ export function UpdatesCarousel({
       {/* Title & Subtitle */}
       <div className="pt-2.5 px-1 space-y-1">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-sm font-extrabold text-[#091224] leading-snug line-clamp-2 group-hover:text-[#0B84D8] transition-colors">
+          <h3 className="text-sm font-extrabold text-[#181523] leading-snug line-clamp-2 group-hover:text-[#6D4AFF] transition-colors">
             {item.title}
           </h3>
-          <ArrowUpRight className="w-4 h-4 text-[#7B88A1] group-hover:text-[#F7931E] shrink-0 mt-0.5 transition-colors" />
+          <ArrowUpRight className="w-4 h-4 text-[#7C7499] group-hover:text-[#E130A8] shrink-0 mt-0.5 transition-colors" />
         </div>
         {item.subtitle && (
-          <p className="text-xs text-[#43506B] line-clamp-1">{item.subtitle}</p>
+          <p className="text-xs text-[#4D4666] line-clamp-1">{item.subtitle}</p>
         )}
       </div>
     </>
@@ -231,17 +231,17 @@ export function UpdatesCarousel({
         setIsHovered(false);
         dragStateRef.current.active = false;
       }}
-      className="bg-white border-b border-[#E2E8F2] py-5 sm:py-6"
+      className="bg-white border-b border-[#E6DFF5] py-5 sm:py-6"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
         {/* Top Row: Heading + Play/Pause + Next/Prev Buttons */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF6FE] border border-[#22B8F0]/30 text-[#0B84D8] text-[11px] font-extrabold uppercase tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-[#F7931E] animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3EEFF] border border-[#A87FFB]/30 text-[#6D4AFF] text-[11px] font-extrabold uppercase tracking-wider">
+              <span className="w-2 h-2 rounded-full bg-[#E130A8] animate-pulse" />
               Latest Updates
             </span>
-            <h2 className="text-sm sm:text-base font-extrabold text-[#091224]">
+            <h2 className="text-sm sm:text-base font-extrabold text-[#181523]">
               Recent Batches, Exam PDFs &amp; Announcements
             </h2>
           </div>
@@ -254,12 +254,12 @@ export function UpdatesCarousel({
                   onClick={() => setAutoPlay((v) => !v)}
                   aria-label={autoPlay ? "Pause auto slide" : "Play auto slide"}
                   title={autoPlay ? "Pause auto-sliding" : "Resume auto-sliding"}
-                  className="w-9 h-9 rounded-full border border-[#E2E8F2] bg-[#F5F8FC] hover:border-[#0B84D8] text-[#091224] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-[#E6DFF5] bg-[#F8F6FC] hover:border-[#6D4AFF] text-[#181523] flex items-center justify-center transition-colors cursor-pointer"
                 >
                   {autoPlay ? (
-                    <Pause className="w-3.5 h-3.5 text-[#0B84D8]" />
+                    <Pause className="w-3.5 h-3.5 text-[#6D4AFF]" />
                   ) : (
-                    <Play className="w-3.5 h-3.5 text-[#F7931E]" />
+                    <Play className="w-3.5 h-3.5 text-[#E130A8]" />
                   )}
                 </button>
               )}
@@ -268,7 +268,7 @@ export function UpdatesCarousel({
                 onClick={handlePrev}
                 aria-label="Previous update"
                 disabled={total <= visibleCount}
-                className="w-9 h-9 rounded-full border border-[#E2E8F2] bg-[#F5F8FC] hover:bg-[#091224] hover:text-white hover:border-[#091224] disabled:opacity-40 flex items-center justify-center text-[#091224] transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full border border-[#E6DFF5] bg-[#F8F6FC] hover:bg-[#181523] hover:text-white hover:border-[#181523] disabled:opacity-40 flex items-center justify-center text-[#181523] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -277,7 +277,7 @@ export function UpdatesCarousel({
                 onClick={handleNext}
                 aria-label="Next update"
                 disabled={total <= visibleCount}
-                className="inline-flex items-center gap-1 h-9 px-3.5 rounded-full bg-[#091224] hover:bg-[#0B84D8] disabled:opacity-40 text-white text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 h-9 px-3.5 rounded-full bg-[#181523] hover:bg-[#6D4AFF] disabled:opacity-40 text-white text-xs font-bold transition-colors cursor-pointer"
               >
                 Next <ChevronRight className="w-4 h-4" />
               </button>
@@ -351,13 +351,13 @@ export function UpdatesCarousel({
                   onClick={() => scrollToIndex(idx)}
                   className={`h-1.5 rounded-full transition-all cursor-pointer ${
                     idx === clampedStart
-                      ? "w-6 bg-[#0B84D8]"
-                      : "w-2 bg-[#D6DEEC] hover:bg-[#8E9CB8]"
+                      ? "w-6 bg-[#6D4AFF]"
+                      : "w-2 bg-[#D8CEEF] hover:bg-[#A99EC9]"
                   }`}
                 />
               ))}
             </div>
-            <span className="text-[11px] font-semibold text-[#8A94AB]">
+            <span className="text-[11px] font-semibold text-[#7C7499]">
               Swipe or Next • Showing {clampedStart + 1}–{Math.min(clampedStart + visibleCount, total)} of {total}
             </span>
           </div>
