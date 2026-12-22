@@ -28,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: "https://www.rankersplatform.in/founder",
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
       url: "https://www.rankersplatform.in/portal",
       lastModified: now,
       changeFrequency: "weekly",

@@ -41,6 +41,9 @@ export function Footer() {
             <Link href="/free-zone" className="text-[#A87FFB] hover:text-white transition-colors">
               Free Zone
             </Link>
+            <Link href="/founder" className="text-white/90 hover:text-white transition-colors">
+              Founder
+            </Link>
           </div>
         </div>
 

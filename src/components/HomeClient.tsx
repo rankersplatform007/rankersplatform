@@ -17,6 +17,7 @@ import { TEST_SERIES_CATALOG } from "@/data/testSeriesCatalog";
 import { DEFAULT_UPDATES, formatBytes, type ContentItem } from "@/lib/contentTypes";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { FounderSection } from "@/components/FounderSection";
 import { UpdatesCarousel } from "@/components/UpdatesCarousel";
 import { ModernPdfViewer } from "@/components/ModernPdfViewer";
 
@@ -323,6 +324,9 @@ export function HomeClient({
           </div>
         </div>
       </section>
+
+      {/* FOUNDER SECTION — Positioned at Bottom Above Footer */}
+      <FounderSection showPageLink />
 
       <Footer />
 
