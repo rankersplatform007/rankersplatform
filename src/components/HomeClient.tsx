@@ -90,36 +90,139 @@ export function HomeClient({
         onOpenScholarship={() => setScholarshipOpen(true)}
       />
 
-      {/* QUICK EXAM CATEGORY STRIP — Below Slide Section */}
-      <section aria-label="Exam Tracks" className="bg-[#F6F8FC] py-3.5 sm:py-4 border-b border-[#E6EAF2]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl bg-white border border-[#E6EAF2] px-3 sm:px-6 py-2.5 shadow-2xs flex flex-wrap items-center justify-center lg:justify-between gap-2 sm:gap-3 lg:gap-4">
-            {[
-              { emoji: "🩺", label: "NEET UG", cat: "neet" as const, target: "#batches" },
-              { emoji: "⚙️", label: "JEE Main", cat: "jee" as const, target: "#batches" },
-              { emoji: "🚀", label: "JEE Advanced", cat: "jee" as const, target: "#batches" },
-              { emoji: "🌱", label: "Foundation 9–10", cat: "foundation" as const, target: "#batches" },
-              { emoji: "📝", label: "Test Series", cat: "test-series" as const, target: "#batches" },
-            ].map((item) => (
-              <a
-                key={item.label}
-                href={item.target}
-                onClick={() => setSelectedCategory(item.cat)}
-                className="inline-flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#F6F8FC] lg:bg-transparent hover:bg-[#F6F8FC] transition-colors group"
-              >
-                <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#EEF4FF] group-hover:bg-[#E0ECFF] flex items-center justify-center text-sm sm:text-base leading-none shrink-0 transition-colors">
-                  {item.emoji}
-                </span>
-                <span className="text-xs sm:text-sm font-bold text-[#0B1530] group-hover:text-[#0B84D8] whitespace-nowrap transition-colors">
-                  {item.label}
-                </span>
-              </a>
-            ))}
+      {/* EXAM CATEGORIES & BATCHES — Located just below sliding Updates section */}
+      <section id="batches" className="scroll-mt-24 py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#F7931E]">
+              Structured Programs 2026–28
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0B1530] mt-1">
+              Explore Our Flagship Batches
+            </h2>
+            <p className="text-sm sm:text-base text-[#46516B] mt-1.5">
+              Choose your exam goal—every batch includes live classes, DPPs, PDF notes &amp; All India Tests.
+            </p>
           </div>
+          <Link
+            href="/portal"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B84D8] hover:underline shrink-0"
+          >
+            See Student Classroom Experience <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        {/* Category Filter Tabs */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-10">
+          {EXAM_CATEGORIES.map((cat) => {
+            const active = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`text-left p-3.5 rounded-2xl border transition-all cursor-pointer ${
+                  active
+                    ? "bg-[#0B84D8] text-white border-[#0B84D8] shadow-md shadow-[#0B84D8]/20"
+                    : "bg-white text-[#0B1530] border-[#E6EAF2] hover:border-[#0B84D8]"
+                }`}
+              >
+                <p className="text-sm font-extrabold">{cat.label}</p>
+                <p className={`text-[11px] mt-0.5 ${active ? "text-sky-100" : "text-[#8A94AB]"}`}>
+                  {cat.classes}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Batch Cards Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredBatches.map((course) => {
+            const discountPct = Math.round(
+              ((course.originalPrice - course.price) / course.originalPrice) * 100
+            );
+
+            return (
+              <article
+                key={course.id}
+                className="group bg-white rounded-3xl border border-[#E6EAF2] hover:border-[#0B84D8] shadow-xs hover:shadow-xl transition-all flex flex-col overflow-hidden"
+              >
+                <div className={`bg-gradient-to-r ${course.accentGradient} p-5 text-white`}>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">
+                      {course.mode}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FDC010] text-[#0A1630] text-[11px] font-extrabold">
+                      {course.badge}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-extrabold tracking-tight">{course.title}</h3>
+                  <p className="text-xs text-white/85 mt-1">{course.subtitle}</p>
+                </div>
+
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-5">
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#46516B]">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F6F8FC]">
+                        <Calendar className="w-3.5 h-3.5 text-[#0B84D8]" /> {course.startDate}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-lg bg-[#F6F8FC]">{course.language}</span>
+                      <span className="px-2.5 py-1 rounded-lg bg-[#EEF4FF] text-[#0B84D8] font-bold">
+                        {course.targetYear}
+                      </span>
+                    </div>
+
+                    <ul className="space-y-2">
+                      {course.highlights.map((hl) => (
+                        <li key={hl} className="flex items-start gap-2 text-xs sm:text-sm text-[#46516B]">
+                          <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
+                          <span>{hl}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#E6EAF2] space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="text-2xl font-extrabold text-[#0B1530]">
+                          ₹{course.price.toLocaleString("en-IN")}
+                        </span>
+                        <span className="ml-2 text-xs line-through text-[#8A94AB]">
+                          ₹{course.originalPrice.toLocaleString("en-IN")}
+                        </span>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-lg bg-[#E8F8EF] text-[#16A34A] text-xs font-extrabold">
+                        {discountPct}% OFF
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setDemoCourse(course)}
+                        className="py-2.5 px-3 rounded-full border border-[#E6EAF2] hover:border-[#0B84D8] text-[#0B1530] hover:text-[#0B84D8] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      >
+                        <PlayCircle className="w-4 h-4 text-[#0B84D8]" /> Watch Demo
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEnrollCourse(course)}
+                        className="py-2.5 px-3 rounded-full bg-[#F7931E] hover:bg-[#E6830F] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      >
+                        Explore &amp; Enroll
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      {/* HERO SECTION — Moved down below Updates Carousel (Deep Navy #0A1630 + Cyan-to-Saffron Gradient) */}
+      {/* HERO SECTION (Deep Navy #0A1630 + Cyan-to-Saffron Gradient) */}
       <section className="rp-hero-bg text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -277,138 +380,6 @@ export function HomeClient({
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* EXAM CATEGORIES & BATCHES */}
-      <section id="batches" className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#F7931E]">
-              Structured Programs 2026–28
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0B1530] mt-1">
-              Explore Our Flagship Batches
-            </h2>
-            <p className="text-sm sm:text-base text-[#46516B] mt-1.5">
-              Choose your exam goal—every batch includes live classes, DPPs, PDF notes &amp; All India Tests.
-            </p>
-          </div>
-          <Link
-            href="/portal"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B84D8] hover:underline shrink-0"
-          >
-            See Student Classroom Experience <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        {/* Category Filter Tabs */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-10">
-          {EXAM_CATEGORIES.map((cat) => {
-            const active = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`text-left p-3.5 rounded-2xl border transition-all cursor-pointer ${
-                  active
-                    ? "bg-[#0B84D8] text-white border-[#0B84D8] shadow-md shadow-[#0B84D8]/20"
-                    : "bg-white text-[#0B1530] border-[#E6EAF2] hover:border-[#0B84D8]"
-                }`}
-              >
-                <p className="text-sm font-extrabold">{cat.label}</p>
-                <p className={`text-[11px] mt-0.5 ${active ? "text-sky-100" : "text-[#8A94AB]"}`}>
-                  {cat.classes}
-                </p>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Batch Cards Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredBatches.map((course) => {
-            const discountPct = Math.round(
-              ((course.originalPrice - course.price) / course.originalPrice) * 100
-            );
-
-            return (
-              <article
-                key={course.id}
-                className="group bg-white rounded-3xl border border-[#E6EAF2] hover:border-[#0B84D8] shadow-xs hover:shadow-xl transition-all flex flex-col overflow-hidden"
-              >
-                <div className={`bg-gradient-to-r ${course.accentGradient} p-5 text-white`}>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">
-                      {course.mode}
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FDC010] text-[#0A1630] text-[11px] font-extrabold">
-                      {course.badge}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-extrabold tracking-tight">{course.title}</h3>
-                  <p className="text-xs text-white/85 mt-1">{course.subtitle}</p>
-                </div>
-
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-5">
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#46516B]">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F6F8FC]">
-                        <Calendar className="w-3.5 h-3.5 text-[#0B84D8]" /> {course.startDate}
-                      </span>
-                      <span className="px-2.5 py-1 rounded-lg bg-[#F6F8FC]">{course.language}</span>
-                      <span className="px-2.5 py-1 rounded-lg bg-[#EEF4FF] text-[#0B84D8] font-bold">
-                        {course.targetYear}
-                      </span>
-                    </div>
-
-                    <ul className="space-y-2">
-                      {course.highlights.map((hl) => (
-                        <li key={hl} className="flex items-start gap-2 text-xs sm:text-sm text-[#46516B]">
-                          <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
-                          <span>{hl}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#E6EAF2] space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <span className="text-2xl font-extrabold text-[#0B1530]">
-                          ₹{course.price.toLocaleString("en-IN")}
-                        </span>
-                        <span className="ml-2 text-xs line-through text-[#8A94AB]">
-                          ₹{course.originalPrice.toLocaleString("en-IN")}
-                        </span>
-                      </div>
-                      <span className="px-2.5 py-1 rounded-lg bg-[#E8F8EF] text-[#16A34A] text-xs font-extrabold">
-                        {discountPct}% OFF
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => setDemoCourse(course)}
-                        className="py-2.5 px-3 rounded-full border border-[#E6EAF2] hover:border-[#0B84D8] text-[#0B1530] hover:text-[#0B84D8] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                      >
-                        <PlayCircle className="w-4 h-4 text-[#0B84D8]" /> Watch Demo
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setEnrollCourse(course)}
-                        className="py-2.5 px-3 rounded-full bg-[#F7931E] hover:bg-[#E6830F] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                      >
-                        Explore &amp; Enroll
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
         </div>
       </section>
 
