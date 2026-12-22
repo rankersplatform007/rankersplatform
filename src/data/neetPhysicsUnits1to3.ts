@@ -1,16 +1,11 @@
-export interface NeetPhysicsQuestion {
-  id: number;
-  unitNumber: 1 | 2 | 3;
-  unitName: string;
-  unitQuestionNumber: number;
-  question: string;
-  options: [string, string, string, string];
-  correctIndex: 0 | 1 | 2 | 3;
-  explanation: string;
-}
+import type { NeetCbtQuestion, NeetCbtTestMeta } from "@/data/neetTestTypes";
 
-export const NEET_PHYSICS_TEST_META = {
+export type NeetPhysicsQuestion = NeetCbtQuestion;
+
+export const NEET_PHYSICS_TEST_META: NeetCbtTestMeta = {
   id: "neet-physics-units-1-3-pyq",
+  shortBadge: "TEST #01 • PHYSICS",
+  subjectLabel: "Physics (Class 11)",
   title: "NEET Physics MCQs: Units 1–3 (PYQ Pattern)",
   author: "Dheeraj Tiwari",
   date: "Dec 22, 2026",
@@ -18,10 +13,29 @@ export const NEET_PHYSICS_TEST_META = {
   maxMarks: 240,
   durationMinutes: 60,
   markingScheme: "+4 Correct · −1 Wrong · 0 Unattempted",
+  extraNote: "Take g = 10 m/s²",
   units: [
-    { number: 1 as const, name: "Unit 1: Physics and Measurement", count: 20 },
-    { number: 2 as const, name: "Unit 2: Kinematics", count: 20 },
-    { number: 3 as const, name: "Unit 3: Laws of Motion", count: 20 },
+    {
+      number: 1,
+      name: "Unit 1: Physics and Measurement",
+      count: 20,
+      topics:
+        "Dimensional formulas, dimensional consistency, percentage error in a formula, screw gauge and vernier readings, significant figures",
+    },
+    {
+      number: 2,
+      name: "Unit 2: Kinematics",
+      count: 20,
+      topics:
+        "x(t) → v(t) → a(t), free fall, v–t graphs, projectile range and height, relative velocity (river, rain), angle between vectors",
+    },
+    {
+      number: 3,
+      name: "Unit 3: Laws of Motion",
+      count: 20,
+      topics:
+        "Impulse and change of momentum, lift problems, Atwood machine, connected blocks, static vs kinetic friction, level and banked roads",
+    },
   ],
 };
 

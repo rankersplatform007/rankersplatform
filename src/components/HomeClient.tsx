@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { FREE_RESOURCES } from "@/data/platformData";
+import { TEST_SERIES_CATALOG } from "@/data/testSeriesCatalog";
 import { DEFAULT_UPDATES, formatBytes, type ContentItem } from "@/lib/contentTypes";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -111,59 +112,64 @@ export function HomeClient({
             </Link>
           </div>
 
-          {/* Highlighted Test Card Attached to /test-series with RP Cyan-Amber aura */}
-          <div
-            className="rounded-3xl border border-[#E2E8F2] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs"
-            style={{
-              background:
-                "radial-gradient(500px 260px at 0% 0%, rgba(34, 184, 240, 0.09) 0%, transparent 70%), radial-gradient(500px 260px at 100% 100%, rgba(247, 147, 30, 0.09) 0%, transparent 70%), #F5F8FC",
-            }}
-          >
-            <div className="space-y-3 max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#EAF6FE] border border-[#22B8F0]/35 text-[#0B84D8] text-[11px] font-extrabold">
-                  TEST #01 · LIVE NOW
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#FFF4E5] border border-[#F7931E]/35 text-[#D97706] text-[11px] font-extrabold">
-                  PYQ PATTERN · +4 / −1
-                </span>
-              </div>
-
-              <h3 className="text-xl sm:text-2xl font-extrabold text-[#091224]">
-                NEET Physics MCQs: Units 1–3 (PYQ Pattern)
-              </h3>
-              <p className="text-xs sm:text-sm text-[#43506B]">
-                Unit 1: Physics &amp; Measurement (20 Qs) · Unit 2: Kinematics (20 Qs) · Unit 3:
-                Laws of Motion (20 Qs) — By Dheeraj Tiwari
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold text-[#091224]">
-                <span className="inline-flex items-center gap-1.5">
-                  <ClipboardCheck className="w-4 h-4 text-[#0B84D8]" /> 60 Questions
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-[#F7931E]" /> 60 Minutes
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-[#16A34A]" /> 240 Max Marks
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-              <Link
-                href="/test-series"
-                className="px-7 py-3.5 rounded-full rp-grad-bg text-white text-sm font-extrabold text-center inline-flex items-center justify-center gap-2 shadow-md hover:opacity-95 transition-opacity"
+          {/* Highlighted Test Cards Attached to /test-series with RP Cyan-Amber aura */}
+          <div className="space-y-4">
+            {TEST_SERIES_CATALOG.map((entry) => (
+              <div
+                key={entry.slug}
+                className="rounded-3xl border border-[#E2E8F2] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs"
+                style={{
+                  background:
+                    "radial-gradient(500px 260px at 0% 0%, rgba(34, 184, 240, 0.09) 0%, transparent 70%), radial-gradient(500px 260px at 100% 100%, rgba(247, 147, 30, 0.09) 0%, transparent 70%), #F5F8FC",
+                }}
               >
-                Attempt Test Series <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/test-series?start=1"
-                className="px-7 py-3 rounded-full bg-white border border-[#E2E8F2] hover:border-[#0B84D8] text-[#091224] text-xs font-bold text-center transition-colors"
-              >
-                Direct Exam Mode →
-              </Link>
-            </div>
+                <div className="space-y-3 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#EAF6FE] border border-[#22B8F0]/35 text-[#0B84D8] text-[11px] font-extrabold">
+                      {entry.meta.shortBadge} · LIVE NOW
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF4E5] border border-[#F7931E]/35 text-[#D97706] text-[11px] font-extrabold">
+                      PYQ PATTERN · +4 / −1
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#091224]">
+                    {entry.meta.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#43506B]">{entry.unitsPreviewLine}</p>
+
+                  <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold text-[#091224]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <ClipboardCheck className="w-4 h-4 text-[#0B84D8]" />{" "}
+                      {entry.meta.totalQuestions} Questions
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="w-4 h-4 text-[#F7931E]" /> {entry.meta.durationMinutes}{" "}
+                      Minutes
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Award className="w-4 h-4 text-[#16A34A]" /> {entry.meta.maxMarks} Max Marks
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                  <Link
+                    href={`/test-series?test=${entry.slug}`}
+                    className="px-7 py-3.5 rounded-full rp-grad-bg text-white text-sm font-extrabold text-center inline-flex items-center justify-center gap-2 shadow-md hover:opacity-95 transition-opacity"
+                  >
+                    Attempt {entry.slug === "biology" ? "Biology" : "Physics"} Test{" "}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href={`/test-series?test=${entry.slug}&start=1`}
+                    className="px-7 py-3 rounded-full bg-white border border-[#E2E8F2] hover:border-[#0B84D8] text-[#091224] text-xs font-bold text-center transition-colors"
+                  >
+                    Direct Exam Mode →
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
