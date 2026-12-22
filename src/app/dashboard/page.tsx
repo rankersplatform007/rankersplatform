@@ -644,7 +644,7 @@ export default function StudentDashboardPage() {
           Practice
         </Link>
         <Link
-          href="/#ecosystem"
+          href="/test-series"
           className="flex flex-col items-center gap-0.5 text-[11px] font-semibold text-[#8A94AB] hover:text-[#0B1530]"
         >
           <ClipboardCheck className="w-4 h-4" />

@@ -42,7 +42,7 @@ const NAV_ITEMS = [
     icon: FileText,
     badge: "PDF",
   },
-  { id: "tests", label: "Test Series", href: "/#ecosystem", icon: ClipboardCheck },
+  { id: "tests", label: "Test Series", href: "/test-series", icon: ClipboardCheck },
   { id: "free-zone", label: "Free Zone", href: "/#resources", icon: BookOpen },
   { id: "admin", label: "Admin Upload", href: "/admin", icon: ShieldCheck },
 ] as const;

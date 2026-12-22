@@ -129,7 +129,7 @@ export function Navbar({ onOpenLogin, onOpenScholarship, onOpenDemo }: NavbarPro
               </span>
             </Link>
             <Link
-              href="/#ecosystem"
+              href="/test-series"
               className="hover:text-white hover:bg-white/5 px-2.5 py-1.5 rounded-lg transition-colors"
             >
               Test Series
@@ -221,11 +221,11 @@ export function Navbar({ onOpenLogin, onOpenScholarship, onOpenDemo }: NavbarPro
               All Batches (NEET / JEE / Foundation)
             </Link>
             <Link
-              href="/#ecosystem"
+              href="/test-series"
               onClick={() => setMobileOpen(false)}
               className="block py-2 text-sm font-semibold text-white"
             >
-              All India CBT Test Series
+              All India CBT Test Series (NEET Physics)
             </Link>
             <Link
               href="/#resources"
