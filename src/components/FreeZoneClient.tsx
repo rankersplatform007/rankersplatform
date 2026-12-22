@@ -7,7 +7,6 @@ import {
   ArrowRight,
   BookMarked,
   BookOpen,
-  CheckCircle2,
   ClipboardCheck,
   FileText,
   Menu,
@@ -21,7 +20,7 @@ import {
   type ClassSubjectCardItem,
 } from "@/components/ClassSubjectTrackSections";
 import { ModernPdfViewer } from "@/components/ModernPdfViewer";
-import { FREE_RESOURCES, type StudyResource } from "@/data/platformData";
+import { FREE_RESOURCES } from "@/data/platformData";
 import {
   DEFAULT_NEET_PAPER_DOC,
   formatBytes,
@@ -42,7 +41,6 @@ export function FreeZoneClient({
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>("all");
-  const [accessedIds, setAccessedIds] = useState<Record<string, boolean>>({});
   const [activePdfItem, setActivePdfItem] = useState<ContentItem | null>(null);
   const [pdfInitialPage, setPdfInitialPage] = useState<number>(1);
   const [selectedSubjectCard, setSelectedSubjectCard] =
@@ -117,18 +115,6 @@ export function FreeZoneClient({
       );
     });
   }, [activeFilter, queryNormalized, uploadedPdfs]);
-
-  const handleOpenResource = (res: StudyResource) => {
-    setAccessedIds((prev) => ({ ...prev, [res.id]: true }));
-    if (res.id === "res1" || res.id === "res3") {
-      setActivePdfItem({
-        ...DEFAULT_NEET_PAPER_DOC,
-        id: res.id,
-        title: `${res.title} — Built-in PDF Vault Preview`,
-        tag: res.tag,
-      });
-    }
-  };
 
   return (
     <div className="min-h-screen flex bg-[#F8F6FC] text-[#181523]">
@@ -254,14 +240,24 @@ export function FreeZoneClient({
           {selectedSubjectCard && (
             <section className="rounded-2xl bg-white border border-[#6D4AFF]/35 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
               <div className="space-y-1">
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D4AFF] text-[11px] font-extrabold uppercase">
-                  Class {selectedSubjectCard.classLevel} • {selectedSubjectCard.subjectName}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D4AFF] text-[11px] font-extrabold uppercase">
+                    Class {selectedSubjectCard.classLevel} • {selectedSubjectCard.subjectName}
+                  </span>
+                  {selectedSubjectCard.subjectId !== "chemistry" && (
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FCECF7] text-[#C026D3] text-[11px] font-extrabold uppercase">
+                      PDF Notes Coming Soon
+                    </span>
+                  )}
+                </div>
                 <h3 className="text-base sm:text-lg font-extrabold text-[#181523]">
-                  Class {selectedSubjectCard.classLevel} {selectedSubjectCard.subjectName} Free
-                  Resources
+                  Class {selectedSubjectCard.classLevel} {selectedSubjectCard.subjectName} Notes
                 </h3>
-                <p className="text-xs text-[#4D4666]">{selectedSubjectCard.metaText}</p>
+                <p className="text-xs text-[#4D4666]">
+                  {selectedSubjectCard.subjectId === "chemistry"
+                    ? selectedSubjectCard.metaText
+                    : `${selectedSubjectCard.metaText} — downloadable PDFs coming soon.`}
+                </p>
               </div>
               <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                 {selectedSubjectCard.subjectId === "chemistry" && (
@@ -441,68 +437,41 @@ export function FreeZoneClient({
               </div>
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {filteredCuratedResources.map((res) => {
-                  const isAccessed = Boolean(accessedIds[res.id]);
-                  const isQuizCard = res.id === "res4";
-
-                  return (
-                    <div
-                      key={res.id}
-                      className="rounded-2xl bg-white border border-[#E6DFF5] hover:border-[#6D4AFF] p-5 flex flex-col justify-between space-y-4 shadow-xs transition-all"
-                    >
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D4AFF] text-[11px] font-bold">
-                            {res.tag}
-                          </span>
-                          <span className="text-xs font-bold text-[#7C7499]">{res.itemsCount}</span>
-                        </div>
-                        <div className="w-10 h-10 rounded-xl bg-[#FCECF7] text-[#E130A8] flex items-center justify-center">
-                          <BookMarked className="w-5 h-5" />
-                        </div>
-                        <h3 className="text-base font-extrabold text-[#181523]">{res.title}</h3>
-                        <p className="text-xs text-[#4D4666] leading-relaxed">{res.description}</p>
+                {filteredCuratedResources.map((res) => (
+                  <div
+                    key={res.id}
+                    className="rounded-2xl bg-white border border-[#E6DFF5] hover:border-[#6D4AFF] p-5 flex flex-col justify-between space-y-4 shadow-xs transition-all"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D4AFF] text-[11px] font-bold">
+                          {res.tag}
+                        </span>
+                        <span className="text-xs font-bold text-[#7C7499]">{res.itemsCount}</span>
                       </div>
-
-                      {isQuizCard ? (
-                        <Link
-                          href="/test-series?start=1"
-                          className="w-full py-2.5 rounded-full text-xs font-extrabold inline-flex items-center justify-center gap-1.5 rp-grad-bg text-white hover:opacity-95 transition-opacity"
-                        >
-                          <ClipboardCheck className="w-4 h-4" /> Open Live Test Series →
-                        </Link>
-                      ) : (
-                        <div className="space-y-2">
-                          <button
-                            type="button"
-                            onClick={() => handleOpenResource(res)}
-                            className={`w-full py-2.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-                              isAccessed
-                                ? "bg-[#E8F8EF] text-[#16A34A]"
-                                : "bg-[#F8F6FC] hover:bg-[#181523] hover:text-white text-[#181523]"
-                            }`}
-                          >
-                            {isAccessed ? (
-                              <>
-                                <CheckCircle2 className="w-4 h-4" /> Opened in Vault
-                              </>
-                            ) : (
-                              <>
-                                <FileText className="w-4 h-4" /> Open {res.category}
-                              </>
-                            )}
-                          </button>
-                          <Link
-                            href="/test-series"
-                            className="block text-center text-[11px] font-bold text-[#6D4AFF] hover:text-[#E130A8] transition-colors"
-                          >
-                            Test Practice on This →
-                          </Link>
-                        </div>
-                      )}
+                      <div className="w-10 h-10 rounded-xl bg-[#FCECF7] text-[#E130A8] flex items-center justify-center">
+                        <BookMarked className="w-5 h-5" />
+                      </div>
+                      <h3 className="text-base font-extrabold text-[#181523]">{res.title}</h3>
+                      <p className="text-xs text-[#4D4666] leading-relaxed">{res.description}</p>
                     </div>
-                  );
-                })}
+
+                    <div className="space-y-2">
+                      <Link
+                        href={`/free-zone/${res.slug}`}
+                        className="w-full py-2.5 rounded-full text-xs font-extrabold inline-flex items-center justify-center gap-1.5 bg-[#F8F6FC] hover:bg-[#181523] hover:text-white text-[#181523] transition-all"
+                      >
+                        <FileText className="w-4 h-4 text-[#6D4AFF]" /> Open {res.category} →
+                      </Link>
+                      <Link
+                        href="/test-series"
+                        className="block text-center text-[11px] font-bold text-[#6D4AFF] hover:text-[#E130A8] transition-colors"
+                      >
+                        Test Practice on This →
+                      </Link>
+                    </div>
+                  </div>
+                ))}
               </div>
             </section>
           )}

@@ -45,6 +45,7 @@ export interface TopRanker {
 
 export interface StudyResource {
   id: string;
+  slug: "formula-vault" | "pyq-archive" | "ncert-vault" | "daily-quiz";
   title: string;
   tag: string;
   itemsCount: string;
@@ -341,6 +342,7 @@ export const FACULTY_TEAM: FacultyMember[] = [
 export const FREE_RESOURCES: StudyResource[] = [
   {
     id: "res1",
+    slug: "formula-vault",
     title: "JEE & NEET Master Formula Handbook",
     tag: "Free PDF",
     itemsCount: "180+ Pages",
@@ -349,6 +351,7 @@ export const FREE_RESOURCES: StudyResource[] = [
   },
   {
     id: "res2",
+    slug: "pyq-archive",
     title: "Last 10 Years Solved PYQs (2016–2026)",
     tag: "With Video Sol.",
     itemsCount: "4,500+ Qs",
@@ -357,6 +360,7 @@ export const FREE_RESOURCES: StudyResource[] = [
   },
   {
     id: "res3",
+    slug: "ncert-vault",
     title: "NCERT Line-by-Line Highlighted Notes",
     tag: "NEET Must-Have",
     itemsCount: "38 Chapters",
@@ -365,6 +369,7 @@ export const FREE_RESOURCES: StudyResource[] = [
   },
   {
     id: "res4",
+    slug: "daily-quiz",
     title: "Daily Free Rankers Mini-Quiz (CBT)",
     tag: "Live Daily",
     itemsCount: "15 Qs / Day",

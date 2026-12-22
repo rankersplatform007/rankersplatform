@@ -212,7 +212,7 @@ export function HomeClient({
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {FREE_RESOURCES.map((res) => {
-            const targetHref = res.id === "res4" ? "/test-series?start=1" : "/free-zone";
+            const targetHref = `/free-zone/${res.slug}`;
             return (
               <div
                 key={res.id}
