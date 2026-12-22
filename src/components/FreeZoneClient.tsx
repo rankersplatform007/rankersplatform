@@ -16,6 +16,10 @@ import {
   X,
 } from "lucide-react";
 import { AppSidebar } from "@/components/AppSidebar";
+import {
+  ClassSubjectTrackSections,
+  type ClassSubjectCardItem,
+} from "@/components/ClassSubjectTrackSections";
 import { ModernPdfViewer } from "@/components/ModernPdfViewer";
 import { FREE_RESOURCES, type StudyResource } from "@/data/platformData";
 import {
@@ -40,6 +44,24 @@ export function FreeZoneClient({
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>("all");
   const [accessedIds, setAccessedIds] = useState<Record<string, boolean>>({});
   const [activePdfItem, setActivePdfItem] = useState<ContentItem | null>(null);
+  const [pdfInitialPage, setPdfInitialPage] = useState<number>(1);
+  const [selectedSubjectCard, setSelectedSubjectCard] =
+    useState<ClassSubjectCardItem | null>(null);
+
+  const handleSelectSubjectCard = (card: ClassSubjectCardItem) => {
+    setSelectedSubjectCard((prev) => (prev?.key === card.key ? null : card));
+    if (card.subjectId === "chemistry") {
+      setPdfInitialPage(card.classLevel === "11" ? 2 : 11);
+      setSearchQuery("");
+      setActiveFilter("ncert");
+    } else if (card.subjectId === "physics") {
+      setSearchQuery("");
+      setActiveFilter("formula");
+    } else {
+      setSearchQuery("");
+      setActiveFilter("all");
+    }
+  };
 
   const uploadedPdfs = useMemo(() => {
     const merged = [...initialFreeZone, ...initialNeetPapers];
@@ -220,6 +242,63 @@ export function FreeZoneClient({
               </div>
             </div>
           </section>
+
+          {/* Two Sections: Class 11 & Class 12 with Physics, Chemistry, Biology Cards */}
+          <ClassSubjectTrackSections
+            variant="free-zone"
+            selectedKey={selectedSubjectCard?.key ?? null}
+            onSelectCard={handleSelectSubjectCard}
+          />
+
+          {/* Selected Class + Subject Focus Bar */}
+          {selectedSubjectCard && (
+            <section className="rounded-2xl bg-white border border-[#6D4AFF]/35 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+              <div className="space-y-1">
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D4AFF] text-[11px] font-extrabold uppercase">
+                  Class {selectedSubjectCard.classLevel} • {selectedSubjectCard.subjectName}
+                </span>
+                <h3 className="text-base sm:text-lg font-extrabold text-[#181523]">
+                  Class {selectedSubjectCard.classLevel} {selectedSubjectCard.subjectName} Free
+                  Resources
+                </h3>
+                <p className="text-xs text-[#4D4666]">{selectedSubjectCard.metaText}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                {selectedSubjectCard.subjectId === "chemistry" && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPdfInitialPage(selectedSubjectCard.classLevel === "11" ? 2 : 11);
+                      setActivePdfItem(DEFAULT_NEET_PAPER_DOC);
+                    }}
+                    className="px-4 py-2 rounded-full rp-grad-bg text-white text-xs font-extrabold cursor-pointer hover:opacity-95"
+                  >
+                    Open Class {selectedSubjectCard.classLevel} Chemistry PDF →
+                  </button>
+                )}
+                {selectedSubjectCard.classLevel === "11" &&
+                  (selectedSubjectCard.subjectId === "physics" ||
+                    selectedSubjectCard.subjectId === "biology") && (
+                    <Link
+                      href={`/test-series?test=${selectedSubjectCard.subjectId}&start=1`}
+                      className="px-4 py-2 rounded-full rp-grad-bg text-white text-xs font-extrabold hover:opacity-95"
+                    >
+                      Attempt Class 11 {selectedSubjectCard.subjectName} Test →
+                    </Link>
+                  )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedSubjectCard(null);
+                    setActiveFilter("all");
+                  }}
+                  className="px-3.5 py-2 rounded-full bg-[#F8F6FC] border border-[#E6DFF5] hover:border-[#6D4AFF] text-xs font-bold text-[#4D4666] cursor-pointer"
+                >
+                  Clear Filter
+                </button>
+              </div>
+            </section>
+          )}
 
           {/* Search & Category Filter Strip */}
           <section className="bg-white rounded-2xl border border-[#E6DFF5] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-2xs">
@@ -460,7 +539,7 @@ export function FreeZoneClient({
                 href="/test-series?start=1"
                 className="px-5 py-3 rounded-full bg-white border border-[#E6DFF5] hover:border-[#6D4AFF] text-[#181523] text-xs font-bold transition-colors"
               >
-                Start 60-Q Exam Now →
+                Start Test Exam Now →
               </Link>
             </div>
           </section>
@@ -494,8 +573,10 @@ export function FreeZoneClient({
               </button>
             </div>
             <ModernPdfViewer
+              key={`${activePdfItem.id}-${pdfInitialPage}`}
               initialUrl={activePdfItem.fileUrl}
               initialTitle={activePdfItem.title}
+              initialPage={pdfInitialPage}
             />
           </div>
         </div>

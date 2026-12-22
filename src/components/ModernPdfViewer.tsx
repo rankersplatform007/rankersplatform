@@ -36,6 +36,7 @@ export interface ModernPdfViewerProps {
   initialDocId?: string;
   initialUrl?: string;
   initialTitle?: string;
+  initialPage?: number;
 }
 
 const DEFAULT_PDF_URL = "/pdfs/neet-chemistry-revision-sheets.pdf";
@@ -91,6 +92,7 @@ export function ModernPdfViewer({
   initialDocId,
   initialUrl,
   initialTitle,
+  initialPage = 1,
 }: ModernPdfViewerProps = {}) {
   const customEntry: PdfDocOption[] =
     initialUrl && !docs?.some((d) => d.fileUrl === initialUrl)
@@ -118,7 +120,7 @@ export function ModernPdfViewer({
 
   const [pdfDoc, setPdfDoc] = useState<PdfDocProxy | null>(null);
   const [numPages, setNumPages] = useState(activeDoc.hasBuiltInChapters ? 21 : 1);
-  const [pageNum, setPageNum] = useState(1);
+  const [pageNum, setPageNum] = useState(Math.max(1, initialPage));
   const [zoomMultiplier, setZoomMultiplier] = useState(1);
   const [loadingDoc, setLoadingDoc] = useState(true);
   const [renderingPage, setRenderingPage] = useState(false);
@@ -136,7 +138,7 @@ export function ModernPdfViewer({
       try {
         setLoadingDoc(true);
         setLoadError(null);
-        setPageNum(1);
+        setPageNum(Math.max(1, initialPage));
         const pdfjs = await import("pdfjs-dist");
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
         const loadingTask = pdfjs.getDocument({ url: activeDoc.fileUrl });
@@ -144,6 +146,7 @@ export function ModernPdfViewer({
         if (!cancelled) {
           setPdfDoc(doc);
           setNumPages(doc.numPages);
+          setPageNum(Math.min(doc.numPages, Math.max(1, initialPage)));
           setLoadingDoc(false);
         }
       } catch (err) {

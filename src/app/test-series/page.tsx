@@ -15,6 +15,10 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { AppSidebar } from "@/components/AppSidebar";
+import {
+  ClassSubjectTrackSections,
+  type ClassSubjectCardItem,
+} from "@/components/ClassSubjectTrackSections";
 import { NeetCbtTestEngine } from "@/components/NeetCbtTestEngine";
 import { TEST_SERIES_CATALOG, type TestSeriesSlug } from "@/data/testSeriesCatalog";
 
@@ -22,6 +26,8 @@ export default function TestSeriesPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedSlug, setSelectedSlug] = useState<TestSeriesSlug>("biology");
   const [examStarted, setExamStarted] = useState(false);
+  const [selectedSubjectCard, setSelectedSubjectCard] =
+    useState<ClassSubjectCardItem | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -40,6 +46,18 @@ export default function TestSeriesPage() {
   const handleStartTest = (slug: TestSeriesSlug) => {
     setSelectedSlug(slug);
     setExamStarted(true);
+  };
+
+  const handleSelectSubjectCard = (card: ClassSubjectCardItem) => {
+    if (card.classLevel === "11" && card.subjectId === "physics") {
+      handleStartTest("physics");
+      return;
+    }
+    if (card.classLevel === "11" && card.subjectId === "biology") {
+      handleStartTest("biology");
+      return;
+    }
+    setSelectedSubjectCard((prev) => (prev?.key === card.key ? null : card));
   };
 
   return (
@@ -141,6 +159,47 @@ export default function TestSeriesPage() {
                   </div>
                 </div>
               </section>
+
+              {/* Two Sections: Class 11 & Class 12 with Physics, Chemistry, Biology Cards */}
+              <ClassSubjectTrackSections
+                variant="test-series"
+                selectedKey={selectedSubjectCard?.key ?? null}
+                onSelectCard={handleSelectSubjectCard}
+              />
+
+              {/* Selected Subject Track Helper Panel */}
+              {selectedSubjectCard && (
+                <section className="rounded-2xl bg-white border border-[#6D4AFF]/35 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+                  <div className="space-y-1">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FCECF7] text-[#E130A8] text-[11px] font-extrabold uppercase">
+                      Class {selectedSubjectCard.classLevel} • {selectedSubjectCard.subjectName}
+                    </span>
+                    <h3 className="text-base sm:text-lg font-extrabold text-[#181523]">
+                      Class {selectedSubjectCard.classLevel} {selectedSubjectCard.subjectName}{" "}
+                      Practice &amp; Mock Track
+                    </h3>
+                    <p className="text-xs text-[#4D4666]">
+                      {selectedSubjectCard.metaText} — revise Free PDFs now while new MCQ sets are
+                      added, or attempt the live Class 11 Biology &amp; Physics tests below.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <Link
+                      href="/free-zone"
+                      className="px-4 py-2 rounded-full rp-grad-bg text-white text-xs font-extrabold hover:opacity-95"
+                    >
+                      Open {selectedSubjectCard.subjectName} Free PDFs →
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedSubjectCard(null)}
+                      className="px-3.5 py-2 rounded-full bg-[#F8F6FC] border border-[#E6DFF5] hover:border-[#6D4AFF] text-xs font-bold text-[#4D4666] cursor-pointer"
+                    >
+                      Dismiss
+                    </button>
+                  </div>
+                </section>
+              )}
 
               {/* All Live Test Paper Cards */}
               <div className="space-y-6">
