@@ -7,7 +7,7 @@ export const NEET_PHYSICS_TEST_META: NeetCbtTestMeta = {
   shortBadge: "TEST #01 • PHYSICS",
   subjectLabel: "Physics (Class 11)",
   title: "NEET Physics MCQs: Units 1–3 (PYQ Pattern)",
-  author: "Dheeraj Tiwari",
+  author: "Dr. Dheeraj Tiwari",
   date: "Dec 22, 2026",
   totalQuestions: 60,
   maxMarks: 240,

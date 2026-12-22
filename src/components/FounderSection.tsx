@@ -11,7 +11,7 @@ export function FounderSection({ showPageLink = true }: FounderSectionProps) {
   return (
     <section
       id="founder"
-      aria-label="Founder — Dheeraj Tiwari"
+      aria-label="Founder — Dr. Dheeraj Tiwari"
       className="scroll-mt-20 py-14 sm:py-16 bg-white border-t border-[#E6DFF5]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
@@ -22,7 +22,7 @@ export function FounderSection({ showPageLink = true }: FounderSectionProps) {
               <Sparkles className="w-3.5 h-3.5 text-[#E130A8]" /> Meet the Founder • Your Mentor
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#181523] mt-1">
-              Dheeraj Tiwari — Founder, Ranker&apos;s Platform
+              Dr. Dheeraj Tiwari — Founder, Ranker&apos;s Platform
             </h2>
           </div>
 
@@ -106,7 +106,7 @@ export function FounderSection({ showPageLink = true }: FounderSectionProps) {
                       Ranker&apos;s Platform
                     </p>
                     <p className="text-xs font-semibold text-[#C8BEE3] mt-0.5">
-                      Mentored by Dheeraj Tiwari · NEET • JEE • Class 11 &amp; 12
+                      Mentored by Dr. Dheeraj Tiwari · NEET • JEE • Class 11 &amp; 12
                     </p>
                   </div>
 
@@ -140,7 +140,7 @@ export function FounderSection({ showPageLink = true }: FounderSectionProps) {
                 <GraduationCap className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm font-extrabold text-[#181523]">Dheeraj Tiwari</p>
+                <p className="text-sm font-extrabold text-[#181523]">Dr. Dheeraj Tiwari</p>
                 <p className="text-xs text-[#4D4666]">
                   NEET, JEE Main &amp; JEE Advanced Mentorship · 500+ Students Mentored
                 </p>

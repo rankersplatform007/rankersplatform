@@ -5,7 +5,7 @@ export const NEET_BIOLOGY_TEST_META: NeetCbtTestMeta = {
   shortBadge: "TEST #02 • BIOLOGY",
   subjectLabel: "Biology (Class 11)",
   title: "NEET Biology MCQs: Class 11 Units 1–5 (PYQ Pattern)",
-  author: "Dheeraj Tiwari",
+  author: "Dr. Dheeraj Tiwari",
   date: "Dec 22, 2026",
   totalQuestions: 100,
   maxMarks: 400,

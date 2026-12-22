@@ -33,7 +33,7 @@ export default function FounderPage() {
               </button>
               <div>
                 <p className="text-sm sm:text-base font-extrabold text-white">
-                  Founder — Dheeraj Tiwari
+                  Founder — Dr. Dheeraj Tiwari
                 </p>
                 <p className="text-[11px] text-[#A99EC9] hidden sm:block">
                   Ranker&apos;s Platform • Classroom &amp; Online Mentorship (NEET &amp; JEE)
@@ -75,7 +75,7 @@ export default function FounderPage() {
                 Your Rank, Simplified.
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#181523] mt-1">
-                How Dheeraj Tiwari Guides NEET &amp; JEE Aspirants
+                How Dr. Dheeraj Tiwari Guides NEET &amp; JEE Aspirants
               </h2>
             </div>
 
@@ -135,8 +135,8 @@ export default function FounderPage() {
                     Start Practising With Founder-Curated Sets
                   </h3>
                   <p className="text-xs text-[#C8BEE3]">
-                    Try the 100-Q NEET Biology &amp; 60-Q NEET Physics tests authored by Dheeraj
-                    Tiwari right now.
+                    Try the 100-Q NEET Biology &amp; 60-Q NEET Physics tests authored by Dr.
+                    Dheeraj Tiwari right now.
                   </p>
                 </div>
               </div>
