@@ -4,10 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   BookMarked,
   BookOpen,
   CheckCircle2,
   ClipboardCheck,
+  Clock,
   Download,
   FileText,
   X,
@@ -16,7 +18,6 @@ import { FREE_RESOURCES } from "@/data/platformData";
 import { DEFAULT_UPDATES, formatBytes, type ContentItem } from "@/lib/contentTypes";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { CbtPreview } from "@/components/CbtPreview";
 import { UpdatesCarousel } from "@/components/UpdatesCarousel";
 import { ModernPdfViewer } from "@/components/ModernPdfViewer";
 
@@ -85,34 +86,81 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* TEST SERIES SECTION (NTA CBT Engine) */}
+      {/* TEST SERIES LAUNCHER SECTION (Links to Dedicated /test-series Page) */}
       <section
         id="ecosystem"
         className="scroll-mt-20 py-14 sm:py-16 bg-[#1C1C1C] border-b border-[#333333]"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span className="text-xs font-extrabold uppercase tracking-wider text-[#F7931E]">
-                Test Series • NTA CBT Exam
+                Test Series • Dedicated Exam Portal
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white mt-1">
-                NEET Physics Mock Test Series
+                NEET NTA-Pattern Test Series
               </h2>
               <p className="text-sm sm:text-base text-[#B8B8B8] mt-1.5">
-                Attempt all 60 PYQ-pattern questions under exam timing, submit, and view your score
-                plus step-by-step solutions.
+                Open the dedicated Test Series exam page to attempt full timed tests, submit, and
+                get instant scores with step-by-step solutions.
               </p>
             </div>
             <Link
               href="/test-series"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#22B8F0] hover:underline shrink-0"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full rp-grad-bg text-white text-sm font-extrabold shadow-[0_6px_18px_rgba(247,147,30,0.28)] hover:opacity-95 shrink-0"
             >
-              Open Fullscreen Test Series <ArrowRight className="w-4 h-4" />
+              Open Test Series <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <CbtPreview />
+          {/* Highlighted Test Card Attached to /test-series */}
+          <div className="rounded-3xl bg-[#282828] border border-[#383838] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-md">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#0B84D8]/20 border border-[#22B8F0]/40 text-[#22B8F0] text-[11px] font-extrabold">
+                  TEST #01 · LIVE NOW
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#F7931E]/20 border border-[#F7931E]/40 text-[#FDC010] text-[11px] font-extrabold">
+                  PYQ PATTERN · +4 / −1
+                </span>
+              </div>
+
+              <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                NEET Physics MCQs: Units 1–3 (PYQ Pattern)
+              </h3>
+              <p className="text-xs sm:text-sm text-[#B8B8B8]">
+                Unit 1: Physics &amp; Measurement (20 Qs) · Unit 2: Kinematics (20 Qs) · Unit 3:
+                Laws of Motion (20 Qs) — By Dheeraj Tiwari
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold text-[#D4D4D4]">
+                <span className="inline-flex items-center gap-1.5">
+                  <ClipboardCheck className="w-4 h-4 text-[#22B8F0]" /> 60 Questions
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="w-4 h-4 text-[#F7931E]" /> 60 Minutes
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Award className="w-4 h-4 text-emerald-400" /> 240 Max Marks
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+              <Link
+                href="/test-series"
+                className="px-7 py-3.5 rounded-full rp-grad-bg text-white text-sm font-extrabold text-center inline-flex items-center justify-center gap-2 shadow-md hover:opacity-95 transition-opacity"
+              >
+                Attempt Test Series <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/test-series?start=1"
+                className="px-7 py-3 rounded-full bg-[#202020] border border-[#3E3E3E] hover:border-[#22B8F0] text-white text-xs font-bold text-center transition-colors"
+              >
+                Direct Exam Mode →
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
