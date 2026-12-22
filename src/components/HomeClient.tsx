@@ -93,7 +93,7 @@ export function HomeClient({
       {/* QUICK EXAM CATEGORY STRIP — Below Slide Section */}
       <section aria-label="Exam Tracks" className="bg-[#F6F8FC] py-3.5 sm:py-4 border-b border-[#E6EAF2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl bg-white border border-[#E6EAF2] px-3 sm:px-6 py-2.5 shadow-2xs flex items-center justify-between gap-2 sm:gap-4 overflow-x-auto rp-no-scrollbar">
+          <div className="rounded-2xl bg-white border border-[#E6EAF2] px-3 sm:px-6 py-2.5 shadow-2xs flex flex-wrap items-center justify-center lg:justify-between gap-2 sm:gap-3 lg:gap-4">
             {[
               { emoji: "🩺", label: "NEET UG", cat: "neet" as const, target: "#batches" },
               { emoji: "⚙️", label: "JEE Main", cat: "jee" as const, target: "#batches" },
@@ -105,12 +105,12 @@ export function HomeClient({
                 key={item.label}
                 href={item.target}
                 onClick={() => setSelectedCategory(item.cat)}
-                className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl hover:bg-[#F6F8FC] transition-colors shrink-0 group"
+                className="inline-flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#F6F8FC] lg:bg-transparent hover:bg-[#F6F8FC] transition-colors group"
               >
-                <span className="w-8 h-8 rounded-lg bg-[#EEF4FF] group-hover:bg-[#E0ECFF] flex items-center justify-center text-base leading-none shrink-0 transition-colors">
+                <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#EEF4FF] group-hover:bg-[#E0ECFF] flex items-center justify-center text-sm sm:text-base leading-none shrink-0 transition-colors">
                   {item.emoji}
                 </span>
-                <span className="text-sm font-bold text-[#0B1530] group-hover:text-[#0B84D8] whitespace-nowrap transition-colors">
+                <span className="text-xs sm:text-sm font-bold text-[#0B1530] group-hover:text-[#0B84D8] whitespace-nowrap transition-colors">
                   {item.label}
                 </span>
               </a>
