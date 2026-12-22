@@ -90,6 +90,35 @@ export function HomeClient({
         onOpenScholarship={() => setScholarshipOpen(true)}
       />
 
+      {/* QUICK EXAM CATEGORY STRIP — Below Slide Section */}
+      <section aria-label="Exam Tracks" className="bg-[#F6F8FC] py-3.5 sm:py-4 border-b border-[#E6EAF2]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl bg-white border border-[#E6EAF2] px-3 sm:px-6 py-2.5 shadow-2xs flex items-center justify-between gap-2 sm:gap-4 overflow-x-auto rp-no-scrollbar">
+            {[
+              { emoji: "🩺", label: "NEET UG", cat: "neet" as const, target: "#batches" },
+              { emoji: "⚙️", label: "JEE Main", cat: "jee" as const, target: "#batches" },
+              { emoji: "🚀", label: "JEE Advanced", cat: "jee" as const, target: "#batches" },
+              { emoji: "🌱", label: "Foundation 9–10", cat: "foundation" as const, target: "#batches" },
+              { emoji: "📝", label: "Test Series", cat: "test-series" as const, target: "#batches" },
+            ].map((item) => (
+              <a
+                key={item.label}
+                href={item.target}
+                onClick={() => setSelectedCategory(item.cat)}
+                className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl hover:bg-[#F6F8FC] transition-colors shrink-0 group"
+              >
+                <span className="w-8 h-8 rounded-lg bg-[#EEF4FF] group-hover:bg-[#E0ECFF] flex items-center justify-center text-base leading-none shrink-0 transition-colors">
+                  {item.emoji}
+                </span>
+                <span className="text-sm font-bold text-[#0B1530] group-hover:text-[#0B84D8] whitespace-nowrap transition-colors">
+                  {item.label}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* HERO SECTION — Moved down below Updates Carousel (Deep Navy #0A1630 + Cyan-to-Saffron Gradient) */}
       <section className="rp-hero-bg text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
