@@ -10,7 +10,6 @@ import {
   Pause,
   Play,
   Sparkles,
-  UploadCloud,
 } from "lucide-react";
 import type { ContentItem } from "@/lib/contentTypes";
 
@@ -248,13 +247,6 @@ export function UpdatesCarousel({
           </div>
 
           <div className="flex items-center gap-2">
-            <Link
-              href="/admin?section=updates"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E6EAF2] hover:border-[#0B84D8] text-[11px] font-bold text-[#46516B] hover:text-[#0B84D8] transition-colors"
-            >
-              <UploadCloud className="w-3.5 h-3.5" /> Manage Updates
-            </Link>
-
             <div className="flex items-center gap-1.5">
               {maxStart > 0 && (
                 <button

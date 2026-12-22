@@ -41,16 +41,16 @@ export default function TestSeriesPage() {
 
           <div className="flex items-center gap-2.5">
             <Link
-              href="/dashboard"
+              href="/#resources"
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#E6EAF2] text-xs font-bold text-[#0B1530] hover:border-[#0B84D8] transition-colors"
             >
-              Student Dashboard
+              Free Zone
             </Link>
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A1630] text-white text-xs font-bold hover:bg-[#16295A] transition-colors"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> Home
+              <ArrowLeft className="w-3.5 h-3.5" /> Front Page
             </Link>
           </div>
         </header>

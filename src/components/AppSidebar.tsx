@@ -1,19 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Award,
-  BookOpen,
-  ClipboardCheck,
-  FileText,
-  Home,
-  LayoutDashboard,
-  LayoutGrid,
-  Radio,
-  ShieldCheck,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { BookOpen, ClipboardCheck, Home, X } from "lucide-react";
 
 interface AppSidebarProps {
   active:
@@ -31,20 +19,9 @@ interface AppSidebarProps {
 }
 
 const NAV_ITEMS = [
-  { id: "home", label: "Home", href: "/", icon: Home },
-  { id: "dashboard", label: "Student Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { id: "batches", label: "My Batches", href: "/#batches", icon: LayoutGrid },
-  { id: "portal", label: "Live & Lectures", href: "/portal", icon: Radio },
-  {
-    id: "neet-paper",
-    label: "NEET Paper",
-    href: "/neet-paper",
-    icon: FileText,
-    badge: "PDF",
-  },
+  { id: "home", label: "Front Page", href: "/", icon: Home },
   { id: "tests", label: "Test Series", href: "/test-series", icon: ClipboardCheck },
   { id: "free-zone", label: "Free Zone", href: "/#resources", icon: BookOpen },
-  { id: "admin", label: "Admin Upload", href: "/admin", icon: ShieldCheck },
 ] as const;
 
 export function AppSidebar({
@@ -102,31 +79,10 @@ export function AppSidebar({
                 <Icon className={`w-4 h-4 ${isActive ? "text-[#22B8F0]" : "text-[#8A94AB]"}`} />
                 {item.label}
               </span>
-              {"badge" in item && item.badge && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#F7931E] text-white">
-                  {item.badge}
-                </span>
-              )}
             </Link>
           );
         })}
       </nav>
-
-      <div className="mt-6 rounded-2xl rp-grad-bg p-4 text-white space-y-2 shadow-lg">
-        <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider">
-          <Sparkles className="w-3.5 h-3.5" /> RPSAT 2027
-        </div>
-        <p className="text-xs text-white/95 leading-relaxed font-medium">
-          Up to 90% scholarship on NEET &amp; JEE 2027 batches.
-        </p>
-        <Link
-          href="/#scholarship"
-          onClick={onCloseMobile}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-[#0B1530] text-xs font-bold hover:bg-slate-100 transition-colors"
-        >
-          <Award className="w-3.5 h-3.5 text-[#F7931E]" /> Register Free
-        </Link>
-      </div>
     </div>
   );
 
