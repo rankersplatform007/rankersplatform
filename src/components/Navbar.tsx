@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookOpen, ClipboardCheck, Home, Menu, PanelLeft, X } from "lucide-react";
+import { BookOpen, ClipboardCheck, Home, Info, Menu, PanelLeft, X } from "lucide-react";
 import { AppSidebar } from "@/components/AppSidebar";
 
 interface NavbarProps {
@@ -70,6 +70,13 @@ export function Navbar(_props: NavbarProps) {
               <BookOpen className="w-4 h-4" />
               Notes
             </Link>
+            <Link
+              href="/about"
+              className="hover:text-white hover:bg-white/10 px-3.5 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
+            >
+              <Info className="w-4 h-4 text-[#DFD7FE]" />
+              About Us
+            </Link>
           </nav>
 
           <button
@@ -108,6 +115,13 @@ export function Navbar(_props: NavbarProps) {
               className="block py-2 text-sm font-semibold text-[#C4B5FD]"
             >
               Notes
+            </Link>
+            <Link
+              href="/about"
+              onClick={() => setMobileOpen(false)}
+              className="block py-2 text-sm font-semibold text-[#DFD7FE]"
+            >
+              About Us
             </Link>
           </div>
         )}

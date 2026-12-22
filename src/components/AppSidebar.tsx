@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, ClipboardCheck, Home, X } from "lucide-react";
+import { BookOpen, ClipboardCheck, Home, Info, X } from "lucide-react";
 
 interface AppSidebarProps {
   active:
     | "home"
+    | "about"
     | "dashboard"
     | "portal"
     | "neet-paper"
@@ -22,6 +23,7 @@ const NAV_ITEMS = [
   { id: "home", label: "Home", href: "/", icon: Home },
   { id: "tests", label: "Test Series", href: "/test-series", icon: ClipboardCheck },
   { id: "free-zone", label: "Notes", href: "/free-zone", icon: BookOpen },
+  { id: "about", label: "About Us", href: "/about", icon: Info },
 ] as const;
 
 export function AppSidebar({

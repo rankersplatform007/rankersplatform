@@ -41,8 +41,8 @@ export function Footer() {
             <Link href="/free-zone" className="text-[#A87FFB] hover:text-white transition-colors">
               Notes
             </Link>
-            <Link href="/founder" className="text-white/90 hover:text-white transition-colors">
-              Founder
+            <Link href="/about" className="text-white/90 hover:text-white transition-colors">
+              About Us
             </Link>
           </div>
         </div>
@@ -52,7 +52,7 @@ export function Footer() {
             © {new Date().getFullYear()} Ranker&apos;s Platform (rankersplatform.in). All rights
             reserved.
           </p>
-          <span>Test Series • Notes</span>
+          <span>Test Series • Notes • About Us</span>
         </div>
       </div>
     </footer>
