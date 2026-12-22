@@ -17,7 +17,7 @@ export function Navbar(_props: NavbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-[#0A1630]/95 backdrop-blur-md border-b border-white/10 text-white">
+      <header className="sticky top-0 z-40 w-full bg-[#181818]/95 backdrop-blur-md border-b border-[#333333] text-white">
         {/* Main Navigation */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 shrink-0">
@@ -84,7 +84,7 @@ export function Navbar(_props: NavbarProps) {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-white/10 bg-[#0F1F45] px-4 py-4 space-y-2 shadow-lg">
+          <div className="md:hidden border-t border-[#333333] bg-[#202020] px-4 py-4 space-y-2 shadow-lg">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}

@@ -166,9 +166,9 @@ export function NeetPhysicsTestEngine({
   }, [answers, reviewFilter]);
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E6EAF2] shadow-sm overflow-hidden">
+    <div className="bg-[#282828] rounded-2xl border border-[#383838] shadow-sm overflow-hidden">
       {/* Top NTA CBT Test Header */}
-      <div className="bg-[#0A1630] text-white px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#181818] text-white px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#333333]">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full bg-[#1EA7E8]/20 text-[#22B8F0] text-[11px] font-extrabold border border-[#1EA7E8]/35">
@@ -215,7 +215,7 @@ export function NeetPhysicsTestEngine({
       {submitted && (
         <div
           id="test-scorecard"
-          className="bg-gradient-to-br from-[#F0F7FE] via-white to-[#FFF8EC] border-b border-[#E6EAF2] p-5 sm:p-6 space-y-5"
+          className="bg-[#232323] border-b border-[#383838] p-5 sm:p-6 space-y-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -223,12 +223,12 @@ export function NeetPhysicsTestEngine({
                 <Award className="w-6 h-6" />
               </div>
               <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B84D8]">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#22B8F0]">
                   Test Submitted • Official NEET Scorecard
                 </span>
-                <h4 className="text-xl sm:text-2xl font-extrabold text-[#0B1530]">
-                  Score: <span className="text-[#0B84D8]">{evaluation.score}</span>{" "}
-                  <span className="text-sm font-bold text-[#8A94AB]">
+                <h4 className="text-xl sm:text-2xl font-extrabold text-white">
+                  Score: <span className="text-[#22B8F0]">{evaluation.score}</span>{" "}
+                  <span className="text-sm font-bold text-[#8C8C8C]">
                     / {NEET_PHYSICS_TEST_META.maxMarks}
                   </span>
                 </h4>
@@ -239,15 +239,15 @@ export function NeetPhysicsTestEngine({
               <button
                 type="button"
                 onClick={() => setShowAllReview((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A1630] hover:bg-[#16295A] text-white text-xs font-bold cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0B84D8] hover:bg-[#1EA7E8] text-white text-xs font-bold cursor-pointer transition-colors"
               >
-                <ListChecks className="w-4 h-4 text-[#22B8F0]" />
+                <ListChecks className="w-4 h-4 text-white" />
                 {showAllReview ? "Back to Question View" : "View All 60 Answers & Solutions"}
               </button>
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#E6EAF2] bg-white hover:border-[#0B84D8] text-[#0B1530] text-xs font-bold cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#3E3E3E] bg-[#2D2D2D] hover:border-[#22B8F0] text-white text-xs font-bold cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-[#F7931E]" /> Retake Test
               </button>
@@ -256,33 +256,33 @@ export function NeetPhysicsTestEngine({
 
           {/* 4 Main Stats */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl bg-white border border-[#E6EAF2] p-3.5">
-              <p className="text-xs font-bold text-[#8A94AB]">Correct (+4)</p>
-              <p className="text-xl font-extrabold text-[#16A34A] mt-0.5">
+            <div className="rounded-xl bg-[#2D2D2D] border border-[#3E3E3E] p-3.5">
+              <p className="text-xs font-bold text-[#8C8C8C]">Correct (+4)</p>
+              <p className="text-xl font-extrabold text-emerald-400 mt-0.5">
                 {evaluation.correct}{" "}
-                <span className="text-xs font-semibold text-[#8A94AB]">
+                <span className="text-xs font-semibold text-[#8C8C8C]">
                   (+{evaluation.correct * 4})
                 </span>
               </p>
             </div>
-            <div className="rounded-xl bg-white border border-[#E6EAF2] p-3.5">
-              <p className="text-xs font-bold text-[#8A94AB]">Wrong (−1)</p>
-              <p className="text-xl font-extrabold text-[#DC2626] mt-0.5">
+            <div className="rounded-xl bg-[#2D2D2D] border border-[#3E3E3E] p-3.5">
+              <p className="text-xs font-bold text-[#8C8C8C]">Wrong (−1)</p>
+              <p className="text-xl font-extrabold text-rose-400 mt-0.5">
                 {evaluation.wrong}{" "}
-                <span className="text-xs font-semibold text-[#8A94AB]">
+                <span className="text-xs font-semibold text-[#8C8C8C]">
                   (−{evaluation.wrong})
                 </span>
               </p>
             </div>
-            <div className="rounded-xl bg-white border border-[#E6EAF2] p-3.5">
-              <p className="text-xs font-bold text-[#8A94AB]">Unattempted (0)</p>
-              <p className="text-xl font-extrabold text-[#46516B] mt-0.5">
+            <div className="rounded-xl bg-[#2D2D2D] border border-[#3E3E3E] p-3.5">
+              <p className="text-xs font-bold text-[#8C8C8C]">Unattempted (0)</p>
+              <p className="text-xl font-extrabold text-[#D4D4D4] mt-0.5">
                 {evaluation.unattempted}
               </p>
             </div>
-            <div className="rounded-xl bg-white border border-[#E6EAF2] p-3.5">
-              <p className="text-xs font-bold text-[#8A94AB]">Accuracy</p>
-              <p className="text-xl font-extrabold text-[#0B84D8] mt-0.5">
+            <div className="rounded-xl bg-[#2D2D2D] border border-[#3E3E3E] p-3.5">
+              <p className="text-xs font-bold text-[#8C8C8C]">Accuracy</p>
+              <p className="text-xl font-extrabold text-[#22B8F0] mt-0.5">
                 {evaluation.accuracy}%
               </p>
             </div>
@@ -295,15 +295,15 @@ export function NeetPhysicsTestEngine({
               return (
                 <div
                   key={u.number}
-                  className="rounded-xl bg-white border border-[#E6EAF2] px-4 py-3 flex items-center justify-between gap-2"
+                  className="rounded-xl bg-[#2D2D2D] border border-[#3E3E3E] px-4 py-3 flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-extrabold text-[#0B1530] truncate">{u.name}</p>
-                    <p className="text-[11px] text-[#8A94AB]">
+                    <p className="text-xs font-extrabold text-white truncate">{u.name}</p>
+                    <p className="text-[11px] text-[#8C8C8C]">
                       {stat.correct}✓ · {stat.wrong}✗
                     </p>
                   </div>
-                  <span className="text-sm font-extrabold text-[#0B84D8] shrink-0">
+                  <span className="text-sm font-extrabold text-[#22B8F0] shrink-0">
                     {stat.score} / 80
                   </span>
                 </div>
@@ -316,8 +316,8 @@ export function NeetPhysicsTestEngine({
       {/* Optional Full 60-Question Solutions Sheet After Submit */}
       {submitted && showAllReview ? (
         <div className="p-5 sm:p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E6EAF2]">
-            <h4 className="text-base font-extrabold text-[#0B1530]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#383838]">
+            <h4 className="text-base font-extrabold text-white">
               Answer Key &amp; Detailed Solutions ({reviewQuestions.length} shown)
             </h4>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -336,7 +336,7 @@ export function NeetPhysicsTestEngine({
                   className={`px-3 py-1 rounded-full text-xs font-bold border cursor-pointer transition-colors ${
                     reviewFilter === f.id
                       ? "bg-[#0B84D8] text-white border-[#0B84D8]"
-                      : "bg-[#F6F8FC] text-[#46516B] border-[#E6EAF2]"
+                      : "bg-[#202020] text-[#B8B8B8] border-[#383838] hover:border-[#22B8F0]"
                   }`}
                 >
                   {f.label}
@@ -354,25 +354,25 @@ export function NeetPhysicsTestEngine({
               return (
                 <div
                   key={q.id}
-                  className="rounded-2xl border border-[#E6EAF2] p-4 sm:p-5 space-y-3 bg-[#F6F8FC]/60"
+                  className="rounded-2xl border border-[#383838] p-4 sm:p-5 space-y-3 bg-[#202020]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[11px] font-extrabold text-[#0B84D8]">
+                    <span className="text-[11px] font-extrabold text-[#22B8F0]">
                       Q{q.id} · {q.unitName} (Unit Q{q.unitQuestionNumber})
                     </span>
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
                         isSkipped
-                          ? "bg-slate-200 text-slate-700"
+                          ? "bg-[#333333] text-[#D4D4D4]"
                           : isCorrect
-                          ? "bg-[#E8F8EF] text-[#16A34A]"
-                          : "bg-[#FDECEC] text-[#DC2626]"
+                          ? "bg-emerald-950/70 border border-emerald-700/60 text-emerald-400"
+                          : "bg-rose-950/70 border border-rose-700/60 text-rose-400"
                       }`}
                     >
                       {isSkipped ? "Unattempted (0)" : isCorrect ? "Correct (+4)" : "Incorrect (−1)"}
                     </span>
                   </div>
-                  <p className="text-sm font-bold text-[#0B1530]">{q.question}</p>
+                  <p className="text-sm font-bold text-white">{q.question}</p>
                   <div className="grid sm:grid-cols-2 gap-2 text-xs">
                     {q.options.map((opt, idx) => {
                       const optIsAnswer = idx === q.correctIndex;
@@ -382,10 +382,10 @@ export function NeetPhysicsTestEngine({
                           key={opt}
                           className={`px-3 py-2 rounded-xl border ${
                             optIsAnswer
-                              ? "border-[#16A34A] bg-[#E8F8EF] text-emerald-950 font-bold"
+                              ? "border-emerald-600 bg-emerald-950/60 text-emerald-200 font-bold"
                               : optIsChosen
-                              ? "border-[#DC2626] bg-[#FDECEC] text-rose-950 font-semibold"
-                              : "border-[#E6EAF2] bg-white text-[#46516B]"
+                              ? "border-rose-600 bg-rose-950/60 text-rose-200 font-semibold"
+                              : "border-[#383838] bg-[#282828] text-[#B8B8B8]"
                           }`}
                         >
                           ({String.fromCharCode(97 + idx)}) {opt}
@@ -394,8 +394,8 @@ export function NeetPhysicsTestEngine({
                       );
                     })}
                   </div>
-                  <div className="rounded-xl bg-white border border-emerald-200 px-3.5 py-2.5 text-xs text-[#0B1530]">
-                    <strong className="text-[#16A34A]">Solution: </strong>
+                  <div className="rounded-xl bg-emerald-950/40 border border-emerald-800/60 px-3.5 py-2.5 text-xs text-emerald-100">
+                    <strong className="text-emerald-400">Solution: </strong>
                     {q.explanation}
                   </div>
                 </div>
@@ -407,24 +407,24 @@ export function NeetPhysicsTestEngine({
         /* Interactive Question-by-Question CBT Workspace */
         <div className="grid lg:grid-cols-12">
           {/* Left: Question Stage */}
-          <div className="lg:col-span-8 p-5 sm:p-6 space-y-5 border-b lg:border-b-0 lg:border-r border-[#E6EAF2]">
+          <div className="lg:col-span-8 p-5 sm:p-6 space-y-5 border-b lg:border-b-0 lg:border-r border-[#383838]">
             {/* Unit & Progress Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E6EAF2]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#383838]">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-lg bg-[#EEF4FF] text-[#0B84D8] text-xs font-extrabold">
+                <span className="px-2.5 py-1 rounded-lg bg-[#202020] border border-[#383838] text-[#22B8F0] text-xs font-extrabold">
                   Question {activeQuestion.id} of 60
                 </span>
-                <span className="text-xs font-bold text-[#46516B]">
+                <span className="text-xs font-bold text-[#B8B8B8]">
                   {activeQuestion.unitName} (Q{activeQuestion.unitQuestionNumber})
                 </span>
               </div>
-              <span className="text-xs font-bold text-[#8A94AB]">
+              <span className="text-xs font-bold text-[#8C8C8C]">
                 Attempted: {evaluation.attempted} / 60
               </span>
             </div>
 
             {/* Question Stem */}
-            <p className="text-base sm:text-lg font-bold text-[#0B1530] leading-relaxed">
+            <p className="text-base sm:text-lg font-bold text-white leading-relaxed">
               {activeQuestion.id}. {activeQuestion.question}
             </p>
 
@@ -435,16 +435,16 @@ export function NeetPhysicsTestEngine({
                 const isCorrectOption = idx === activeQuestion.correctIndex;
 
                 let cardStyle =
-                  "border-[#E6EAF2] bg-white hover:border-[#0B84D8] hover:bg-[#F0F7FE] text-[#0B1530]";
+                  "border-[#383838] bg-[#202020] hover:border-[#22B8F0] hover:bg-[#2F2F2F] text-[#F5F5F5]";
                 if (submitted) {
                   if (isCorrectOption) {
-                    cardStyle = "border-[#16A34A] bg-[#E8F8EF] text-emerald-950 font-bold";
+                    cardStyle = "border-emerald-600 bg-emerald-950/60 text-emerald-100 font-bold";
                   } else if (isSelected) {
-                    cardStyle = "border-[#DC2626] bg-[#FDECEC] text-rose-950 font-semibold";
+                    cardStyle = "border-rose-600 bg-rose-950/60 text-rose-100 font-semibold";
                   }
                 } else if (isSelected) {
                   cardStyle =
-                    "border-[#0B84D8] bg-[#F0F7FE] text-[#0B1530] font-bold shadow-xs ring-2 ring-[#0B84D8]/15";
+                    "border-[#22B8F0] bg-[#0B84D8]/20 text-white font-bold shadow-xs ring-2 ring-[#22B8F0]/25";
                 }
 
                 return (
@@ -455,16 +455,16 @@ export function NeetPhysicsTestEngine({
                     className={`text-left px-4 py-3.5 rounded-xl border text-sm transition-all flex items-center justify-between gap-2 cursor-pointer ${cardStyle}`}
                   >
                     <span>
-                      <strong className="mr-2 text-xs text-[#8A94AB]">
+                      <strong className="mr-2 text-xs text-[#8C8C8C]">
                         ({String.fromCharCode(97 + idx)})
                       </strong>
                       {opt}
                     </span>
                     {submitted && isCorrectOption && (
-                      <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     )}
                     {submitted && isSelected && !isCorrectOption && (
-                      <XCircle className="w-4 h-4 text-[#DC2626] shrink-0" />
+                      <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
                     )}
                   </button>
                 );
@@ -473,8 +473,8 @@ export function NeetPhysicsTestEngine({
 
             {/* Answer & Solution — Revealed ONLY AFTER Submit */}
             {submitted && (
-              <div className="rounded-xl bg-[#E8F8EF] border border-emerald-200 p-4 text-sm text-emerald-950 space-y-1">
-                <p className="font-extrabold">
+              <div className="rounded-xl bg-emerald-950/40 border border-emerald-700/60 p-4 text-sm text-emerald-100 space-y-1">
+                <p className="font-extrabold text-emerald-300">
                   Correct Answer: ({String.fromCharCode(97 + activeQuestion.correctIndex)}){" "}
                   {activeQuestion.options[activeQuestion.correctIndex]}
                 </p>
@@ -485,13 +485,13 @@ export function NeetPhysicsTestEngine({
             )}
 
             {/* Bottom Controls */}
-            <div className="pt-3 border-t border-[#E6EAF2] flex flex-wrap items-center justify-between gap-2.5">
+            <div className="pt-3 border-t border-[#383838] flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   disabled={currentIndex === 0}
                   onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full border border-[#E6EAF2] text-xs font-bold text-[#46516B] hover:border-[#0B84D8] disabled:opacity-40 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full border border-[#3E3E3E] bg-[#202020] text-xs font-bold text-[#D4D4D4] hover:border-[#22B8F0] disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" /> Previous
                 </button>
@@ -502,7 +502,7 @@ export function NeetPhysicsTestEngine({
                       type="button"
                       onClick={handleClearResponse}
                       disabled={selectedOption === undefined}
-                      className="inline-flex items-center gap-1 px-3 py-2 rounded-full border border-[#E6EAF2] text-xs font-bold text-[#46516B] hover:border-rose-300 hover:text-rose-600 disabled:opacity-40 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-full border border-[#3E3E3E] bg-[#202020] text-xs font-bold text-[#D4D4D4] hover:border-rose-400 hover:text-rose-400 disabled:opacity-40 cursor-pointer"
                     >
                       <Eraser className="w-3.5 h-3.5" /> Clear
                     </button>
@@ -511,8 +511,8 @@ export function NeetPhysicsTestEngine({
                       onClick={handleToggleMark}
                       className={`inline-flex items-center gap-1 px-3 py-2 rounded-full border text-xs font-bold cursor-pointer ${
                         markedReview[activeQuestion.id]
-                          ? "bg-amber-50 border-amber-300 text-amber-800"
-                          : "border-[#E6EAF2] text-[#46516B] hover:border-amber-300"
+                          ? "bg-amber-950/60 border-amber-500/60 text-amber-300"
+                          : "border-[#3E3E3E] bg-[#202020] text-[#D4D4D4] hover:border-amber-400"
                       }`}
                     >
                       <Bookmark className="w-3.5 h-3.5" />
@@ -527,7 +527,7 @@ export function NeetPhysicsTestEngine({
                   onClick={() =>
                     setCurrentIndex((i) => Math.min(NEET_PHYSICS_QUESTIONS.length - 1, i + 1))
                   }
-                  className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#0A1630] hover:bg-[#0B84D8] text-white text-xs font-bold disabled:opacity-40 cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#333333] border border-[#444444] hover:bg-[#0B84D8] hover:border-[#0B84D8] text-white text-xs font-bold disabled:opacity-40 cursor-pointer transition-colors"
                 >
                   {submitted ? "Next" : "Save & Next"} <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -545,7 +545,7 @@ export function NeetPhysicsTestEngine({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#EEF4FF] text-[#0B84D8] text-xs font-bold hover:bg-sky-100 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#202020] border border-[#22B8F0]/50 text-[#22B8F0] text-xs font-bold hover:bg-[#2E2E2E] cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" /> Retake Test
                 </button>
@@ -554,13 +554,13 @@ export function NeetPhysicsTestEngine({
           </div>
 
           {/* Right: Unit Filter & Question Palette (1–60) */}
-          <div className="lg:col-span-4 bg-[#F6F8FC] p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div className="lg:col-span-4 bg-[#222222] p-4 sm:p-5 flex flex-col justify-between gap-4">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B1530]">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-white">
                   Question Palette
                 </p>
-                <span className="text-[11px] font-bold text-[#8A94AB]">
+                <span className="text-[11px] font-bold text-[#8C8C8C]">
                   {evaluation.attempted}/60 Done
                 </span>
               </div>
@@ -581,8 +581,8 @@ export function NeetPhysicsTestEngine({
                     onClick={() => handleSwitchUnit(u.id)}
                     className={`py-1.5 rounded-lg text-[11px] font-extrabold border cursor-pointer transition-colors ${
                       unitFilter === u.id
-                        ? "bg-[#0A1630] text-white border-[#0A1630]"
-                        : "bg-white text-[#46516B] border-[#E6EAF2] hover:border-[#0B84D8]"
+                        ? "bg-[#0B84D8] text-white border-[#0B84D8]"
+                        : "bg-[#2C2C2C] text-[#B8B8B8] border-[#3E3E3E] hover:border-[#22B8F0]"
                     }`}
                   >
                     {u.label}
@@ -600,7 +600,8 @@ export function NeetPhysicsTestEngine({
                   const isCorrect = submitted && answers[q.id] === q.correctIndex;
                   const isWrong = submitted && isAnswered && answers[q.id] !== q.correctIndex;
 
-                  let tileClass = "bg-white text-[#46516B] border-[#E6EAF2] hover:border-[#0B84D8]";
+                  let tileClass =
+                    "bg-[#2C2C2C] text-[#D4D4D4] border-[#3E3E3E] hover:border-[#22B8F0]";
                   if (isCorrect) tileClass = "bg-[#16A34A] text-white border-[#16A34A]";
                   else if (isWrong) tileClass = "bg-[#DC2626] text-white border-[#DC2626]";
                   else if (isMarked && isAnswered)
@@ -614,7 +615,7 @@ export function NeetPhysicsTestEngine({
                       type="button"
                       onClick={() => setCurrentIndex(globalIdx)}
                       className={`h-8 rounded-lg text-xs font-bold border transition-all cursor-pointer ${tileClass} ${
-                        isActive ? "ring-2 ring-offset-1 ring-[#0A1630]" : ""
+                        isActive ? "ring-2 ring-offset-1 ring-offset-[#222222] ring-white" : ""
                       }`}
                     >
                       {q.id}
@@ -625,12 +626,12 @@ export function NeetPhysicsTestEngine({
             </div>
 
             {/* Legend */}
-            <div className="pt-3 border-t border-[#E6EAF2] grid grid-cols-2 gap-2 text-[11px] font-semibold text-[#46516B]">
+            <div className="pt-3 border-t border-[#383838] grid grid-cols-2 gap-2 text-[11px] font-semibold text-[#B8B8B8]">
               <span className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded bg-[#0B84D8]" /> Answered
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded bg-white border border-[#E6EAF2]" /> Not Answered
+                <span className="w-3 h-3 rounded bg-[#2C2C2C] border border-[#3E3E3E]" /> Not Answered
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded bg-[#F7931E]" /> Marked

@@ -3,7 +3,7 @@ import { Mail, MapPin } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-[#070F22] text-[#AEB9D4] border-t border-white/10">
+    <footer className="bg-[#161616] text-[#B8B8B8] border-t border-[#333333]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div className="space-y-3 max-w-md">

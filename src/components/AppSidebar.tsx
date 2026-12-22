@@ -31,7 +31,7 @@ export function AppSidebar({
   onCloseMobile,
 }: AppSidebarProps) {
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#0A1630] text-[#AEB9D4] px-3.5 py-5 border-r border-white/10">
+    <div className="flex flex-col h-full bg-[#181818] text-[#B8B8B8] px-3.5 py-5 border-r border-[#333333]">
       <div className="flex items-center justify-between px-2 pb-6">
         <Link href="/" onClick={onCloseMobile} className="flex items-center gap-2.5 group">
           <img

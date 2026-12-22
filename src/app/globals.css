@@ -2,27 +2,28 @@
 
 @layer base {
   :root {
-    --rp-navy: #0a1630;
-    --rp-navy-2: #0f1f45;
-    --rp-navy-3: #16295a;
-    --rp-blue: #0b84d8;
+    --rp-navy: #202020;
+    --rp-navy-2: #282828;
+    --rp-navy-3: #303030;
+    --rp-blue: #22b8f0;
     --rp-cyan: #1ea7e8;
     --rp-orange: #f7931e;
     --rp-orange-2: #f15a29;
     --rp-yellow: #fdc010;
-    --rp-bg: #f6f8fc;
-    --rp-ink: #0b1530;
-    --rp-ink-2: #46516b;
-    --rp-muted: #8a94ab;
-    --rp-line: #e6eaf2;
+    --rp-bg: #202020;
+    --rp-ink: #f5f5f5;
+    --rp-ink-2: #b8b8b8;
+    --rp-muted: #8c8c8c;
+    --rp-line: #383838;
   }
 
   html {
     scroll-behavior: smooth;
+    background-color: #202020;
   }
 
   body {
-    background-color: var(--rp-bg);
+    background-color: #202020;
     color: var(--rp-ink);
     font-family: var(--font-plus-jakarta), "Inter", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -41,7 +42,7 @@
 }
 
 .rp-hero-bg {
-  background: radial-gradient(1200px 600px at 85% 20%, #13306b 0%, transparent 60%), #0a1630;
+  background: radial-gradient(1200px 600px at 85% 20%, rgba(30, 167, 232, 0.14) 0%, transparent 60%), #202020;
 }
 
 .rp-no-scrollbar {

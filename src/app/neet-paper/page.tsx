@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Menu, UploadCloud } from "lucide-react";
+import { ArrowLeft, Menu } from "lucide-react";
 import { AppSidebar } from "@/components/AppSidebar";
 import {
   DEFAULT_PDF_OPTION,
@@ -54,7 +54,7 @@ export default function NeetPaperPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex bg-[#F6F8FC] text-[#0B1530]">
+    <div className="min-h-screen flex bg-[#202020] text-[#F5F5F5]">
       <AppSidebar
         active="neet-paper"
         mobileOpen={sidebarOpen}
@@ -63,21 +63,21 @@ export default function NeetPaperPage() {
 
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Clean Top App Bar */}
-        <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-[#E6EAF2] px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-16 bg-[#181818]/95 backdrop-blur-md border-b border-[#333333] px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open study sidebar"
-              className="lg:hidden p-2 rounded-xl border border-[#E6EAF2] text-[#0B1530] hover:bg-[#F6F8FC] cursor-pointer"
+              className="lg:hidden p-2 rounded-xl border border-[#383838] text-white hover:bg-[#282828] cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div>
-              <p className="text-sm sm:text-base font-extrabold text-[#0B1530]">
+              <p className="text-sm sm:text-base font-extrabold text-white">
                 NEET Paper &amp; NCERT Revision Vault
               </p>
-              <p className="text-[11px] text-[#8A94AB] hidden sm:block">
+              <p className="text-[11px] text-[#8C8C8C] hidden sm:block">
                 Interactive In-Browser Study Reader • Class 11 &amp; 12 Chemistry
               </p>
             </div>
@@ -85,22 +85,16 @@ export default function NeetPaperPage() {
 
           <div className="flex items-center gap-2.5">
             <Link
-              href="/admin?section=neet-paper"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#E6EAF2] text-xs font-bold text-[#0B1530] hover:border-[#0B84D8] transition-colors"
+              href="/test-series"
+              className="px-4 py-2 rounded-full border border-[#383838] bg-[#282828] text-xs font-bold text-white hover:border-[#22B8F0] transition-colors"
             >
-              <UploadCloud className="w-3.5 h-3.5 text-[#0B84D8]" /> Upload Paper
-            </Link>
-            <Link
-              href="/portal"
-              className="px-4 py-2 rounded-full border border-[#E6EAF2] text-xs font-bold text-[#0B1530] hover:border-[#0B84D8] transition-colors"
-            >
-              Student Portal
+              Test Series
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A1630] text-white text-xs font-bold hover:bg-[#16295A] transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2C2C2C] border border-[#3E3E3E] text-white text-xs font-bold hover:bg-[#0B84D8] hover:border-[#0B84D8] transition-colors"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> Home
+              <ArrowLeft className="w-3.5 h-3.5" /> Front Page
             </Link>
           </div>
         </header>

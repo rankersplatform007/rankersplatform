@@ -35,7 +35,7 @@ export function HomeClient({
   const updates = initialUpdates && initialUpdates.length > 0 ? initialUpdates : DEFAULT_UPDATES;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F8FC] text-[#0B1530]">
+    <div className="min-h-screen flex flex-col bg-[#202020] text-[#F5F5F5]">
       <Navbar />
 
       {/* FRONT PAGE — Latest Updates Carousel */}
@@ -45,10 +45,10 @@ export function HomeClient({
       />
 
       {/* FRONT PAGE — Main Hero Section */}
-      <section className="rp-hero-bg text-white relative overflow-hidden">
+      <section className="rp-hero-bg text-white relative overflow-hidden border-b border-[#333333]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/20 text-xs font-semibold text-[#DCE4F5]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#282828] border border-[#383838] text-xs font-semibold text-[#E5E5E5]">
               <span className="w-2 h-2 rounded-full bg-[#F7931E] animate-pulse" />
               Ranker&apos;s Platform • NEET &amp; JEE Practice Hub
             </div>
@@ -58,7 +58,7 @@ export function HomeClient({
               <span className="rp-grad-text">Rank Higher.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#B9C4DD] max-w-2xl leading-relaxed">
+            <p className="text-base sm:text-lg text-[#B8B8B8] max-w-2xl leading-relaxed">
               Practise <strong className="text-white">NTA-pattern CBT Test Series</strong> with
               instant evaluation and solutions, and access curated{" "}
               <strong className="text-white">Free Zone NCERT PDFs &amp; PYQs</strong> right inside
@@ -75,7 +75,7 @@ export function HomeClient({
               </Link>
               <a
                 href="#resources"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/5 text-white font-bold text-sm sm:text-base border border-white/30 hover:bg-white/10 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#282828] text-white font-bold text-sm sm:text-base border border-[#3E3E3E] hover:border-[#22B8F0] hover:bg-[#303030] transition-all"
               >
                 <BookOpen className="w-5 h-5 text-[#22B8F0]" />
                 Explore Free Zone
@@ -86,24 +86,27 @@ export function HomeClient({
       </section>
 
       {/* TEST SERIES SECTION (NTA CBT Engine) */}
-      <section id="ecosystem" className="scroll-mt-20 py-14 sm:py-16 bg-white border-b border-[#E6EAF2]">
+      <section
+        id="ecosystem"
+        className="scroll-mt-20 py-14 sm:py-16 bg-[#1C1C1C] border-b border-[#333333]"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <span className="text-xs font-extrabold uppercase tracking-wider text-[#F7931E]">
                 Test Series • NTA CBT Exam
               </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0B1530] mt-1">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-white mt-1">
                 NEET Physics Mock Test Series
               </h2>
-              <p className="text-sm sm:text-base text-[#46516B] mt-1.5">
+              <p className="text-sm sm:text-base text-[#B8B8B8] mt-1.5">
                 Attempt all 60 PYQ-pattern questions under exam timing, submit, and view your score
                 plus step-by-step solutions.
               </p>
             </div>
             <Link
               href="/test-series"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B84D8] hover:underline shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#22B8F0] hover:underline shrink-0"
             >
               Open Fullscreen Test Series <ArrowRight className="w-4 h-4" />
             </Link>
@@ -120,13 +123,13 @@ export function HomeClient({
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#16A34A]">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
               Free Zone • No Login Required
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0B1530] mt-1">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white mt-1">
               Free Study Material &amp; PYQ Vault
             </h2>
-            <p className="text-sm sm:text-base text-[#46516B] mt-1.5">
+            <p className="text-sm sm:text-base text-[#B8B8B8] mt-1.5">
               Start learning today with curated formula sheets, solved previous year papers, and
               NCERT highlights.
             </p>
@@ -139,20 +142,20 @@ export function HomeClient({
             return (
               <div
                 key={res.id}
-                className="rounded-2xl bg-white border border-[#E6EAF2] hover:border-[#0B84D8] p-5 flex flex-col justify-between space-y-4 shadow-xs transition-all"
+                className="rounded-2xl bg-[#282828] border border-[#383838] hover:border-[#22B8F0] p-5 flex flex-col justify-between space-y-4 shadow-xs transition-all"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#E8F8EF] text-[#16A34A] text-[11px] font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-700/50 text-emerald-400 text-[11px] font-bold">
                       {res.tag}
                     </span>
-                    <span className="text-xs font-bold text-[#8A94AB]">{res.itemsCount}</span>
+                    <span className="text-xs font-bold text-[#8C8C8C]">{res.itemsCount}</span>
                   </div>
-                  <div className="w-10 h-10 rounded-xl bg-[#EEF4FF] text-[#0B84D8] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[#202020] border border-[#383838] text-[#22B8F0] flex items-center justify-center">
                     <BookMarked className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base font-extrabold text-[#0B1530]">{res.title}</h3>
-                  <p className="text-xs text-[#46516B] leading-relaxed">{res.description}</p>
+                  <h3 className="text-base font-extrabold text-white">{res.title}</h3>
+                  <p className="text-xs text-[#B8B8B8] leading-relaxed">{res.description}</p>
                 </div>
 
                 <button
@@ -160,8 +163,8 @@ export function HomeClient({
                   onClick={() => setDownloadedId(res.id)}
                   className={`w-full py-2.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     isAccessed
-                      ? "bg-[#E8F8EF] text-[#16A34A]"
-                      : "bg-[#F6F8FC] hover:bg-[#0B84D8] hover:text-white text-[#0B1530]"
+                      ? "bg-emerald-950/70 border border-emerald-700/60 text-emerald-400"
+                      : "bg-[#202020] border border-[#383838] hover:bg-[#0B84D8] hover:border-[#0B84D8] text-white"
                   }`}
                 >
                   {isAccessed ? (
@@ -183,10 +186,10 @@ export function HomeClient({
         {initialFreeZone.length > 0 && (
           <div className="mt-6 space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B84D8]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#22B8F0]">
                 Recently Added Study PDFs
               </p>
-              <span className="text-xs font-semibold text-[#8A94AB]">
+              <span className="text-xs font-semibold text-[#8C8C8C]">
                 {initialFreeZone.length} new upload{initialFreeZone.length > 1 ? "s" : ""}
               </span>
             </div>
@@ -194,16 +197,16 @@ export function HomeClient({
               {initialFreeZone.map((doc) => (
                 <div
                   key={doc.id}
-                  className="rounded-2xl bg-white border border-[#0B84D8]/30 p-4 flex items-center justify-between gap-3 shadow-xs"
+                  className="rounded-2xl bg-[#282828] border border-[#383838] p-4 flex items-center justify-between gap-3 shadow-xs"
                 >
                   <div className="min-w-0">
-                    <span className="inline-block px-2 py-0.5 rounded-full bg-[#EEF4FF] text-[#0B84D8] text-[10px] font-extrabold uppercase">
+                    <span className="inline-block px-2 py-0.5 rounded-full bg-[#202020] border border-[#383838] text-[#22B8F0] text-[10px] font-extrabold uppercase">
                       {doc.tag}
                     </span>
-                    <h4 className="text-sm font-extrabold text-[#0B1530] mt-1 truncate">
+                    <h4 className="text-sm font-extrabold text-white mt-1 truncate">
                       {doc.title}
                     </h4>
-                    <p className="text-[11px] text-[#8A94AB] truncate">
+                    <p className="text-[11px] text-[#8C8C8C] truncate">
                       {doc.subtitle || doc.fileName || "PDF Study Sheet"}{" "}
                       {doc.fileSizeBytes ? `• ${formatBytes(doc.fileSizeBytes)}` : ""}
                     </p>
@@ -223,7 +226,7 @@ export function HomeClient({
           </div>
         )}
 
-        <div className="mt-8 rounded-2xl bg-[#0A1630] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-white/10">
+        <div className="mt-8 rounded-2xl bg-[#282828] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#383838]">
           <div className="flex items-start gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-[#F7931E]/20 text-[#FDC010] flex items-center justify-center shrink-0">
               <FileText className="w-5 h-5" />
@@ -232,10 +235,10 @@ export function HomeClient({
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#22B8F0]">
                 Featured Study PDF • 21 Chapters
               </span>
-              <h3 className="text-base sm:text-lg font-extrabold">
+              <h3 className="text-base sm:text-lg font-extrabold text-white">
                 NEET Chemistry NCERT One-Page Revision Sheets
               </h3>
-              <p className="text-xs text-[#B9C4DD]">
+              <p className="text-xs text-[#B8B8B8]">
                 Open inside our modern built-in website reader with instant Class 11 &amp; 12
                 chapter jump.
               </p>
@@ -255,17 +258,17 @@ export function HomeClient({
       {/* In-Website Modern PDF Reader Modal for Updates & Free Zone PDFs */}
       {activePdfItem && activePdfItem.fileUrl && (
         <div
-          className="fixed inset-0 z-50 bg-[#0A1630]/80 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto flex items-start justify-center"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto flex items-start justify-center"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-6xl bg-[#F6F8FC] rounded-3xl border border-[#E6EAF2] p-4 sm:p-6 shadow-2xl space-y-4 my-auto">
+          <div className="w-full max-w-6xl bg-[#202020] rounded-3xl border border-[#383838] p-4 sm:p-6 shadow-2xl space-y-4 my-auto">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#EEF4FF] text-[#0B84D8] text-[11px] font-extrabold uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#282828] border border-[#383838] text-[#22B8F0] text-[11px] font-extrabold uppercase">
                   {activePdfItem.tag}
                 </span>
-                <h3 className="text-base sm:text-lg font-extrabold text-[#0B1530] mt-1">
+                <h3 className="text-base sm:text-lg font-extrabold text-white mt-1">
                   {activePdfItem.title}
                 </h3>
               </div>
@@ -273,7 +276,7 @@ export function HomeClient({
                 type="button"
                 onClick={() => setActivePdfItem(null)}
                 aria-label="Close PDF Reader"
-                className="w-10 h-10 rounded-full bg-white border border-[#E6EAF2] hover:border-[#0B84D8] flex items-center justify-center text-[#0B1530] cursor-pointer"
+                className="w-10 h-10 rounded-full bg-[#282828] border border-[#383838] hover:border-[#22B8F0] flex items-center justify-center text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
