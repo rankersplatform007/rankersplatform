@@ -17,7 +17,7 @@ export function Navbar(_props: NavbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-[#181818]/95 backdrop-blur-md border-b border-[#333333] text-white">
+      <header className="sticky top-0 z-40 w-full rp-canva-bar text-white shadow-sm border-b border-white/15">
         {/* Main Navigation */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 shrink-0">
@@ -26,7 +26,7 @@ export function Navbar(_props: NavbarProps) {
               onClick={() => setSidebarDrawerOpen(true)}
               aria-label="Open study sidebar"
               title="Open Study Sidebar"
-              className="p-2 rounded-xl border border-white/15 text-[#C9D3EA] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-white/15 border border-white/25 text-white hover:bg-white/25 transition-colors cursor-pointer"
             >
               <PanelLeft className="w-4 h-4" />
             </button>
@@ -35,39 +35,39 @@ export function Navbar(_props: NavbarProps) {
               <img
                 src="/rp-logo.png"
                 alt="Ranker's Platform Logo"
-                className="w-10 h-10 rounded-full object-contain shrink-0 ring-1 ring-white/15 group-hover:scale-105 transition-transform"
+                className="w-10 h-10 rounded-full object-contain shrink-0 ring-2 ring-white/40 bg-[#18191B] group-hover:scale-105 transition-transform"
               />
               <div>
                 <span className="text-lg font-extrabold tracking-tight text-white">
-                  Ranker&apos;s <span className="rp-grad-text">Platform</span>
+                  Ranker&apos;s Platform
                 </span>
-                <p className="text-[11px] text-[#9FAACB] font-medium -mt-0.5">
+                <p className="text-[11px] text-white/85 font-medium -mt-0.5">
                   NEET • JEE • Foundation
                 </p>
               </div>
             </Link>
           </div>
 
-          <nav className="hidden md:flex items-center gap-4 text-sm font-medium text-[#C9D3EA]">
+          <nav className="hidden md:flex items-center gap-2 text-sm font-semibold text-white">
             <Link
               href="/"
-              className="hover:text-white hover:bg-white/5 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
+              className="hover:bg-white/15 px-3.5 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
             >
-              <Home className="w-4 h-4 text-[#22B8F0]" />
+              <Home className="w-4 h-4" />
               Front Page
             </Link>
             <Link
               href="/test-series"
-              className="hover:text-white hover:bg-white/5 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
+              className="bg-white/15 hover:bg-white/25 border border-white/25 px-3.5 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
             >
-              <ClipboardCheck className="w-4 h-4 text-[#F7931E]" />
+              <ClipboardCheck className="w-4 h-4" />
               Test Series
             </Link>
             <Link
               href="/#resources"
-              className="hover:text-white hover:bg-white/5 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
+              className="bg-white text-[#18191B] hover:bg-slate-100 px-4 py-1.5 rounded-xl transition-colors flex items-center gap-1.5 font-bold shadow-xs"
             >
-              <BookOpen className="w-4 h-4 text-[#16A34A]" />
+              <BookOpen className="w-4 h-4 text-[#7D2AE8]" />
               Free Zone
             </Link>
           </nav>
@@ -76,7 +76,7 @@ export function Navbar(_props: NavbarProps) {
             type="button"
             aria-label="Toggle Menu"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 rounded-lg text-white hover:bg-white/10 cursor-pointer"
+            className="md:hidden p-2 rounded-lg text-white hover:bg-white/15 cursor-pointer"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -84,7 +84,7 @@ export function Navbar(_props: NavbarProps) {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-[#333333] bg-[#202020] px-4 py-4 space-y-2 shadow-lg">
+          <div className="md:hidden border-t border-white/20 bg-[#1D1B38]/95 backdrop-blur-md px-4 py-4 space-y-2 shadow-lg">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
@@ -95,7 +95,7 @@ export function Navbar(_props: NavbarProps) {
             <Link
               href="/test-series"
               onClick={() => setMobileOpen(false)}
-              className="block py-2 text-sm font-semibold text-white"
+              className="block py-2 text-sm font-semibold text-[#5CE1E6]"
             >
               Test Series (NEET Physics)
             </Link>

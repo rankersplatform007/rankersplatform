@@ -54,7 +54,7 @@ export default function NeetPaperPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex bg-[#202020] text-[#F5F5F5]">
+    <div className="min-h-screen flex bg-[#F6F7FB] text-[#18191B]">
       <AppSidebar
         active="neet-paper"
         mobileOpen={sidebarOpen}
@@ -63,13 +63,13 @@ export default function NeetPaperPage() {
 
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Clean Top App Bar */}
-        <header className="sticky top-0 z-30 h-16 bg-[#181818]/95 backdrop-blur-md border-b border-[#333333] px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-16 rp-canva-bar text-white px-4 sm:px-6 flex items-center justify-between gap-4 shadow-sm border-b border-white/15">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open study sidebar"
-              className="lg:hidden p-2 rounded-xl border border-[#383838] text-white hover:bg-[#282828] cursor-pointer"
+              className="lg:hidden p-2 rounded-xl bg-white/15 border border-white/25 text-white hover:bg-white/25 cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -77,7 +77,7 @@ export default function NeetPaperPage() {
               <p className="text-sm sm:text-base font-extrabold text-white">
                 NEET Paper &amp; NCERT Revision Vault
               </p>
-              <p className="text-[11px] text-[#8C8C8C] hidden sm:block">
+              <p className="text-[11px] text-white/80 hidden sm:block">
                 Interactive In-Browser Study Reader • Class 11 &amp; 12 Chemistry
               </p>
             </div>
@@ -86,15 +86,15 @@ export default function NeetPaperPage() {
           <div className="flex items-center gap-2.5">
             <Link
               href="/test-series"
-              className="px-4 py-2 rounded-full border border-[#383838] bg-[#282828] text-xs font-bold text-white hover:border-[#22B8F0] transition-colors"
+              className="px-4 py-2 rounded-full bg-white/15 border border-white/25 text-xs font-bold text-white hover:bg-white/25 transition-colors"
             >
               Test Series
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2C2C2C] border border-[#3E3E3E] text-white text-xs font-bold hover:bg-[#0B84D8] hover:border-[#0B84D8] transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#18191B] text-xs font-extrabold hover:bg-slate-100 transition-colors"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> Front Page
+              <ArrowLeft className="w-3.5 h-3.5 text-[#7D2AE8]" /> Front Page
             </Link>
           </div>
         </header>

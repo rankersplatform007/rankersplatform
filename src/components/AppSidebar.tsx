@@ -31,19 +31,24 @@ export function AppSidebar({
   onCloseMobile,
 }: AppSidebarProps) {
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#181818] text-[#B8B8B8] px-3.5 py-5 border-r border-[#333333]">
+    <div
+      className="flex flex-col h-full text-white/80 px-3.5 py-5 border-r border-white/10"
+      style={{
+        background: "linear-gradient(180deg, #163042 0%, #1D2554 48%, #2E1A5E 100%)",
+      }}
+    >
       <div className="flex items-center justify-between px-2 pb-6">
         <Link href="/" onClick={onCloseMobile} className="flex items-center gap-2.5 group">
           <img
             src="/rp-logo.png"
             alt="Ranker's Platform Logo"
-            className="w-9 h-9 rounded-full object-contain ring-1 ring-white/15 shrink-0"
+            className="w-9 h-9 rounded-full object-contain ring-2 ring-white/25 bg-[#18191B] shrink-0"
           />
           <div>
             <span className="text-base font-extrabold tracking-tight text-white">
-              Ranker&apos;s <span className="rp-grad-text">Platform</span>
+              Ranker&apos;s <span className="text-[#5CE1E6]">Platform</span>
             </span>
-            <p className="text-[10px] text-[#8A94AB] -mt-0.5">NEET • JEE • Foundation</p>
+            <p className="text-[10px] text-white/70 -mt-0.5">NEET • JEE • Foundation</p>
           </div>
         </Link>
         {onCloseMobile && (
@@ -53,7 +58,7 @@ export function AppSidebar({
             aria-label="Close sidebar"
             className={`${
               hideDesktop ? "" : "lg:hidden "
-            }p-1.5 rounded-lg text-[#AEB9D4] hover:text-white hover:bg-white/10 cursor-pointer`}
+            }p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 cursor-pointer`}
           >
             <X className="w-5 h-5" />
           </button>
@@ -69,14 +74,14 @@ export function AppSidebar({
               key={item.id}
               href={item.href}
               onClick={onCloseMobile}
-              className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+              className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                 isActive
-                  ? "bg-gradient-to-r from-[#1EA7E8]/20 to-[#F7931E]/10 text-white border-l-[3px] border-[#F7931E]"
-                  : "text-[#AEB9D4] hover:bg-white/5 hover:text-white"
+                  ? "bg-white/15 text-white border-l-[3px] border-[#00C4CC] shadow-xs"
+                  : "text-white/75 hover:bg-white/10 hover:text-white"
               }`}
             >
               <span className="flex items-center gap-3">
-                <Icon className={`w-4 h-4 ${isActive ? "text-[#22B8F0]" : "text-[#8A94AB]"}`} />
+                <Icon className={`w-4 h-4 ${isActive ? "text-[#5CE1E6]" : "text-white/65"}`} />
                 {item.label}
               </span>
             </Link>
