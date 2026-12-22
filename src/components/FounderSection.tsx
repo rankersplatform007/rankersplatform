@@ -105,7 +105,7 @@ export function FounderSection({ showPageLink = true }: FounderSectionProps) {
 
               {/* Right Framed Founder Studio Portrait */}
               <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <div className="w-full max-w-[270px] sm:max-w-[300px] rounded-3xl overflow-hidden border-2 border-white/20 bg-white shadow-2xl">
+                <div className="w-full max-w-[270px] sm:max-w-[300px] rounded-3xl overflow-hidden border border-[#A87FFB]/35 bg-[#181523] shadow-[0_18px_48px_rgba(0,0,0,0.45)] ring-1 ring-[#E130A8]/25">
                   <img
                     src="/founder-portrait.jpg"
                     alt="Dheeraj Tiwari — Founder of Ranker's Platform"
