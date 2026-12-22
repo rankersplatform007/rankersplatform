@@ -39,18 +39,13 @@ export function FounderSection({ showPageLink = true }: FounderSectionProps) {
         {/* Responsive Founder Showcase Card */}
         <div className="rounded-3xl border border-[#E6DFF5] bg-white overflow-hidden shadow-md">
           <div className="relative rp-hero-bg text-white p-6 sm:p-10 lg:p-12 overflow-hidden">
-            {/* Subtle Watermark behind Layout */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute inset-x-0 top-10 text-center text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight text-white/[0.04] whitespace-nowrap"
-            >
-              Ranker&apos;s Platform
-            </div>
-
             <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
               {/* Left Narrative Column */}
               <div className="lg:col-span-7 space-y-5">
                 <div className="flex flex-wrap items-center gap-3">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white text-xs font-extrabold">
+                    Ranker&apos;s Platform
+                  </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#DFD7FE] text-xs font-bold">
                     <span className="w-2 h-2 rounded-full bg-[#E130A8]" /> Founder &amp; Chief
                     Mentor
@@ -103,14 +98,36 @@ export function FounderSection({ showPageLink = true }: FounderSectionProps) {
                 </div>
               </div>
 
-              {/* Right Framed Founder Studio Portrait */}
-              <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <div className="w-full max-w-[270px] sm:max-w-[300px] rounded-3xl overflow-hidden border border-[#A87FFB]/35 bg-[#181523] shadow-[0_18px_48px_rgba(0,0,0,0.45)] ring-1 ring-[#E130A8]/25">
-                  <img
-                    src="/founder-portrait.jpg"
-                    alt="Dheeraj Tiwari — Founder of Ranker's Platform"
-                    className="w-full h-auto block"
-                  />
+              {/* Right Unobstructed Ranker's Platform Mentorship Highlights Card */}
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-xs p-5 sm:p-6 space-y-4">
+                  <div>
+                    <p className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+                      Ranker&apos;s Platform
+                    </p>
+                    <p className="text-xs font-semibold text-[#C8BEE3] mt-0.5">
+                      Mentored by Dheeraj Tiwari · NEET • JEE • Class 11 &amp; 12
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="rounded-xl bg-white/5 border border-white/10 p-3">
+                      <p className="text-lg font-extrabold text-white">500+</p>
+                      <p className="text-[11px] font-medium text-[#C8BEE3]">Students Mentored</p>
+                    </div>
+                    <div className="rounded-xl bg-white/5 border border-white/10 p-3">
+                      <p className="text-lg font-extrabold text-[#A87FFB]">160+</p>
+                      <p className="text-[11px] font-medium text-[#C8BEE3]">PYQ MCQs Live</p>
+                    </div>
+                    <div className="rounded-xl bg-white/5 border border-white/10 p-3">
+                      <p className="text-lg font-extrabold text-[#F472B6]">21</p>
+                      <p className="text-[11px] font-medium text-[#C8BEE3]">NCERT One-Page PDFs</p>
+                    </div>
+                    <div className="rounded-xl bg-white/5 border border-white/10 p-3">
+                      <p className="text-lg font-extrabold text-white">+4 / −1</p>
+                      <p className="text-[11px] font-medium text-[#C8BEE3]">NTA Pattern Scoring</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
