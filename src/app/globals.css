@@ -43,3 +43,12 @@
 .rp-hero-bg {
   background: radial-gradient(1200px 600px at 85% 20%, #13306b 0%, transparent 60%), #0a1630;
 }
+
+.rp-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.rp-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

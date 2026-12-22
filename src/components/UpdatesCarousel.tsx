@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -29,6 +29,20 @@ export function UpdatesCarousel({
   const [visibleCount, setVisibleCount] = useState(3);
   const [autoPlay, setAutoPlay] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
+  const [isTouching, setIsTouching] = useState(false);
+
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const dragStateRef = useRef<{
+    active: boolean;
+    startX: number;
+    startScrollLeft: number;
+    didDrag: boolean;
+  }>({
+    active: false,
+    startX: 0,
+    startScrollLeft: 0,
+    didDrag: false,
+  });
 
   useEffect(() => {
     const syncVisible = () => {
@@ -49,26 +63,107 @@ export function UpdatesCarousel({
   const maxStart = Math.max(0, total - visibleCount);
   const clampedStart = Math.min(startIndex, maxStart);
 
+  const getStepPx = useCallback(() => {
+    const el = trackRef.current;
+    if (!el || el.children.length === 0) return 0;
+    if (el.children.length >= 2) {
+      const c0 = el.children[0] as HTMLElement;
+      const c1 = el.children[1] as HTMLElement;
+      const diff = c1.offsetLeft - c0.offsetLeft;
+      if (diff > 0) return diff;
+    }
+    return (el.children[0] as HTMLElement).offsetWidth;
+  }, []);
+
+  const scrollToIndex = useCallback(
+    (idx: number) => {
+      const bounded = Math.max(0, Math.min(idx, maxStart));
+      setStartIndex(bounded);
+      const el = trackRef.current;
+      if (!el) return;
+      const step = getStepPx();
+      if (step > 0) {
+        el.scrollTo({ left: bounded * step, behavior: "smooth" });
+      }
+    },
+    [getStepPx, maxStart]
+  );
+
+  // Automatic dynamic sliding every 3.5s (pauses during touch or mouse hover)
   useEffect(() => {
-    if (!autoPlay || isHovered || maxStart <= 0) return;
+    if (!autoPlay || isHovered || isTouching || maxStart <= 0) return;
     const timer = window.setInterval(() => {
-      setStartIndex((prev) => (prev >= maxStart ? 0 : prev + 1));
+      const nextIdx = clampedStart >= maxStart ? 0 : clampedStart + 1;
+      scrollToIndex(nextIdx);
     }, 3500);
     return () => window.clearInterval(timer);
-  }, [autoPlay, isHovered, maxStart, clampedStart]);
+  }, [autoPlay, isHovered, isTouching, maxStart, clampedStart, scrollToIndex]);
+
+  const handleTrackScroll = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    if (maxStart > 0 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) {
+      if (startIndex !== maxStart) {
+        setStartIndex(maxStart);
+      }
+      return;
+    }
+    const step = getStepPx();
+    if (step <= 0) return;
+    const approx = Math.round(el.scrollLeft / step);
+    const bounded = Math.max(0, Math.min(approx, maxStart));
+    if (bounded !== startIndex) {
+      setStartIndex(bounded);
+    }
+  };
+
+  // Mouse drag sliding support on desktop (touch devices use native smooth overflow scroll + snap)
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const el = trackRef.current;
+    if (!el) return;
+    dragStateRef.current = {
+      active: true,
+      startX: e.clientX,
+      startScrollLeft: el.scrollLeft,
+      didDrag: false,
+    };
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const state = dragStateRef.current;
+    if (!state.active || e.pointerType !== "mouse") return;
+    const el = trackRef.current;
+    if (!el) return;
+    const delta = e.clientX - state.startX;
+    if (Math.abs(delta) > 6) {
+      state.didDrag = true;
+    }
+    el.scrollLeft = state.startScrollLeft - delta;
+  };
+
+  const handlePointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    dragStateRef.current.active = false;
+  };
+
+  const handleClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (dragStateRef.current.didDrag) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragStateRef.current.didDrag = false;
+    }
+  };
 
   const handlePrev = () => {
     if (total <= visibleCount) return;
-    setStartIndex((prev) => (prev <= 0 ? maxStart : prev - 1));
+    scrollToIndex(clampedStart <= 0 ? maxStart : clampedStart - 1);
   };
 
   const handleNext = () => {
     if (total <= visibleCount) return;
-    setStartIndex((prev) => (prev >= maxStart ? 0 : prev + 1));
+    scrollToIndex(clampedStart >= maxStart ? 0 : clampedStart + 1);
   };
-
-  const cardWidthPercent = 100 / Math.max(1, visibleCount);
-  const translatePercent = clampedStart * cardWidthPercent;
 
   const renderCardInner = (item: ContentItem) => (
     <>
@@ -78,7 +173,8 @@ export function UpdatesCarousel({
           <img
             src={item.thumbnailUrl}
             alt={item.title}
-            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+            draggable={false}
+            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 select-none"
           />
         ) : (
           <div className="w-full h-full p-4 flex flex-col justify-between text-white">
@@ -132,11 +228,14 @@ export function UpdatesCarousel({
       id="updates"
       aria-label="Latest Updates"
       onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        dragStateRef.current.active = false;
+      }}
       className="bg-white border-b border-[#E6EAF2] py-5 sm:py-6"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-        {/* Top Row: Heading + Next/Prev Buttons */}
+        {/* Top Row: Heading + Play/Pause + Next/Prev Buttons */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF4FF] border border-[#0B84D8]/20 text-[#0B84D8] text-[11px] font-extrabold uppercase tracking-wider">
@@ -194,55 +293,61 @@ export function UpdatesCarousel({
           </div>
         </div>
 
-        {/* Multi-Thumbnail Sliding Track */}
-        <div className="overflow-hidden">
-          <div
-            className="flex transition-transform duration-500 ease-in-out"
-            style={{
-              transform: `translate3d(-${translatePercent}%, 0, 0)`,
-            }}
-          >
-            {updates.map((item) => {
-              const isScholarship = item.actionHref === "/#scholarship";
-              const isPdfOnly = Boolean(item.fileUrl) && item.actionHref !== "/neet-paper";
+        {/* Touch-Swipeable & Mouse-Draggable Multi-Thumbnail Carousel */}
+        <div
+          ref={trackRef}
+          onScroll={handleTrackScroll}
+          onTouchStart={() => setIsTouching(true)}
+          onTouchEnd={() => setIsTouching(false)}
+          onTouchCancel={() => setIsTouching(false)}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerEnd}
+          onPointerCancel={handlePointerEnd}
+          onClickCapture={handleClickCapture}
+          className="flex gap-3.5 sm:gap-4 overflow-x-auto snap-x snap-mandatory rp-no-scrollbar select-none cursor-grab active:cursor-grabbing"
+          style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-x pan-y" }}
+        >
+          {updates.map((item) => {
+            const isScholarship = item.actionHref === "/#scholarship";
+            const isPdfOnly = Boolean(item.fileUrl) && item.actionHref !== "/neet-paper";
 
-              return (
-                <div
-                  key={item.id}
-                  style={{ flex: `0 0 ${cardWidthPercent}%` }}
-                  className="pr-3.5 sm:pr-4 last:pr-0 min-w-0"
-                >
-                  {isPdfOnly && onOpenPdf ? (
-                    <button
-                      type="button"
-                      onClick={() => onOpenPdf(item)}
-                      className="w-full text-left group block cursor-pointer"
-                    >
-                      {renderCardInner(item)}
-                    </button>
-                  ) : isScholarship && onOpenScholarship ? (
-                    <button
-                      type="button"
-                      onClick={onOpenScholarship}
-                      className="w-full text-left group block cursor-pointer"
-                    >
-                      {renderCardInner(item)}
-                    </button>
-                  ) : (
-                    <Link
-                      href={item.actionHref || "/neet-paper"}
-                      className="w-full text-left group block"
-                    >
-                      {renderCardInner(item)}
-                    </Link>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+            return (
+              <div
+                key={item.id}
+                className="shrink-0 snap-start w-[86%] sm:w-[calc((100%-16px)/2)] lg:w-[calc((100%-32px)/3)] min-w-0"
+              >
+                {isPdfOnly && onOpenPdf ? (
+                  <button
+                    type="button"
+                    onClick={() => onOpenPdf(item)}
+                    className="w-full text-left group block cursor-pointer"
+                  >
+                    {renderCardInner(item)}
+                  </button>
+                ) : isScholarship && onOpenScholarship ? (
+                  <button
+                    type="button"
+                    onClick={onOpenScholarship}
+                    className="w-full text-left group block cursor-pointer"
+                  >
+                    {renderCardInner(item)}
+                  </button>
+                ) : (
+                  <Link
+                    href={item.actionHref || "/neet-paper"}
+                    draggable={false}
+                    className="w-full text-left group block"
+                  >
+                    {renderCardInner(item)}
+                  </Link>
+                )}
+              </div>
+            );
+          })}
         </div>
 
-        {/* Slide Dots */}
+        {/* Slide Dots + Counter */}
         {maxStart > 0 && (
           <div className="flex items-center justify-between pt-0.5">
             <div className="flex items-center gap-1.5">
@@ -251,7 +356,7 @@ export function UpdatesCarousel({
                   key={idx}
                   type="button"
                   aria-label={`Go to update slide ${idx + 1}`}
-                  onClick={() => setStartIndex(idx)}
+                  onClick={() => scrollToIndex(idx)}
                   className={`h-1.5 rounded-full transition-all cursor-pointer ${
                     idx === clampedStart
                       ? "w-6 bg-[#0B84D8]"
@@ -261,7 +366,7 @@ export function UpdatesCarousel({
               ))}
             </div>
             <span className="text-[11px] font-semibold text-[#8A94AB]">
-              Showing {clampedStart + 1}–{Math.min(clampedStart + visibleCount, total)} of {total} updates
+              Swipe or Next • Showing {clampedStart + 1}–{Math.min(clampedStart + visibleCount, total)} of {total}
             </span>
           </div>
         )}
