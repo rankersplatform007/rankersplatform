@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  AlertTriangle,
   Award,
   Bookmark,
   CheckCircle2,
@@ -14,6 +15,7 @@ import {
   ListChecks,
   RotateCcw,
   Send,
+  X,
   XCircle,
 } from "lucide-react";
 import type { NeetCbtQuestion, NeetCbtTestMeta } from "@/data/neetTestTypes";
@@ -39,6 +41,7 @@ export function NeetCbtTestEngine({
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [markedReview, setMarkedReview] = useState<Record<number, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(totalSeconds);
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter>("all");
   const [showAllReview, setShowAllReview] = useState(false);
@@ -49,6 +52,7 @@ export function NeetCbtTestEngine({
     const timer = window.setInterval(() => {
       setSecondsLeft((prev) => {
         if (prev <= 1) {
+          setConfirmSubmitOpen(false);
           setSubmitted(true);
           return 0;
         }
@@ -130,7 +134,12 @@ export function NeetCbtTestEngine({
     }
   };
 
-  const handleSubmitTest = () => {
+  const handleRequestSubmit = () => {
+    setConfirmSubmitOpen(true);
+  };
+
+  const handleConfirmFinalSubmit = () => {
+    setConfirmSubmitOpen(false);
     setSubmitted(true);
     setShowAllReview(false);
   };
@@ -139,12 +148,49 @@ export function NeetCbtTestEngine({
     setAnswers({});
     setMarkedReview({});
     setSubmitted(false);
+    setConfirmSubmitOpen(false);
     setSecondsLeft(totalSeconds);
     setCurrentIndex(0);
     setUnitFilter("all");
     setReviewFilter("all");
     setShowAllReview(false);
   };
+
+  const attemptSummary = useMemo(() => {
+    const unitRows = meta.units.map((u) => {
+      const unitQs = questions.filter((q) => q.unitNumber === u.number);
+      const answeredCount = unitQs.filter((q) => answers[q.id] !== undefined).length;
+      const markedCount = unitQs.filter((q) => Boolean(markedReview[q.id])).length;
+      return {
+        number: u.number,
+        name: u.name,
+        total: unitQs.length,
+        answered: answeredCount,
+        marked: markedCount,
+        unanswered: unitQs.length - answeredCount,
+      };
+    });
+
+    const answeredEntries = questions
+      .filter((q) => answers[q.id] !== undefined)
+      .map((q) => ({
+        id: q.id,
+        optionLetter: String.fromCharCode(97 + answers[q.id]),
+        optionText: q.options[answers[q.id]],
+        marked: Boolean(markedReview[q.id]),
+      }));
+
+    const totalMarked = questions.filter((q) => Boolean(markedReview[q.id])).length;
+
+    return {
+      total: questions.length,
+      answered: answeredEntries.length,
+      unanswered: questions.length - answeredEntries.length,
+      marked: totalMarked,
+      unitRows,
+      answeredEntries,
+    };
+  }, [answers, markedReview, meta.units, questions]);
 
   const formatClock = (secs: number) => {
     const mins = Math.floor(secs / 60);
@@ -543,7 +589,7 @@ export function NeetCbtTestEngine({
               {!submitted ? (
                 <button
                   type="button"
-                  onClick={handleSubmitTest}
+                  onClick={handleRequestSubmit}
                   className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full rp-grad-bg text-white text-xs sm:text-sm font-extrabold shadow-sm hover:opacity-95 cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" /> Submit Test &amp; Get Score
@@ -651,6 +697,182 @@ export function NeetCbtTestEngine({
                   <span className="w-3 h-3 rounded bg-[#16A34A]" /> Correct (+4)
                 </span>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Final Submission Confirmation Modal with Full Attempt Data */}
+      {confirmSubmitOpen && !submitted && (
+        <div
+          className="fixed inset-0 z-50 bg-[#181523]/80 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto flex items-center justify-center"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="final-submit-title"
+        >
+          <div className="w-full max-w-2xl rounded-3xl bg-white border border-[#E6DFF5] shadow-2xl overflow-hidden my-auto">
+            {/* Modal Header */}
+            <div className="rp-logo-header text-white px-5 sm:px-6 py-4 flex items-start justify-between gap-3">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E130A8]/20 border border-[#F472B6]/40 text-[#F472B6] text-[10px] font-extrabold uppercase tracking-wider">
+                  Final Confirmation Required
+                </span>
+                <h4
+                  id="final-submit-title"
+                  className="text-base sm:text-lg font-extrabold text-white mt-1"
+                >
+                  Confirm Final Test Submission
+                </h4>
+                <p className="text-xs text-[#C8BEE3]">
+                  {meta.title} · Time Used: {formatClock(timeUsedSeconds)} · Time Left:{" "}
+                  {formatClock(secondsLeft)}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setConfirmSubmitOpen(false)}
+                aria-label="Close confirmation dialog"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="h-[2px] w-full rp-logo-spectrum" />
+
+            {/* Modal Body: Full Attempt Summary Data */}
+            <div className="p-5 sm:p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+              {/* Top 4 Overview Counts */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="rounded-xl bg-[#F8F6FC] border border-[#E6DFF5] p-3 text-center">
+                  <p className="text-[11px] font-bold text-[#7C7499]">Total Questions</p>
+                  <p className="text-xl font-extrabold text-[#181523] mt-0.5">
+                    {attemptSummary.total}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-[#F3EEFF] border border-[#A87FFB]/35 p-3 text-center">
+                  <p className="text-[11px] font-bold text-[#6D4AFF]">Answered</p>
+                  <p className="text-xl font-extrabold text-[#6D4AFF] mt-0.5">
+                    {attemptSummary.answered}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-[#FCECF7] border border-[#E130A8]/35 p-3 text-center">
+                  <p className="text-[11px] font-bold text-[#C026D3]">Marked</p>
+                  <p className="text-xl font-extrabold text-[#C026D3] mt-0.5">
+                    {attemptSummary.marked}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
+                  <p className="text-[11px] font-bold text-slate-600">Not Answered</p>
+                  <p className="text-xl font-extrabold text-slate-800 mt-0.5">
+                    {attemptSummary.unanswered}
+                  </p>
+                </div>
+              </div>
+
+              {/* Unit-Wise Data Table */}
+              <div className="rounded-2xl border border-[#E6DFF5] overflow-hidden">
+                <div className="bg-[#F8F6FC] px-4 py-2.5 border-b border-[#E6DFF5]">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#181523]">
+                    Unit-Wise Attempt Summary
+                  </p>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-[#E6DFF5] text-[#7C7499] bg-white">
+                        <th className="py-2 px-4 font-bold">Unit</th>
+                        <th className="py-2 px-3 font-bold text-center">Total</th>
+                        <th className="py-2 px-3 font-bold text-center text-[#6D4AFF]">Answered</th>
+                        <th className="py-2 px-3 font-bold text-center text-[#E130A8]">Marked</th>
+                        <th className="py-2 px-3 font-bold text-center">Not Answered</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E6DFF5] text-[#4D4666]">
+                      {attemptSummary.unitRows.map((row) => (
+                        <tr key={row.number} className="bg-white">
+                          <td className="py-2.5 px-4 font-bold text-[#181523]">{row.name}</td>
+                          <td className="py-2.5 px-3 text-center font-semibold">{row.total}</td>
+                          <td className="py-2.5 px-3 text-center font-extrabold text-[#6D4AFF]">
+                            {row.answered}
+                          </td>
+                          <td className="py-2.5 px-3 text-center font-bold text-[#E130A8]">
+                            {row.marked}
+                          </td>
+                          <td className="py-2.5 px-3 text-center font-semibold">
+                            {row.unanswered}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Recorded Responses Snapshot */}
+              <div className="rounded-2xl border border-[#E6DFF5] bg-[#F8F6FC] p-4 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#181523]">
+                    Your Recorded Responses ({attemptSummary.answered} / {attemptSummary.total})
+                  </p>
+                  <span className="text-[11px] font-semibold text-[#7C7499]">
+                    Click any item to edit before submitting
+                  </span>
+                </div>
+
+                {attemptSummary.answeredEntries.length === 0 ? (
+                  <p className="text-xs text-[#4D4666]">
+                    No questions answered yet. Submitting now will score 0 / {meta.maxMarks}.
+                  </p>
+                ) : (
+                  <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
+                    {attemptSummary.answeredEntries.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          setCurrentIndex(item.id - 1);
+                          setConfirmSubmitOpen(false);
+                        }}
+                        title={`Jump to Q${item.id}: (${item.optionLetter}) ${item.optionText}`}
+                        className="px-2.5 py-1 rounded-lg bg-white border border-[#E6DFF5] hover:border-[#6D4AFF] text-[11px] font-bold text-[#181523] cursor-pointer transition-colors"
+                      >
+                        Q{item.id}:{" "}
+                        <span className="text-[#6D4AFF]">({item.optionLetter})</span>
+                        {item.marked ? " • Marked" : ""}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Final Warning Box */}
+              <div className="rounded-xl bg-[#FCECF7]/70 border border-[#E130A8]/30 px-4 py-3 flex items-start gap-2.5 text-xs text-[#181523]">
+                <AlertTriangle className="w-4 h-4 text-[#E130A8] shrink-0 mt-0.5" />
+                <p className="leading-relaxed">
+                  <strong>Please confirm:</strong> Once you click{" "}
+                  <strong>Yes, Final Submit Test</strong>, your responses are locked, your final
+                  NEET score ({meta.markingScheme}) will be generated, and all official answers &amp;
+                  solutions will unlock.
+                </p>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="px-5 sm:px-6 py-4 bg-[#F8F6FC] border-t border-[#E6DFF5] flex flex-wrap items-center justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setConfirmSubmitOpen(false)}
+                className="px-5 py-2.5 rounded-full bg-white border border-[#E6DFF5] hover:border-[#6D4AFF] text-[#181523] text-xs font-extrabold cursor-pointer transition-colors"
+              >
+                Go Back &amp; Review
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmFinalSubmit}
+                className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full rp-grad-bg text-white text-xs sm:text-sm font-extrabold shadow-sm hover:opacity-95 cursor-pointer"
+              >
+                <CheckCircle2 className="w-4 h-4" /> Yes, Final Submit Test
+              </button>
             </div>
           </div>
         </div>
