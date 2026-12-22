@@ -322,12 +322,12 @@ export default function StudentDashboardPage() {
           </div>
 
           {/* LIVE NOW Card */}
-          <div className="rounded-2xl bg-gradient-to-r from-[#0A1630] to-[#16295A] text-white p-4 sm:px-6 sm:py-5 flex flex-wrap items-center justify-between gap-4 shadow-md">
-            <div className="flex items-center gap-3.5">
+          <div className="rounded-2xl bg-gradient-to-r from-[#0A1630] to-[#16295A] text-white p-4 sm:px-6 sm:py-5 flex flex-wrap items-center justify-between gap-4 shadow-md overflow-hidden">
+            <div className="flex items-center gap-3.5 min-w-0 flex-1">
               <div className="w-11 h-11 rounded-xl bg-rose-500/20 text-[#FF6B6B] flex items-center justify-center shrink-0 ring-2 ring-rose-500/35">
                 <Radio className="w-5 h-5 animate-pulse" />
               </div>
-              <div className="space-y-1">
+              <div className="space-y-1 min-w-0">
                 <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FDECEC] text-[#DC2626] text-[10px] font-extrabold uppercase tracking-wider">
                   LIVE NOW
                 </span>
@@ -342,16 +342,16 @@ export default function StudentDashboardPage() {
 
             <Link
               href="/portal"
-              className="px-6 py-2.5 rounded-full rp-grad-bg text-white text-xs sm:text-sm font-extrabold shadow-[0_6px_18px_rgba(247,147,30,0.28)] hover:opacity-95 transition-opacity ml-auto"
+              className="px-6 py-2.5 rounded-full rp-grad-bg text-white text-xs sm:text-sm font-extrabold shadow-[0_6px_18px_rgba(247,147,30,0.28)] hover:opacity-95 transition-opacity ml-auto shrink-0"
             >
               Join
             </Link>
           </div>
 
           {/* Row 1: Today's Plan + Performance Snapshot */}
-          <div className="grid lg:grid-cols-12 gap-5 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* Today's Plan */}
-            <section className="lg:col-span-7 bg-white rounded-2xl border border-[#E6EAF2] p-5 space-y-4 shadow-2xs">
+            <section className="min-w-0 lg:col-span-7 bg-white rounded-2xl border border-[#E6EAF2] p-4 sm:p-5 space-y-4 shadow-2xs">
               <div className="flex items-center justify-between">
                 <h2 className="text-base sm:text-lg font-extrabold text-[#0B1530] flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-[#0B84D8]" /> Today&apos;s Plan
@@ -403,7 +403,7 @@ export default function StudentDashboardPage() {
             {/* Performance Snapshot */}
             <section
               id="performance"
-              className="lg:col-span-5 bg-white rounded-2xl border border-[#E6EAF2] p-5 space-y-4 shadow-2xs"
+              className="min-w-0 lg:col-span-5 bg-white rounded-2xl border border-[#E6EAF2] p-4 sm:p-5 space-y-4 shadow-2xs"
             >
               <h2 className="text-base sm:text-lg font-extrabold text-[#0B1530] flex items-center gap-2">
                 <Target className="w-5 h-5 text-[#0B84D8]" /> Performance snapshot
@@ -469,9 +469,9 @@ export default function StudentDashboardPage() {
           </div>
 
           {/* Row 2: Continue Watching + Weak Chapters */}
-          <div className="grid lg:grid-cols-12 gap-5 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* Continue Watching */}
-            <section className="lg:col-span-7 bg-white rounded-2xl border border-[#E6EAF2] p-5 space-y-4 shadow-2xs">
+            <section className="min-w-0 lg:col-span-7 bg-white rounded-2xl border border-[#E6EAF2] p-4 sm:p-5 space-y-4 shadow-2xs">
               <div className="flex items-center justify-between">
                 <h2 className="text-base sm:text-lg font-extrabold text-[#0B1530] flex items-center gap-2">
                   <PlayCircle className="w-5 h-5 text-[#0B84D8]" /> Continue watching
@@ -519,7 +519,7 @@ export default function StudentDashboardPage() {
             </section>
 
             {/* Weak Chapters */}
-            <section className="lg:col-span-5 bg-white rounded-2xl border border-[#E6EAF2] p-5 space-y-4 shadow-2xs">
+            <section className="min-w-0 lg:col-span-5 bg-white rounded-2xl border border-[#E6EAF2] p-4 sm:p-5 space-y-4 shadow-2xs">
               <h2 className="text-base sm:text-lg font-extrabold text-[#0B1530] flex items-center gap-2">
                 <Zap className="w-5 h-5 text-[#0B84D8]" /> Weak chapters
               </h2>
@@ -528,29 +528,29 @@ export default function StudentDashboardPage() {
                 {WEAK_CHAPTERS.map((ch) => (
                   <div
                     key={ch.id}
-                    className="py-3 first:pt-0 last:pb-0 flex items-center gap-3"
+                    className="py-3 first:pt-0 last:pb-0 flex items-center gap-2.5 min-w-0"
                   >
                     <span
                       className={`w-8 h-8 rounded-full ${ch.badgeBg} text-white flex items-center justify-center shrink-0`}
                     >
                       <FlaskConical className="w-4 h-4" />
                     </span>
-                    <span className="text-xs sm:text-sm font-bold text-[#0B1530] truncate">
+                    <span className="text-xs sm:text-sm font-bold text-[#0B1530] truncate min-w-0 flex-1">
                       {ch.title}
                     </span>
-                    <div className="ml-auto flex items-center gap-2.5 shrink-0">
-                      <div className="w-16 sm:w-24 h-1.5 rounded-full bg-[#E6EAF2] overflow-hidden">
+                    <div className="flex items-center gap-2 shrink-0">
+                      <div className="w-10 sm:w-20 h-1.5 rounded-full bg-[#E6EAF2] overflow-hidden">
                         <div
                           className="h-full bg-[#DC2626]"
                           style={{ width: `${ch.percent}%` }}
                         />
                       </div>
-                      <span className="text-xs text-[#8A94AB] font-semibold w-8 text-right">
+                      <span className="text-xs text-[#8A94AB] font-semibold w-7 text-right">
                         {ch.percent}%
                       </span>
                       <Link
                         href={ch.href}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF4E5] hover:bg-[#FDE6BA] text-[#F7931E] text-xs font-extrabold transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF4E5] hover:bg-[#FDE6BA] text-[#F7931E] text-xs font-extrabold whitespace-nowrap transition-colors"
                       >
                         <Zap className="w-3.5 h-3.5" /> Fix it
                       </Link>
