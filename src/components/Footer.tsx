@@ -33,13 +33,13 @@ export function Footer() {
 
           <div className="flex flex-wrap items-center gap-5 text-sm font-semibold">
             <Link href="/" className="text-[#DFD7FE] hover:text-white transition-colors">
-              Front Page
+              Home
             </Link>
             <Link href="/test-series" className="text-[#F472B6] hover:text-[#E130A8] transition-colors">
               Test Series
             </Link>
             <Link href="/free-zone" className="text-[#A87FFB] hover:text-white transition-colors">
-              Free Zone
+              Notes
             </Link>
             <Link href="/founder" className="text-white/90 hover:text-white transition-colors">
               Founder
@@ -52,7 +52,7 @@ export function Footer() {
             © {new Date().getFullYear()} Ranker&apos;s Platform (rankersplatform.in). All rights
             reserved.
           </p>
-          <span>Test Series • Free Zone</span>
+          <span>Test Series • Notes</span>
         </div>
       </div>
     </footer>

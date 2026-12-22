@@ -153,7 +153,7 @@ export function FreeZoneClient({
               </button>
               <div>
                 <p className="text-sm sm:text-base font-extrabold text-white">
-                  Free PDFs &amp; Study Vault
+                  Notes &amp; Study Vault
                 </p>
                 <p className="text-[11px] text-[#A99EC9] hidden sm:block">
                   Formula Sheets • Solved PYQs • NCERT One-Page Revision PDFs
@@ -178,7 +178,7 @@ export function FreeZoneClient({
                 href="/"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs font-bold text-white hover:bg-white/10 transition-colors"
               >
-                <ArrowLeft className="w-3.5 h-3.5" /> Front Page
+                <ArrowLeft className="w-3.5 h-3.5" /> Home
               </Link>
             </div>
           </div>
@@ -197,7 +197,7 @@ export function FreeZoneClient({
             <div className="space-y-3 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3EEFF] border border-[#A87FFB]/30 text-xs font-bold text-[#6D4AFF]">
                 <span className="w-2 h-2 rounded-full bg-[#E130A8] animate-pulse" />
-                Free Zone • No Login Required
+                Notes • No Login Required
               </div>
               <h1 className="text-2xl sm:text-4xl font-extrabold text-[#181523] tracking-tight">
                 Free Study Material &amp; <span className="rp-grad-text">PDF Vault</span>

@@ -89,7 +89,7 @@ export default function NeetPaperPage() {
                 href="/free-zone"
                 className="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs font-bold text-[#A87FFB] hover:border-[#A87FFB] transition-colors"
               >
-                Free PDFs
+                Notes
               </Link>
               <Link
                 href="/test-series"
@@ -101,7 +101,7 @@ export default function NeetPaperPage() {
                 href="/"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full rp-grad-bg text-white text-xs font-extrabold hover:opacity-95 transition-opacity shadow-xs"
               >
-                <ArrowLeft className="w-3.5 h-3.5" /> Front Page
+                <ArrowLeft className="w-3.5 h-3.5" /> Home
               </Link>
             </div>
           </div>

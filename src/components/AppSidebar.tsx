@@ -19,9 +19,9 @@ interface AppSidebarProps {
 }
 
 const NAV_ITEMS = [
-  { id: "home", label: "Front Page", href: "/", icon: Home },
+  { id: "home", label: "Home", href: "/", icon: Home },
   { id: "tests", label: "Test Series", href: "/test-series", icon: ClipboardCheck },
-  { id: "free-zone", label: "Free Zone", href: "/free-zone", icon: BookOpen },
+  { id: "free-zone", label: "Notes", href: "/free-zone", icon: BookOpen },
 ] as const;
 
 export function AppSidebar({

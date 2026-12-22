@@ -61,7 +61,7 @@ export function HomeClient({
             <p className="text-base sm:text-lg text-[#C8BEE3] max-w-2xl leading-relaxed">
               Practise <strong className="text-white">NTA-pattern CBT Test Series</strong> with
               instant evaluation and solutions, and access curated{" "}
-              <strong className="text-white">Free Zone NCERT PDFs &amp; PYQs</strong> right inside
+              <strong className="text-white">Notes, NCERT PDFs &amp; PYQs</strong> right inside
               your browser.
             </p>
 
@@ -78,7 +78,7 @@ export function HomeClient({
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/5 text-white font-bold text-sm sm:text-base border border-[#A87FFB]/45 hover:bg-white/10 transition-all"
               >
                 <BookOpen className="w-5 h-5 text-[#A87FFB]" />
-                Free PDFs &amp; Zone
+                Notes &amp; PDFs
               </Link>
             </div>
           </div>
@@ -183,10 +183,10 @@ export function HomeClient({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-wider text-[#6D4AFF]">
-              Free Zone • Dedicated PDF Vault
+              Notes • Dedicated PDF Vault
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#181523] mt-1">
-              Free PDFs &amp; Study Material Vault
+              Notes &amp; Study Material Vault
             </h2>
             <p className="text-sm sm:text-base text-[#4D4666] mt-1.5">
               Open the dedicated Free PDF page to read NCERT highlights, formula sheets, and solved
@@ -199,7 +199,7 @@ export function HomeClient({
               href="/free-zone"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full rp-grad-bg text-white text-sm font-extrabold shadow-[0_6px_18px_rgba(109,74,255,0.26)] hover:opacity-95"
             >
-              Open Free PDFs <ArrowRight className="w-4 h-4" />
+              Open Notes <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/test-series"

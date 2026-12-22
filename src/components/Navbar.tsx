@@ -54,7 +54,7 @@ export function Navbar(_props: NavbarProps) {
               className="hover:text-white hover:bg-white/10 px-3.5 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
             >
               <Home className="w-4 h-4 text-[#A87FFB]" />
-              Front Page
+              Home
             </Link>
             <Link
               href="/test-series"
@@ -68,7 +68,7 @@ export function Navbar(_props: NavbarProps) {
               className="rp-grad-bg text-white hover:opacity-95 px-4 py-1.5 rounded-xl transition-opacity flex items-center gap-1.5 font-bold shadow-xs"
             >
               <BookOpen className="w-4 h-4" />
-              Free Zone
+              Notes
             </Link>
           </nav>
 
@@ -93,7 +93,7 @@ export function Navbar(_props: NavbarProps) {
               onClick={() => setMobileOpen(false)}
               className="block py-2 text-sm font-semibold text-white"
             >
-              Front Page
+              Home
             </Link>
             <Link
               href="/test-series"
@@ -107,7 +107,7 @@ export function Navbar(_props: NavbarProps) {
               onClick={() => setMobileOpen(false)}
               className="block py-2 text-sm font-semibold text-[#C4B5FD]"
             >
-              Free Zone
+              Notes
             </Link>
           </div>
         )}
